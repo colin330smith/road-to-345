@@ -259,6 +259,18 @@ A science-based audit on 2026-11-19 asked whether the plan hits its marks. Progr
 | A refused save shows a warning | Truth | — | `save()` swallowed storage errors: with storage full or blocked the app kept working in memory and lost the session on reload. |
 | Net effect on a six-wave macro | Truth | Arithmetic (engine, default frame, Waves 7–12 before and after) | Working sets go 2,550 → 2,707 across the 24 weeks (106.3 → 112.8 a week, +6%), all of it Saturday and peak-week accessory work; no weekday gets longer and no main-lift set changes. Average weekly fractional sets: side delts 9.8 → 12.6, biceps 15.4 → 16.6, lats 10.0 → 11.0, rear delts 9.9 → 10.5, upper chest 13.0 → 13.8, triceps 20.4 → 20.7; quads 11.4, hamstrings 10.1 and calves 4.5 unchanged. |
 
+## Show week (Dec 4–11, 2026)
+
+A one-week overlay the lifter asked for, to look his best on Dec 11. It is a dated text card on Today (`showWeek` in engine.js). No prescription changes, so the Wave 4–6 freeze test still holds. Sources were checked on 2026-12-03 from abstracts and search summaries, not full texts.
+
+| Element | Label | Source | What it supports |
+|---|---|---|---|
+| The premise: a week changes fullness, the pump, bloat and grooming, not muscle or fat | Truth | — | No trial shows visible hypertrophy or fat loss in seven days at maintenance. The card therefore adds no deficit, no dehydration and no new exercises. |
+| The added sets go to shoulders, chest, arms and lats | Partly | Sell, Lukaszewski and Townsley, *Proc R Soc B* 284:20171819 · Maisey and colleagues, *Lancet* 353:1500 (secondhand) | In rated photos of men's bodies, how strong the body looked explained over 70% of the variance in attractiveness, and 80% with height and leanness; the strongest-looking bodies rated highest. A lower waist-to-chest ratio rated higher in a small study and a later reanalysis. Ratings of strangers' photos, not partners. |
+| About 30 easy upper-body sets added across Dec 7–10, all short of failure, none before the bench or deadlift single | Judgment | Winwood 2026 (above) | Lifters' own practice keeps volume up four weeks before a test, and this brings the week (64 working sets) to about what the Wave 7+ peak rule gives a peak week 1 (91). Every single, back-off and paused set is untouched. |
+| About 100 g more carbohydrate a day on Dec 9–11, with protein, salt and water unchanged | Judgment | de Moraes and colleagues, *J Sports Sci Med* 18:772 · Barakat and colleagues, *Sports (Basel)* 2022 (PMID 35878117) · Escalante and colleagues, *BMC Sports Sci Med Rehabil* 13:68 | In 24 bodybuilders, a carbohydrate load raised photo silhouette scores where no load did not, with stomach upset common. A single-case peak week saw fuller muscles and 10% thinner skinfolds. Both started depleted and very lean, and the review rates the evidence low, so the bump here is small. |
+| The Dec 11 pump finishes 20 to 30 minutes before, with a rehearsal on Dec 5 | Judgment | — | Post-exercise swelling fades within the hour; the rehearsal photos give the lifter's own timing. |
+
 ---
 
 ## Goal tracking (Model 2)
@@ -291,3 +303,4 @@ Each goal gets a metric, a measuring protocol, the pace it needs to reach its ta
 8. The wide-grip pull-up's day (Saturday), its 3 sets, the 10 / 12 / 15 ladder and +5 lb steps, and Saturday's set cap 34 → 37.
 9. The strict home-cooked system: the starting MAINTAIN number (2,800); the estimator's thresholds (7-day run-in, 21 and 28 days, 6 of 7 complete days, 5 weigh-ins a week, the 1.0 lb / ρ 0.5 band floor, moves past the band and 100 kcal, rounded to 50); TRIM 500 under and GAIN 125 over a measured number; the 18% tape trigger; log before eating and the "day complete" tap; the two-week rotation, the slot times and which dish travels; the whey exception to no liquid calories; the alcohol cap's count and timing; the zero-Hillstone rule's details.
 10. The 2027 audit: keeping 3:1; Saturday full in week 3 and Cycle 5; the peak's first two weeks at the week-3 dose with a 2-set Saturday; the pushdown-for-lateral swap and which muscle got the sets; no mid-back credit for vertical pulls.
+11. Show week (Dec 4–11, 2026): the added sets and where they sit, the 100 g carbohydrate bump, and the timing of the Dec 11 pump.

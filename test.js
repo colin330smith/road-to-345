@@ -1879,5 +1879,22 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
     eq([Math.max(...E.LIFTS.map((L) => E.etaWave(L, { bn: 315, sq: 405, dl: 495 }[L], {}))), Math.max(...E.LIFTS.map((L) => E.etaWave(L, { bn: 315, sq: 405, dl: 495 }[L], hi)))], [27, 16], "audit: 3/4/5 lands between Wave 16 (every gate clean) and Wave 27 (small steps)"); }
 }
 
+// ═══ SHOW WEEK (Dec 4-11, 2026): a dated text overlay; no prescription moves ═══
+{
+  const days = ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"];
+  ok(days.every((dk) => { const s = E.showWeek(dk); return s && s.lines.length >= 2 && s.lines.every((l) => typeof l === "string" && l.length > 10); }), "show week: every day from Dec 4 to Dec 11 has a card");
+  eq([E.showWeek("2026-12-03"), E.showWeek("2026-12-12"), E.showWeek("2027-12-07")], [null, null, null], "show week: nothing outside the eight days");
+  eq(days.map((dk) => E.showWeek(dk).out), [7, 6, 5, 4, 3, 2, 1, 0], "show week: the countdown runs 7 to 0");
+  eq([E.showWeek("2026-12-04").title, E.showWeek("2026-12-10").title, E.showWeek("2026-12-11").title], ["Show week · 7 days out", "Show week · 1 day out", "Show week · today"], "show week: titles");
+  // the card's days line up with the sessions it names
+  const names = (dk) => { const loc = E.whereIs(Date.parse(dk), 0); return (E.sessionFor(loc.wave, loc.week, loc.day, {}, E.DEFAULT_SPEC) || []).map((b) => b.name || "").join(" | "); };
+  ok(/Squat — top single/.test(names("2026-12-07")) && /bench single is tomorrow/.test(E.showWeek("2026-12-07").lines[1]), "show week: Dec 7 is the squat single day, and the card keeps chest and triceps fresh");
+  ok(/Bench — top single/.test(names("2026-12-08")) && /After benching/.test(E.showWeek("2026-12-08").lines[0]), "show week: Dec 8 is the bench single day the card names");
+  ok(/Paused Bench/.test(names("2026-12-10")) && /No pulling or grip work/.test(E.showWeek("2026-12-10").lines[0]), "show week: Dec 10 keeps the grip fresh for the deadlift single");
+  ok(/Deadlift — top single/.test(names("2026-12-11")) && /Deadlift session early/.test(E.showWeek("2026-12-11").lines[0]), "show week: Dec 11 is the deadlift single day the card names");
+  const copy = E.showWeek("2026-12-09").lines; copy.push("x");
+  ok(E.showWeek("2026-12-09").lines.length === copy.length - 1, "show week: callers get a copy of the lines");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

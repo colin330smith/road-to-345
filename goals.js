@@ -300,6 +300,7 @@ const MODEL2 = {
     ["Logging", "Extra sets visible, edited weights carry to the next set, rest timer starts itself, swaps and 'last time' per exercise."],
     ["Data safety", "Imports checked before they replace anything, a recovery screen, dated schedule shifts that never move past logs."],
     ["Nutrition", "Accurate weekly rate, no trims in Cycles 5–6, a sleep gate that needs logged sleep, adjustments that move the targets."],
+    ["Show week (Dec 4 to 11)", "Today carries a dated card for each of the eight days: the extra upper-body sets, the Dec 11 pump, and the food and grooming countdown. Your programmed lifts are unchanged."],
     ["The 2027 audit (from Wave 7, Jan 4)", "Saturday keeps its full sets in week 3 and in Intensification. The first two peak weeks keep a maintenance dose instead of dropping the accessories four weeks out. Thursday's two pushdown sets become side-delt raises. The farmer hold moves after the last pull. The Road card now shows the honest range for meet day. Waves 4–6 are untouched."],
     ["The strict home-cooked plan", "Zero Hillstone food. MAINTAIN through the peak on 14 restaurant-style recipes cooked at home: a plan for every shift, off and rest day, one tap per weighed portion, two cooks a week, a Costco list computed from the plan, and a maintenance number measured from your own complete days and weigh-ins."],
     ["Goal tracking", "Each goal shows the pace it needs vs the pace you have, and the lever to pull when you fall behind."],

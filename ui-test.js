@@ -624,6 +624,21 @@ T["audit: a refused save is said out loud, with a backup button, and clears when
   await ctx.close();
 };
 
+// ═══ SHOW WEEK ═══
+T["show week: a dated card sits on Today from Dec 4 to Dec 11 and nowhere else"] = async (b) => {
+  const { ctx, page, errors } = await open(b, { time: "2026-12-08T07:05:00", state: { ...BASE, seen: { m2: 1 } } });
+  const card = () => page.$$eval("#view > .card", (els) => { const c = els.find((e) => /show week/i.test((e.querySelector(".eyebrow") || {}).textContent || "")); return c ? c.innerText : ""; });
+  const t = await card();
+  ok(/3 days out/i.test(t) && /incline dumbbell press 3×10–12/.test(t) && /programmed lifts are unchanged/i.test(t), "Dec 8 shows the card with the day's added sets: " + t.slice(0, 80));
+  ok(/top single/i.test(await page.$eval("#view", (e) => e.innerText)), "the bench single is still on the day");
+  await page.evaluate(() => { for (let i = 0; i < 3; i++) shiftDay(1); });
+  ok(/today/i.test(await card()) && /deadlift session early/i.test(await card()), "Dec 11 shows the day-of card");
+  await page.evaluate(() => shiftDay(1));
+  ok(!(await card()), "Dec 12 has no card");
+  ok(!errors.length, "no page errors " + errors.join(" | "));
+  await ctx.close();
+};
+
 (async () => {
   const browser = await pw.chromium.launch();
   const only = process.argv[2];

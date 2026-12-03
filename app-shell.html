@@ -766,6 +766,9 @@ function renderToday() {
     </div>`;
 
   if (saveErr) inner += `<div class="card single" role="alert"><div class="eyebrow sig">⚠ Not saved</div><p class="note">The phone refused to store your last change (storage full or blocked). It is in memory only until a save works. Back up now, free some space, then reopen the app.</p><div class="rowbtns"><button class="btn" onclick="exportData()">Back up now</button></div></div>`;
+  // Show week (Dec 4-11, 2026): a dated text card. The programmed session below it is unchanged.
+  const showWk = E.showWeek(dk);
+  if (showWk) inner += `<div class="card"><div class="eyebrow sig">${esc(showWk.title)}</div>${showWk.lines.map((l) => `<p class="note" style="margin-top:6px">${esc(l)}</p>`).join("")}<p class="note" style="margin-top:6px;opacity:.75">Your programmed lifts are unchanged. Do them first.</p></div>`;
   if (loc.pre) { $("#view").innerHTML = inner + `<div class="card single"><div class="eyebrow sig">Countdown</div><div class="rx">Wave 1 starts <small>${fmt(E.waveStartUTC(1, off))} · 7:00 AM</small></div>
       <div class="wu" style="margin-top:9px"><span>☐ waist + neck tape</span><span>☐ photos ×3</span><span>☐ first weigh-in</span><span>☐ creatine started</span></div>
       <p class="note" style="margin-top:8px">Full baseline steps live in the 🍚 nutrition note. Day 1 is Squat: 265 × 1 @ cap 7.</p></div>`; return; }

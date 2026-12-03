@@ -1361,6 +1361,28 @@ function withAutoGates(gates, ctx, upTo = 19) {
 const MODEL2_FROM = 4;
 const modelOf = (wave) => (wave >= MODEL2_FROM ? 2 : 1);
 
-const ENGINE = { MODEL2_FROM, modelOf, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
+// SHOW WEEK (Dec 4-11, 2026): a dated overlay the lifter asked for. It is text on Today keyed by
+// calendar date. No prescription changes, so the Wave 4-6 freeze holds. Labels and sources: EVIDENCE.md, "Show week".
+const SHOW_DAY = "2026-12-11";
+const SHOW_RULE = "Added sets: stop 2 to 3 reps short of failure, rest about 60 s, and use only exercises you already do.";
+const SHOW_WEEK = {
+  "2026-12-04": ["Training: the deload deadlift day as written. Add nothing.", "Book the barber for Dec 9 or 10.", "Food: the maintenance plan exactly. A cut would flatten the muscles and hurt the peak."],
+  "2026-12-05": ["Training: the deload Saturday as written.", "Rehearse the Dec 11 pump once: 3 rounds of 15 to 20 reps of lateral raise, push-up, straight-arm pulldown, curl, pushdown and band pull-apart.", "Photograph it at 0, 20, 40 and 60 minutes to learn how long your pump lasts."],
+  "2026-12-06": ["Rest day. Sleep 8 hours.", "Food: the maintenance plan exactly."],
+  "2026-12-07": ["After the session add: lateral raise 3×15–20, lat pulldown 3×12–15, one extra set of curls.", "No extra chest or triceps today: the bench single is tomorrow.", SHOW_RULE],
+  "2026-12-08": ["After benching add: incline dumbbell press 3×10–12, pushdown 2×15, one extra set each of lateral raise and overhead extension.", SHOW_RULE, "Tonight: trim chest hair with a trimmer, not a razor."],
+  "2026-12-09": ["After the session add: wide-grip pull-up or pulldown 3×10–12, cable row 2×12, reverse pec deck 2×15, one extra set of each curl and the lateral raise.", SHOW_RULE, "Food from today through Friday: about 100 g more carbs a day from foods you already eat. Protein, salt and water stay the same. No alcohol.", "Haircut, line-up and beard lines today or tomorrow. Sleep 8 hours."],
+  "2026-12-10": ["After the session add a light primer: lateral raise 2×15, cable fly 2×15, curl 2×15. No pulling or grip work: the deadlift single is tomorrow.", "Food: carbs up about 100 g again. No alcohol.", "Sleep 8 hours."],
+  "2026-12-11": ["Deadlift session early: finish at least 4 hours before. If the timing clashes, move the whole session to Saturday.", "Pump: 3 rounds of 15 to 20 reps of lateral raise, push-up or incline press, straight-arm pulldown, curl, pushdown and band pull-apart. Finish 20 to 30 minutes before.", "Food: last full meal 2 to 3 hours before, then a small carb snack an hour before the pump.", "Wear a fitted dark tee or knit."],
+};
+// dk is a YYYY-MM-DD calendar key. Returns null outside the eight days.
+const showWeek = (dk) => {
+  const lines = SHOW_WEEK[dk];
+  if (!lines) return null;
+  const out = Math.round((Date.parse(SHOW_DAY) - Date.parse(dk)) / 86400000);
+  return { title: `Show week · ${out === 0 ? "today" : out === 1 ? "1 day out" : `${out} days out`}`, out, lines: lines.slice() };
+};
+
+const ENGINE = { MODEL2_FROM, modelOf, showWeek, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
   FRAME_OPTS, FRAME_LABEL, DETAIL_OPTS, DETAIL_LABEL, DEFAULT_SPEC, isDefaultSpec, saturdaySession, sundaySession, sundayPlanned };
 if (typeof module !== "undefined") module.exports = ENGINE;

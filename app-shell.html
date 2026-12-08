@@ -949,7 +949,7 @@ window.delFood = (dk, i) => { if (!S.food[dk]) return; S.food[dk].splice(i, 1); 
 window.setNutriMode = (m) => {
   if (!NUTRI.MODES[m] || m === S.nutri.mode) return;
   if (S.nutri.since && !confirm(`End the ${NUTRI.MODES[S.nutri.mode].label} phase that started ${S.nutri.since}? The ${NUTRI.MODES[m].label} phase starts today.`)) return;
-  const keep = {}; for (const k of ["maint", "shiftDays"]) if (S.nutri[k] != null) keep[k] = S.nutri[k];
+  const keep = {}; for (const k of ["maint", "shiftDays", "budget"]) if (S.nutri[k] != null) keep[k] = S.nutri[k]; // a new phase keeps the measured maintenance, the shift nights and the rotation
   S.nutri = { mode: m, since: keyOf(todayUTC()), adj: 0, ...keep }; save(); render();
 };
 // MAINT-4: setting the measured maintenance moves all three modes with it; the adjustment starts over
@@ -958,6 +958,9 @@ window.setNutriSince = (v) => { if (DK_RE.test(v) && v <= keyOf(todayUTC())) { S
 window.applyAdj = (d) => { S.nutri.adj = Math.max(-NUTRI.ADJ_CAP, Math.min(NUTRI.ADJ_CAP, (S.nutri.adj || 0) + d)); S.nutri.adjAt = keyOf(todayUTC()); save(); render(); };
 // NUT-5: the plan's no-trim windows on the current (shifted) schedule
 const NO_TRIM = () => E.noTrimWindows(SHIFT());
+// ROAD (v71): the lifter's food line, dated on the engine's calendar: the Wave 7 Monday, the Wave 12 test (the
+// June meet) and the Wave 18 test (the final test), with the class for the final meet (90 kg unless set to 100)
+const ROADOPT = () => ({ gainFrom: keyOf(E.waveStartUTC(7, SHIFT())), mid: keyOf(E.sessionDayUTC(12, 4, 5, SHIFT())), test: keyOf(E.sessionDayUTC(18, 4, 5, SHIFT())), cls: S.settings.cls === 100 ? 100 : 90 });
 // the food sheet: this week's portion size of every dish, the slot being swapped first. No restaurant food is listed.
 window.foodSheet = (dk, slot) => {
   const T = fuelTargets(), plan = planFor(dk), it = slot ? plan.items.find((x) => x.slot === slot) : null;
@@ -1012,7 +1015,7 @@ window.prepSheet = (w) => {
   const T = fuelTargets(), dk = keyOf(todayUTC() + (w ? 7 : 0) * E.MS_DAY), P = NUTRI.prepWeek(dk, T.kcal), L = NUTRI.shopList(dk, T.kcal), sz = NUTRI.fitSizes(T.kcal);
   const day = (x) => fmtShort(Date.parse(x));
   openSheet(`<button class="closex" onclick="closeSheet()">×</button><h2>🗓 Prep &amp; Costco list</h2>
-    <div class="seg" role="group" aria-label="Which week"><button class="y ${w ? "" : "on"}" onclick="prepSheet(0)">This week</button><button class="y ${w ? "on" : ""}" onclick="prepSheet(1)">Next week</button></div>
+    <div class="seg" role="group" aria-label="Which week"><button class="y ${w ? "" : "on"}" onclick="prepSheet(0)">This week</button><button class="y ${w ? "on" : ""}" onclick="prepSheet(1)">Next week</button><button class="y" onclick="budgetSheet()">2 weeks · budget</button></div>
     <p class="note">Week of ${day(P[0].dk)} · ${esc(T.label)} ${T.kcal} · ${esc(sz.label)}${sz.lean ? " · the bare-whey snack" : ""}${sz.extra ? ` · ${sz.extra} extra snack${sz.extra > 1 ? "s" : ""}` : ""}. Two cooks keep every box inside cook date + 3 (FSIS: leftovers 3–4 days).</p>
     ${P.map((p) => `<div class="eyebrow" style="margin-top:12px">${esc(p.title)} · ${day(p.dk)} · eat by ${day(p.eatBy)}</div>
       ${p.items.map((it) => `<button class="frow tap nav" onclick="recipeDetail('${it.rid}','${it.size || ""}')"><span class="fn">${it.make}× ${esc(it.name)}<small>${esc(it.uses)}${it.size ? ` · ${esc(it.size)}` : ""}${it.ahead ? ` · ahead: ${esc(it.ahead)}` : ""}</small></span><span class="fv">${it.min} min</span></button>`).join("")}
@@ -1021,6 +1024,50 @@ window.prepSheet = (w) => {
     <p class="note">Shop Saturday or Sunday with a cooler bag in the car (1 hour out of the cold above 90 °F). Freeze Wednesday's chicken, ground beef, fish and shrimp the day you buy them.</p>
     ${L.map((sec) => `<div class="eyebrow" style="margin-top:10px">${esc(sec.section)}</div>${sec.items.map((it) => `<div class="frow"><span class="fn">${esc(it.name)}<small>${esc(it.item)}</small></span><span class="fv">${esc(it.qty)}${it.packs ? ` · ${it.packs} pack${it.packs > 1 ? "s" : ""}` : ""}</span></div>`).join("")}`).join("")}`);
 };
+// BUDGET (v71): the two-week Costco run for the budget rotation, priced, and the switch that makes the plan follow it
+window.budgetSheet = () => {
+  const T = fuelTargets(), L = NUTRI.shopList2(keyOf(todayUTC()), T.kcal), on = !!S.nutri.budget, day = (x) => fmtShort(Date.parse(x)), money = (n) => "$" + n.toFixed(2);
+  openSheet(`<button class="closex" onclick="closeSheet()">×</button><h2>🧾 Two weeks under $300</h2>
+    <div class="seg" role="group" aria-label="Which list"><button class="y" onclick="prepSheet(0)">This week</button><button class="y" onclick="prepSheet(1)">Next week</button><button class="y on" onclick="budgetSheet()">2 weeks · budget</button></div>
+    <div class="card single" style="margin-top:10px"><div class="eyebrow sig">About ${money(L.total)}</div><p class="note">${day(L.from)} to ${day(L.to)} · ${esc(T.label)} ${T.kcal} · whole packs. Prices are tracker averages and estimates from Dec 2026, marked ~ where estimated. The shelf decides.</p></div>
+    <p class="note">This list feeds the budget rotation: roast chicken, smash burger bowl and French dip, with your usual breakfasts, snacks and shakes. Sizes are fitted the same way, so your calories and protein stay on target. ${on ? "The budget rotation is on." : "Turn it on so the daily plan matches the list."}</p>
+    <div class="rowbtns"><button class="btn ${on ? "ghost" : ""}" onclick="setBudget(${on ? "false" : "true"})">${on ? "Back to the full rotation" : "Use the budget rotation"}</button></div>
+    ${L.sections.map((sec) => `<div class="eyebrow" style="margin-top:10px">${esc(sec.section)}</div>${sec.items.map((it) => `<div class="frow"><span class="fn">${esc(it.name)}<small>${esc(it.where)}${it.item && it.where === "Costco" ? ": " + esc(it.item) : ""}${it.note ? " · " + esc(it.note) : ""}</small></span><span class="fv">${esc(it.buy)} · ${it.est ? "~" : ""}${money(it.cost)}</span></div>`).join("")}`).join("")}
+    ${L.unpriced.length ? `<p class="note">Not priced: ${L.unpriced.map(esc).join(", ")}.</p>` : ""}
+    <p class="note">One run covers the meat, dairy, eggs, bread, potatoes and frozen berries: freeze the meat for every cook after the first on the day you buy it, and move each cook's meat to the fridge two nights before. Salad greens, mushrooms, cucumbers and bananas will not all keep two weeks: buy the first week's now and the second week's next weekend. Same items, same total.</p>
+    <div class="eyebrow" style="margin-top:12px">Pantry · check stock, not priced</div><p class="note">${L.pantry.map(esc).join(", ")}.</p>
+    <p class="note">Steak &amp; eggs comes off the top round on this list. For sirloin instead, add 2 lb, about $26.</p>
+    <p class="note">The list is rebuilt from your target every time you open it, so it follows the line through 2027 and the 2028 cut: more food on the gain, less on the trim, the same shop.</p>
+    <div class="rowbtns"><button class="btn ghost" onclick="roadSheet()">🗺 Food road 2027–28</button></div>`);
+};
+window.setBudget = (on) => { S.nutri.budget = !!on; save(); render(); budgetSheet(); };
+// ROAD (v71): the dated food line for 2027–2028. Every number comes from NUTRI.foodRoad on today's 7-day average
+// (else the last weigh-in), the measured maintenance and the tape's lean mass.
+const roadNow = () => {
+  const today = keyOf(todayUTC()), bk = Object.keys(S.bw).filter((k) => DK_RE.test(k) && Number.isFinite(+S.bw[k])).sort();
+  const avg = NUTRI.avgIn(S.bw, keyOf(todayUTC() - 6 * E.MS_DAY), today), w = avg != null ? avg : bk.length ? +S.bw[bk[bk.length - 1]] : null;
+  let lean = null; try { const pts = GOALS.leanSeries(S.meas, S.bw, S.settings.heightIn).points; if (pts.length) lean = pts[pts.length - 1].v; } catch (e) { lean = null; }
+  return w == null ? null : NUTRI.foodRoad({ today, w, maint: (S.nutri.maint || {}).kcal, lean, road: ROADOPT() });
+};
+window.roadSheet = () => {
+  const R = roadNow(), O = ROADOPT(), RD = NUTRI.ROAD, full = (dk) => new Date(Date.parse(dk)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const span = (a, b) => `${a.slice(0, 4) === b.slice(0, 4) ? fmtShort(Date.parse(a)) : full(a)} – ${full(b)}`, n = (x) => x.toLocaleString("en-US"), rng = (a, b, f) => (a === b ? f(a) : `${f(a)}–${f(b)}`), usd = (x) => "$" + Math.round(x);
+  const head = `<button class="closex" onclick="closeSheet()">×</button><h2>🗺 Food road · 2027–2028</h2>
+    <p class="note">Your line, dated. Hold through the January test, gain ${NUTRI.PACE.target} lb a week from ${full(O.gainFrom)}, hold at the class weight through the meets, cut after the final test (${full(O.test)}). The calories sit on your measured maintenance and the dates move with your weigh-ins. It is the plan to eat by, not a forecast of the scale.</p>`;
+  if (!R) return openSheet(head + `<p class="note">Log a morning weigh-in first: the line starts from your 7-day average.</p>`);
+  const cls = `<div class="eyebrow" style="margin-top:12px">Class for the final meet</div>
+    <div class="seg" role="group" aria-label="Class for the final meet"><button class="y ${R.cls === 90 ? "on" : ""}" aria-pressed="${R.cls === 90}" onclick="setRoadClass(90)">90 kg · hold at ${NUTRI.roadTarget({ ...O, cls: 90 }, O.test)} lb</button><button class="y ${R.cls === 100 ? "on" : ""}" aria-pressed="${R.cls === 100}" onclick="setRoadClass(100)">100 kg · gain to ${RD.goal} lb</button></div>
+    <p class="note">The 90 kg limit is ${RD.limit[90]} lb. Through the June meet the gain stops ${RD.margin} lb inside it, about twice a normal morning's swing on the scale. After June the choice is yours: stay a 90 and hold there, or lift the final meet at 100 kg and run the gain to ${RD.goal} lb. 3/4/5 counts the same in either class.</p>`;
+  const rows = R.phases.map((p) => `<div class="frow"><span class="fn">${esc(NUTRI.MODES[p.mode].label)}<small>${span(p.from, p.to)} · ${rng(p.w0, p.w1, (x) => x)} lb · two-week list about ${rng(p.cost[0], p.cost[1], usd)}</small></span><span class="fv">${rng(p.kcal0, p.kcal1, n)} kcal</span></div>`).join("");
+  const c = R.cut, cutRow = `<div class="frow"><span class="fn">${esc(NUTRI.MODES.trim.label)} · the cut to ${c.to}%<small>from ${full(c.from)} · about 1 lb a week · two-week list about ${usd(c.cost)}</small></span><span class="fv">${n(c.kcal)} kcal</span></div>
+    <p class="note">${c.at == null ? "Log waist and neck to size the cut: it runs to 15% on the tape." : c.lb > 0 ? `At today's lean mass ${c.to}% is ${c.at} lb: ${c.lb} lb to lose from ${c.w0}, about ${c.weeks} weeks (to ${full(c.until)}) in trims of six weeks at most with two weeks at maintenance between them. That is the long end: every pound of muscle added before then raises the ${c.to}% weight by 1.2 lb and shortens the cut.` : `At today's lean mass ${c.to}% is ${c.at} lb: you would already be there.`} The tape ends it, then the slow gain toward ${RD.goal} lb at ${c.to}% starts again.</p>`;
+  const checks = R.checks.length ? `<div class="eyebrow" style="margin-top:12px">At the scale</div>${R.checks.map((k) => `<div class="frow"><span class="fn">${esc(k.name)} · ${full(k.dk)}<small>${k.cls === 90 ? `${k.inside} lb inside the 90 kg limit (${RD.limit[90]} lb)` : `${k.over90} lb over the 90 kg limit: a 100 kg lifter`}</small></span><span class="fv">${k.w} lb · ${k.cls} kg</span></div>`).join("")}
+    <p class="note">USPA weighs you in on the morning of the meet, or up to 24 hours before if the director offers it. You get one official weigh-in and can step back on the scale until the session closes (rules 5.1.2, 5.1.8). Weigh in the way you weigh every morning: after the bathroom, before food or drink.</p>` : "";
+  const marks = R.marks.length ? `<details class="proto"><summary>The line, month by month (7-day average)</summary><div class="tablewrap" style="margin-top:8px"><table><tr><th>First Monday</th><th>On the line</th></tr>${R.marks.map((m) => `<tr><td>${full(m.dk)}</td><td>${m.w} lb</td></tr>`).join("")}</table></div></details>` : "";
+  openSheet(head + cls + `<div class="eyebrow" style="margin-top:12px">The stretches · from ${R.w0} lb today</div>${rows}${cutRow}${checks}${marks}
+    <div class="rowbtns"><button class="btn ghost" onclick="budgetSheet()">🧾 Two-week list</button><button class="btn ghost" onclick="prepSheet()">🗓 This week's prep</button></div>`);
+};
+window.setRoadClass = (k) => { if (k === 100) S.settings.cls = 100; else delete S.settings.cls; save(); render(); roadSheet(); };
 window.rulesSheet = () => openSheet(`<button class="closex" onclick="closeSheet()">×</button><h2>📏 The rules</h2>
   <p class="note">Strict means steady, not perfect: the same weighed food logged the same way every day calibrates itself; an unlogged meal now and then cannot be calibrated out.</p>
   <ol class="cues">${NUTRI.RULES.map((x) => `<li><b>${esc(x.t)}</b><br><span class="note">${esc(x.why)}</span></li>`).join("")}</ol>
@@ -1138,7 +1185,7 @@ function goalInput() {
   const cw = Math.max(1, Math.min(loc.wave || 1, 19)), cb = E.cbFor(cw, GX()), goal = { bn: 315, sq: 405, dl: 495 }, eta = {};
   for (const L of E.LIFTS) { const w = E.etaWave(L, goal[L], GX()); eta[L] = w ? { wave: w, ms: E.waveStartUTC(w, off) } : null; }
   const sleepMap = {}; for (const [k, l] of Object.entries(S.logs)) if (l && Number.isFinite(l.sleep)) sleepMap[k] = l.sleep;
-  const dec = NUTRI.decision(S.bw, S.meas, { mode: S.nutri.mode, since: S.nutri.since, sleep: sleepMap, today: keyOf(t), blocked: NO_TRIM(), bf: lastBF() });
+  const dec = NUTRI.decision(S.bw, S.meas, { mode: S.nutri.mode, since: S.nutri.since, sleep: sleepMap, today: keyOf(t), blocked: NO_TRIM(), bf: lastBF(), road: ROADOPT() });
   return { meas: S.meas, bw: S.bw, photos: S.photos || {}, today: keyOf(t), deadline: E.waveStartUTC(45, off), height: S.settings.heightIn || GOALS.HEIGHT_IN,
     strength: { now: cb, goal, eta }, regions: GOALS.weekRegions(week), regionWave: wv, adherence: adherence28(), sleepAvg: sleepAvg7(), bwRatePerWeek: dec.rate };
 }
@@ -1636,13 +1683,13 @@ function renderTrends() {
   const lastOf = (f) => { for (let i = mk.length - 1; i >= 0; i--) if (Number.isFinite(S.meas[mk[i]][f])) return S.meas[mk[i]][f]; return ""; };
   const ratio = lastOf("sh") && lastOf("wa") ? lastOf("sh") / lastOf("wa") : null;
   const sleepMap = {}; for (const [k, l] of Object.entries(S.logs)) if (l && Number.isFinite(l.sleep)) sleepMap[k] = l.sleep;
-  const dec = NUTRI.decision(S.bw, S.meas, { mode: S.nutri.mode, since: S.nutri.since, sleep: sleepMap, today: keyOf(todayUTC()), blocked: NO_TRIM(), bf: lastBF() });
+  const dec = NUTRI.decision(S.bw, S.meas, { mode: S.nutri.mode, since: S.nutri.since, sleep: sleepMap, today: keyOf(todayUTC()), blocked: NO_TRIM(), bf: lastBF(), road: ROADOPT() });
   const verdict = (() => {
     const w = dec.dW, since = S.nutri.since || "the phase began";
     if (w == null) return `Measure the waist again this phase: the verdict compares it with its value when ${S.nutri.since ? "the phase began (" + S.nutri.since + ")" : "the phase began"}.`;
     const wt = `Waist ${w >= 0 ? "+" : ""}${w}" since ${since}`;
     if (trimming) return w <= -0.5 ? `✅ ${wt}: the trim is coming off the middle.` : `${wt}. The trim ends at −1" or −6 lb on the 7-day average, whichever comes first.`;
-    if (w >= 1) return `⚠️ ${wt}: that is the trim trigger. See the decision rule below.`;
+    if (w >= 1) return NUTRI.roadPhase(ROADOPT(), keyOf(todayUTC())) === "run" ? `⚠️ ${wt}: on your 2027 line that is where the gain stops. See the decision rule below.` : `⚠️ ${wt}: that is the trim trigger. See the decision rule below.`;
     if (w > 0.25) return `${wt}: creeping. The decision rule acts at +1".`;
     return dec.rate != null && dec.rate > 0 ? `✅ ${wt} while the scale climbs: building, not padding.` : `✅ ${wt}.`;
   })();
@@ -1666,7 +1713,7 @@ function renderTrends() {
       <div class="rowbtns">${modeBtn("maintain")}${modeBtn("trim")}${modeBtn("gain")}</div>
       <label class="note" style="display:block;margin-top:6px">Phase started <input type="date" id="nsince" value="${esc(S.nutri.since || "")}" max="${keyOf(todayUTC())}" onchange="setNutriSince(this.value)"></label>
       <p class="note">${esc(T.rate)} · ${T.p}P / ${T.f}F / ${T.c}C · fibre ${T.fib} g${T.adj ? ` (applied ${T.adj > 0 ? "+" : ""}${T.adj} kcal)` : ""}. ${esc(T.why)}${end ? ` Trim ends <b style="color:var(--chalk)">${end}</b>.` : ""}${overdue ? " <b style=\"color:var(--amber,#d9a441)\">Trim window is over — switch back to GAIN.</b>" : ""}</p>
-      <p class="note">Phase 1 now: ${esc(NUTRI.PHASES[0].name)} → ${esc(NUTRI.PHASES[0].target)} by ${esc(NUTRI.PHASES[0].by)}. Phase 2: ${esc(NUTRI.PHASES[1].name)}, ${esc(NUTRI.PHASES[1].by)} — ${esc(NUTRI.PHASES[1].target)}.</p>
+      <p class="note">Phase 1 now: ${esc(NUTRI.PHASES[0].name)} → ${esc(NUTRI.PHASES[0].target)} by ${esc(NUTRI.PHASES[0].by)}. The lifts have their own line: 315 / 405 / 495 at the final test (${esc(ROADOPT().test)}). Phase 2: ${esc(NUTRI.PHASES[1].name)}, ${esc(NUTRI.PHASES[1].by)} — ${esc(NUTRI.PHASES[1].target)}.</p>
       <div class="note" style="margin-top:8px">Usual shift nights (the bag gets packed):</div>
       <div class="seg" role="group" aria-label="Usual shift nights">${[1, 2, 3, 4, 5, 6].map((d) => { const on = (S.nutri.shiftDays || []).includes(d); return `<button class="y ${on ? "on" : ""}" aria-pressed="${on}" onclick="toggleShiftDay(${d})">${["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d]}</button>`; }).join("")}</div>
       ${maintBlock}
@@ -1677,7 +1724,7 @@ function renderTrends() {
       <p class="note">${esc(dec.reason)}</p>
       ${canApply ? `<div class="rowbtns"><button class="btn" onclick="applyAdj(${dec.kcal})">Apply ${dec.kcal > 0 ? "+" : "−"}${Math.abs(dec.kcal)} kcal</button></div>` : recent && dec.kcal ? `<p class="note">Applied ${S.nutri.adjAt}: give it a week on the scale before the next change.</p>` : ""}
       ${dec.mode && dec.mode !== S.nutri.mode ? `<div class="rowbtns"><button class="btn" onclick="setNutriMode('${dec.mode}')">${dec.mode === "trim" ? `Start the trim (until ${esc(dec.end || "")} at the latest)` : dec.mode === "maintain" ? "Hold maintenance" : "Back to gaining"}</button></div>` : ""}
-      <div class="rowbtns"><button class="btn ghost" onclick="recipeSheet()">🍳 Recipes</button><button class="btn ghost" onclick="prepSheet()">🗓 Prep &amp; Costco list</button><button class="btn ghost" onclick="rulesSheet()">📏 The rules</button><button class="btn ghost" onclick="suppSheet()">💊 Supplements</button></div></div>`;
+      <div class="rowbtns"><button class="btn ghost" onclick="roadSheet()">🗺 Food road 2027–28</button><button class="btn ghost" onclick="recipeSheet()">🍳 Recipes</button><button class="btn ghost" onclick="prepSheet()">🗓 Prep &amp; Costco list</button><button class="btn ghost" onclick="rulesSheet()">📏 The rules</button><button class="btn ghost" onclick="suppSheet()">💊 Supplements</button></div></div>`;
   })();
   const measCard = `<div class="card single"><div class="eyebrow sig">Waist &amp; frame — the auditor</div>
     <p class="note">Abs are a body-fat number, not a training one. Waist is the metric that tells you whether the scale climbing is muscle or padding.</p>
@@ -1703,7 +1750,7 @@ function renderTrends() {
       <div class="chartwrap">${svgChart(bwPts, { band, unit: " lb", empty: "Log a morning weigh-in on the Today tab and the road to 200 draws itself." })}</div>
       <div class="legend"><span><span class="k" style="background:#e9e7e1"></span>morning weigh-ins</span><span><span class="k" style="background:rgba(255,178,36,.5)"></span>${trimming ? `trim band (${PACE.trimSlow * 100}–${PACE.trimFast * 100}% of bodyweight a week)` : holding ? `hold band (±${PACE.target} lb/wk)` : `on-pace band (+${PACE.flat}–${PACE.fast} lb/wk)`} from this phase's first weigh-in</span></div>
       ${wkAvg.length ? `<div class="tablewrap" style="margin-top:10px"><table><tr><th>Week of</th><th>Avg</th><th>Δ</th><th>Call</th></tr>${wkAvg.map((r) => `<tr><td>${r.wk}</td><td>${r.avg}</td><td>${r.d === null ? "—" : (r.d > 0 ? "+" : "") + r.d}</td><td class="note">${r.call}</td></tr>`).join("")}</table></div>` : ""}
-      <p class="note" style="margin-top:8px">${esc(fuelTargets().label)}: ${fuelTargets().kcal} kcal · P ${fuelTargets().p} · ${esc(fuelTargets().rate)}. A trim starts at waist +1" since the phase began (or tape 18%+ at the end of a maintenance block), runs six weeks at most and never in Cycles 5–6. Goal: <b style="color:var(--chalk)">200 @ 15%</b> ≈ 170 lb lean.</p></div>
+      <p class="note" style="margin-top:8px">${esc(fuelTargets().label)}: ${fuelTargets().kcal} kcal · P ${fuelTargets().p} · ${esc(fuelTargets().rate)}. On your 2027 line no trim starts before the final test: the gain stops at the class weight or at waist +1", and the cut comes after it (see the food road). Off the line, a trim starts at waist +1" since the phase began (or tape 18%+ at the end of a maintenance block), runs six weeks at most and never in Cycles 5–6. Goal: <b style="color:var(--chalk)">200 @ 15%</b> ≈ 170 lb lean.</p></div>
     <div class="card"><div class="eyebrow sig">Strength</div>
       <div class="seg" style="flex-wrap:wrap">${Object.keys(TREND).map((L) => `<button class="y ${trendLift === L ? "on" : ""}" onclick="trendLift='${L}';render()">${TREND[L][0]}</button>`).join("")}</div>
       <div class="chartwrap">${svgChart(e1s, { line2: baseLine, unit: added ? " lb added" : " lb est. max", extraY: tops.map((p) => p.y), empty: "Log and rate your " + TREND[trendLift][0].toLowerCase() + " top set to start this chart." })}</div>
@@ -1885,7 +1932,7 @@ window.goTab = (id) => {
   if (id === "road") setTimeout(() => { const el = document.querySelector(".wavecard.now"); if (el) el.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); }, 60);
 };
 function render() {
-  try { renderInner(); } catch (e) { renderRecovery(e); }
+  try { NUTRI.useRotation(S && S.nutri && S.nutri.budget ? "budget" : "standard"); renderInner(); } catch (e) { renderRecovery(e); }
 }
 // DATA-2: a screen that throws on the saved data never leaves the app blank: back up, import, undo, erase
 function renderRecovery(e) {

@@ -1922,5 +1922,125 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   ok(E.showWeek("2026-12-09").lines.length === copy.length - 1, "show week: callers get a copy of the lines");
 }
 
+// ═══ BUDGET (v71): the budget rotation and the priced two-week Costco list ═══
+{
+  const NB = require("./nutrition.js");
+  const D14 = [...Array(14).keys()].map((i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
+  eq(NB.useRotation("budget"), "budget", "budget: the rotation switches on");
+  let worst = 0, minP = 999, wkWorst = 0; const mains = new Set();
+  for (let kc = 2300; kc <= 3300; kc += 50) for (const t of ["shift", "off", "rest"]) {
+    for (const dk of D14) { const pl = NB.dayPlan(t, kc, dk); worst = Math.max(worst, Math.abs(pl.total.kcal - kc) / kc); minP = Math.min(minP, pl.total.p); }
+    if (t !== "rest") for (const w0 of [0, 7]) { const wk = D14.slice(w0, w0 + 7).reduce((a, dk, i) => a + NB.dayPlan(i === 0 ? "rest" : t, kc, dk).total.kcal, 0) / 7; wkWorst = Math.max(wkWorst, Math.abs(wk - kc) / kc); }
+  }
+  for (const dk of D14) { const b = NB.blockOf(dk); mains.add(b.lunch); mains.add(b.dinner); }
+  ok(worst <= 0.035 && wkWorst <= 0.025 && minP >= 200, `budget: every day within 3.5% (worst ${(worst * 100).toFixed(1)}%), every week within 2.5% (worst ${(wkWorst * 100).toFixed(1)}%), protein 200 g+ (lowest ${minP})`);
+  eq([...mains].sort(), ["frenchDip", "roastChicken", "smashBurgerBowl"], "budget: three batch dishes, nothing else");
+  ok(/top round/.test(NB.prepWeek("2026-12-13", 2800)[0].steakNote), "budget: the prep note sears top round for steak & eggs");
+  eq(NB.useRotation("standard"), "standard", "budget: and switches off");
+  ok(/sirloin/.test(NB.prepWeek("2026-12-13", 2800)[0].steakNote), "full rotation: the prep note still sears sirloin");
+  for (const kc of [2300, 2800, 2925, 3075, 3300]) { const L = NB.shopList2("2026-12-08", kc); ok(L.total < 300 && L.total > 200 && !L.unpriced.length, `budget: at ${kc} kcal the two-week list prices every line and comes to $${L.total}, under $300`); }
+  const L = NB.shopList2("2026-12-08", 2800);
+  eq([L.from, L.to, NB.shopList2("2026-12-13", 2800).from], ["2026-12-13", "2026-12-26", "2026-12-13"], "budget: the list covers the two weeks from the next Sunday, or from today on a Sunday");
+  const lines = L.sections.flatMap((x) => x.items);
+  ok(!lines.some((i) => /sirloin|flank|tenderloin|ahi|sockeye|shrimp/i.test(i.food)), "budget: none of the pricey cuts is on the list");
+  ok(/steak & eggs/.test(lines.find((i) => i.food === "topRound").note), "budget: steak & eggs comes off the top round");
+  eq(Math.round(lines.reduce((a, i) => a + i.cost, 0) * 100) / 100, L.total, "budget: the total is the sum of its lines");
+  ok(lines.every((i) => { const P = NB.PRICE[i.food]; const got = P.lb != null ? parseFloat(i.buy) * 453.59237 : parseFloat(i.buy) * P.g; return got >= i.g * (1 - (P.tol || 0.06)); }), "budget: every line buys what the two weeks need");
+  ok(lines.every((i) => NB.PRICE[i.food].est || NB.PRICE[i.food].src), "budget: every price is either sourced or marked as an estimate");
+  const before = NB.blockOf("2026-12-17").dinner; NB.shopList2("2026-12-08", 2800);
+  eq([before, NB.blockOf("2026-12-17").dinner], ["hawaiianSirloin", "hawaiianSirloin"], "budget: pricing the list does not switch the plan");
+}
+
+// ═══ FOOD ROAD (v71): the lifter's dated 2027–2028 line: the rule's call, the class weight, the cut ═══
+{
+  const NR = require("./nutrition.js");
+  const R90 = { gainFrom: "2027-01-04", mid: "2027-06-18", test: "2027-12-31", cls: 90 }, R100 = { ...R90, cls: 100 };
+  const dkAt = (from, i) => new Date(Date.parse(from) + i * 86400000).toISOString().slice(0, 10);
+  const run = (from, n, f) => { const o = {}; for (let i = 0; i < n; i++) o[dkAt(from, i)] = typeof f === "function" ? +f(i).toFixed(2) : f; return o; };
+  const call = (bw, meas, o) => NR.decision(bw, meas, { blocked: E.noTrimWindows(0), ...o });
+  // the calendar the shell hands over: the Wave 7 Monday, the Wave 12 test and, with the Jan 1, 2028 meet date, the final test
+  const dk = (t) => new Date(t).toISOString().slice(0, 10), al = E.meetAlign("2028-01-01", [], Date.parse("2026-12-08"), Date.parse("2026-12-07"));
+  eq([dk(E.waveStartUTC(7, al.segments)), dk(E.sessionDayUTC(12, 4, 5, al.segments)), dk(E.sessionDayUTC(18, 4, 5, al.segments))], [R90.gainFrom, R90.mid, R90.test], "road: the gain starts on the Wave 7 Monday, June's meet is the Wave 12 test, the final test is Dec 31, 2027");
+  // stretches, classes, targets
+  eq(["2026-12-08", "2027-01-03", "2027-01-04", "2028-01-02", "2028-01-03", "2028-12-29", "2028-12-30"].map((d) => NR.roadPhase(R90, d)), ["pre", "pre", "run", "run", "cut", "cut", null], "road: before the gain, the run through the final test's weekend, a year of cut by the tape, then the usual rules");
+  eq(NR.roadPhase(null, "2027-03-01"), null, "road: no road, no stretch"); eq(NR.roadPhase({ gainFrom: "x", mid: "2027-06-18", test: "2027-12-31" }, "2027-03-01"), null, "road: a malformed road is ignored");
+  eq([NR.roadTarget(R90, "2027-03-01"), NR.roadTarget(R100, "2027-06-20"), NR.roadTarget(R100, "2027-06-21"), NR.roadTarget(R90, "2027-12-31")], [196, 196, 200, 196], "road: 196 lb through the June meet for either class, then 200 for a 100 kg lifter and 196 for a 90");
+  eq(+(NR.ROAD.limit[90] - NR.roadTarget(R90, "2027-06-18")).toFixed(1), 2.4, "road: the class weight sits 2.4 lb inside the 90 kg limit");
+  ok(Math.abs(90 * 2.20462 - NR.ROAD.limit[90]) < 0.05 && NR.ROAD.limit[100] <= 100 * 2.20462, "road: the limits are 90 kg and 100 kg in lb, rounded down");
+  // before the gain: hold, and the 18% tape trigger never calls the January trim
+  const dec26 = run("2026-11-01", 38, 191), sl26 = run("2026-11-01", 38, 8), M26 = { mode: "maintain", since: "2026-11-01", sleep: sl26, today: "2026-12-08", bf: { v: 19.5, dk: "2026-12-01" } };
+  const pre = call(dec26, {}, { ...M26, road: R90 });
+  ok(pre.mode === "maintain" && pre.gate == null && /gain starts 2027-01-04/.test(pre.reason) && /no trim starts before the final test \(2027-12-31\)/.test(pre.reason), "road: today the call is to hold, and no trim waits behind the January test: " + pre.reason);
+  ok(call(dec26, {}, M26).gate === "cycle", "road: without the road the same day still reads as a trim held by Cycles 5–6");
+  // Jan 4: the gain, not the trim
+  const jan = run("2026-11-01", 65, 191), slJ = run("2026-11-01", 65, 8), MJ = { mode: "maintain", since: "2026-11-01", sleep: slJ, today: "2027-01-04", bf: { v: 19.5, dk: "2027-01-02" } };
+  const j4 = call(jan, {}, { ...MJ, road: R90 });
+  ok(j4.mode === "gain" && /gain 0.25 lb a week to 196 lb/.test(j4.reason) && /No trim before the final test/.test(j4.reason), "road: Jan 4 at tape 19.5% = the gain: " + j4.reason);
+  eq(call(jan, {}, MJ).mode, "trim", "road: without the road Jan 4 at 19.5% is still the six-week trim");
+  // gaining on the line: the pace rule still steers, the class weight stops it
+  const up = (from, n, w0, perDay) => run(from, n, (i) => w0 + i * perDay), G = { mode: "gain", since: "2027-01-04" };
+  const onPace = call(up("2027-01-04", 60, 191, 0.25 / 7), {}, { ...G, today: "2027-03-04", road: R90 });
+  ok(onPace.mode === "gain" && /On pace/.test(onPace.reason) && onPace.kcal === 0, "road: gaining at 0.25 lb a week reads on pace: " + onPace.reason);
+  ok(call(up("2027-01-04", 29, 191, 0.7 / 7), {}, { ...G, today: "2027-02-01", road: R90 }).kcal === -150 && call(up("2027-01-04", 29, 191, 0), {}, { ...G, today: "2027-02-01", road: R90 }).kcal === 150, "road: too fast still drops 150, flat still adds 150");
+  const at196 = call(up("2027-01-04", 141, 191.2, 0.25 / 7), {}, { ...G, today: "2027-05-24", road: R90 });
+  ok(at196.mode === "maintain" && /196 lb keeps you 2.4 lb inside the 90 kg limit \(198.4 lb\)/.test(at196.reason) && /through the June meet \(2027-06-18\)/.test(at196.reason) && !/100 kg class/.test(at196.reason), "road: at 196 lb before June the gain holds for the meet: " + at196.reason);
+  ok(/resumes after it/.test(call(up("2027-01-04", 141, 191.2, 0.25 / 7), {}, { ...G, today: "2027-05-24", road: R100 }).reason), "road: a 100 kg lifter is told the gain resumes after June");
+  // holding at the class weight: stays held within a pound, resumes below it
+  const H = { mode: "maintain", since: "2027-05-24", sleep: run("2027-05-24", 200, 8) };
+  eq([196.2, 195.4, 194.8].map((w) => call(run("2027-05-24", 20, w), {}, { ...H, today: "2027-06-12", road: R90 }).mode), ["maintain", "maintain", "gain"], "road: a hold at 196 stays a hold within a pound and resumes below it");
+  // after June: a 90 holds to the final test, a 100 runs to 200
+  const jul90 = call(run("2027-05-24", 60, 196.1), {}, { ...H, today: "2027-07-12", road: R90 }), jul100 = call(run("2027-05-24", 60, 196.1), {}, { ...H, today: "2027-07-12", road: R100 });
+  ok(jul90.mode === "maintain" && /through the final test \(2027-12-31\)/.test(jul90.reason) && /lift the final meet in the 100 kg class/.test(jul90.reason), "road: after June a 90 kg lifter holds, and is told what 100 kg changes: " + jul90.reason);
+  ok(jul100.mode === "gain" && /to 200 lb/.test(jul100.reason), "road: after June a 100 kg lifter gains to 200: " + jul100.reason);
+  const at200 = call(run("2027-06-21", 120, 200.1), {}, { mode: "gain", since: "2027-06-21", today: "2027-10-12", road: R100 });
+  ok(at200.mode === "maintain" && /gain to 200 lb is done/.test(at200.reason), "road: at 200 lb the gain is done: " + at200.reason);
+  // the waist stops the gain; it never starts a trim before the final test
+  const waist = { "2027-01-04": { wa: 34 }, "2027-03-29": { wa: 35 } }, wBw = up("2027-01-04", 90, 191, 0.25 / 7);
+  const wG = call(wBw, waist, { ...G, today: "2027-03-30", sleep: run("2027-01-04", 90, 8), road: R90 }), wM = call(run("2027-03-30", 30, 194), waist, { mode: "maintain", since: "2027-03-30", today: "2027-04-20", sleep: run("2027-03-30", 30, 8), road: R90 });
+  ok(wG.mode === "maintain" && /Waist \+1" since the gain began \(2027-01-04\)/.test(wG.reason) && /trim waits for the final test/.test(wG.reason), "road: waist +1 in. stops the gain, with no trim: " + wG.reason);
+  eq(wM.mode, "maintain", "road: and it stays stopped after the switch to MAINTAIN (the waist is read from the gain's first day, not the phase's)");
+  eq(call(wBw, waist, { ...G, today: "2027-03-30", sleep: run("2027-01-04", 90, 8) }).mode, "trim", "road: without the road the same waist is the trim");
+  eq(call(wBw, { "2026-12-14": { wa: 34 }, "2027-03-29": { wa: 34.5 } }, { ...G, today: "2027-03-30", road: R90 }).mode, "gain", "road: half an inch keeps gaining");
+  // a trim he starts himself on the line still runs by the trim rules
+  ok(/Keep trimming/.test(call(run("2027-02-01", 14, (i) => 193 - i * 0.14), {}, { mode: "trim", since: "2027-02-01", today: "2027-02-14", sleep: run("2027-02-01", 14, 8), road: R90 }).reason), "road: a trim started by hand is still tracked");
+  // the cut after the final test: by the tape, a trim at a time, two weeks at maintenance between
+  const y28 = run("2027-10-01", 200, 196), s28 = run("2027-10-01", 200, 8), C = { mode: "maintain", since: "2027-05-24", sleep: s28, road: R90 };
+  eq(call(y28, {}, { ...C, today: "2028-01-01", bf: { v: 19.5, dk: "2027-12-27" } }).mode, "maintain", "road: the meet's own weekend is still a hold");
+  const c1 = call(y28, {}, { ...C, today: "2028-01-03", bf: { v: 19.5, dk: "2027-12-27" } });
+  ok(c1.mode === "trim" && /the cut runs to 15%/.test(c1.reason) && c1.end === "2028-02-14", "road: the Monday after the final test the cut starts: " + c1.reason);
+  ok(/Measure waist and neck/.test(call(y28, {}, { ...C, today: "2028-01-03", bf: { v: 19.5, dk: "2027-10-01" } }).reason) && call(y28, {}, { ...C, today: "2028-01-03" }).mode === "maintain", "road: no fresh tape reading, no cut call: measure first");
+  eq(call(y28, {}, { ...C, today: "2028-01-03", bf: { v: 19.5, dk: "2027-12-27" }, sleep: {} }).gate, "sleep-unknown", "road: the sleep gate still guards the cut's trims");
+  const tr = run("2028-01-03", 43, (i) => 196 - i * 0.14), T = { mode: "trim", since: "2028-01-03", sleep: run("2028-01-03", 60, 8), road: R90 };
+  const capd = call(tr, {}, { ...T, today: "2028-02-14" });
+  ok(capd.mode === "maintain" && /Hold maintenance for two weeks/.test(capd.reason), "road: a finished trim hands to two weeks at maintenance, not to a gain: " + capd.reason);
+  ok(call(tr, {}, { ...T, today: "2028-02-01", bf: { v: 14.9, dk: "2028-01-31" } }).mode === "gain" && /Keep trimming/.test(call(tr, {}, { ...T, today: "2028-02-01", bf: { v: 16.2, dk: "2028-01-31" } }).reason), "road: a tape reading of 15% or less during a trim ends the cut; 16.2% keeps it going");
+  const hold = { mode: "maintain", since: "2028-02-14", sleep: run("2028-02-14", 40, 8), road: R90 }, hb = run("2028-02-14", 40, 190);
+  const wait = call(hb, {}, { ...hold, today: "2028-02-20", bf: { v: 17, dk: "2028-02-14" } }), again = call(hb, {}, { ...hold, today: "2028-02-28", bf: { v: 17, dk: "2028-02-14" } });
+  ok(wait.mode === "maintain" && /next trim starts 2028-02-28/.test(wait.reason), "road: between trims, two weeks at maintenance first: " + wait.reason);
+  ok(again.mode === "trim" && /the cut runs to 15%/.test(again.reason), "road: then the tape calls the next trim: " + again.reason);
+  const done = call(hb, {}, { ...hold, today: "2028-02-28", bf: { v: 15.6, dk: "2028-02-27" } });
+  ok(done.mode === "gain" && /within a point of 15%/.test(done.reason), "road: within a point of 15% the cut is done and the slow gain is back: " + done.reason);
+  eq(call(run("2028-12-01", 60, 190), {}, { mode: "maintain", since: "2028-12-01", sleep: run("2028-12-01", 60, 8), today: "2029-01-10", bf: { v: 17, dk: "2029-01-02" }, road: R90 }).mode, "maintain", "road: a year after the final test the usual 18% rule is back");
+  eq(call(run("2028-06-01", 60, 190), {}, { mode: "maintain", since: "2028-06-01", sleep: run("2028-06-01", 60, 8), today: "2028-07-10", bf: { v: 17, dk: "2028-07-01" }, road: R90 }).mode, "trim", "road: inside that year 17% on the tape still calls a trim");
+  // the line ahead, dated
+  const F = NR.foodRoad({ today: "2026-12-08", w: 191, maint: 2800, lean: 154.7, road: R90 }), F100 = NR.foodRoad({ today: "2026-12-08", w: 191, maint: 2800, lean: 154.7, road: R100 });
+  eq(F.phases.map((p) => [p.mode, p.from, p.to, p.w0, p.w1, p.kcal0, p.kcal1]), [["maintain", "2026-12-08", "2027-01-03", 191, 191, 2800, 2800], ["gain", "2027-01-04", "2027-05-23", 191, 196, 2925, 2975], ["maintain", "2027-05-24", "2028-01-02", 196, 196, 2850, 2850]], "road: a 90 kg lifter holds to Jan 3, gains to 196 by May 23 and holds through the final test");
+  eq(F100.phases.map((p) => [p.mode, p.from, p.to, p.w1, p.kcal1]), [["maintain", "2026-12-08", "2027-01-03", 191, 2800], ["gain", "2027-01-04", "2027-05-23", 196, 2975], ["maintain", "2027-05-24", "2027-06-20", 196, 2850], ["gain", "2027-06-21", "2027-10-10", 200, 3025], ["maintain", "2027-10-11", "2028-01-02", 200, 2900]], "road: a 100 kg lifter holds at 196 for June, then gains to 200 by Oct 10");
+  ok(F.phases.concat(F100.phases).every((p, i, a) => i === 0 || a[i - 1].to >= p.from || dkAt(a[i - 1].to, 1) === p.from) && F.phases.every((p, i) => i === 0 || dkAt(F.phases[i - 1].to, 1) === p.from), "road: the stretches leave no gap between them");
+  eq(F.checks.map((c) => [c.id, c.dk, c.w, c.cls, c.inside]), [["june", "2027-06-18", 196, 90, 2.4], ["final", "2027-12-31", 196, 90, 2.4]], "road: at 90 kg both meets are 2.4 lb inside the limit");
+  eq(F100.checks.map((c) => [c.id, c.w, c.cls, c.over90]), [["june", 196, 90, -2.4], ["final", 200, 100, 1.6]], "road: at 200 lb the final meet is 1.6 lb over the 90 kg limit, a 100 kg lifter");
+  eq([F.cut.from, F.cut.kcal, F.cut.at, F.cut.lb, F.cut.trims, F.cut.weeks, F.cut.until], ["2028-01-03", 2350, 182, 14, 3, 18, "2028-05-08"], "road: the cut starts Jan 3, 2028 at 500 under; at today's lean mass 15% is 182 lb");
+  eq(+(154.7 / 0.85).toFixed(1), F.cut.at, "road: the 15% weight is the lean mass over 0.85");
+  eq(F.marks.filter((m) => ["2027-01-04", "2027-03-01", "2027-06-07", "2027-12-06"].includes(m.dk)).map((m) => m.w), [191, 193, 196, 196], "road: the monthly marks follow 0.25 lb a week to the class weight");
+  ok(F.marks.every((m) => new Date(m.dk).getUTCDay() === 1 && +m.dk.slice(8) <= 7) && F.marks.length === 12, "road: one mark for the first Monday of each month of 2027");
+  ok([...F.phases, ...F100.phases].every((p) => p.cost[0] > 200 && p.cost[1] < 300) && F.cut.cost < 300 && F100.cut.cost < 300, "road: the two-week list stays under $300 on every stretch, the cut included");
+  // it starts from the lifter's own numbers
+  const heavy = NR.foodRoad({ today: "2026-12-08", w: 194, lean: 157, road: R90 });
+  eq([heavy.phases[1].to, heavy.phases[0].kcal0, heavy.phases[1].kcal0, heavy.cut.kcal], ["2027-02-28", 2800, 3050, 2525], "road: from 194 lb the class weight comes on Feb 28; with no measured maintenance the starting numbers stand (the cut's 2,500 plus 25 for the 2 lb gained)");
+  eq(NR.foodRoad({ today: "2028-02-01", w: 192, maint: 2850, lean: 160, road: R90 }).phases.length, 0, "road: after the final test only the cut is left");
+  eq([NR.foodRoad({ today: "2026-12-08", road: R90 }), NR.foodRoad({ today: "2026-12-08", w: 191 }), NR.foodRoad(null)], [null, null, null], "road: no weight or no road, no line");
+  eq(NR.foodRoad({ today: "2026-12-08", w: 191, road: R90 }).cut.at, null, "road: with no tape reading the cut is not sized");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -639,6 +639,71 @@ T["show week: a dated card sits on Today from Dec 4 to Dec 11 and nowhere else"]
   await ctx.close();
 };
 
+// ═══ BUDGET LIST + FOOD ROAD (v71) ═══
+const LINE27 = [{ from: "2027-08-02", weeks: 1 }, { from: "2027-09-06", weeks: 1 }, { from: "2027-10-11", weeks: 1 }, { from: "2027-11-15", weeks: 1 }]; // the Jan 1, 2028 meet date's four repeats
+const ROADSEED = { ...BASE, seen: { m2: 1 }, settings: { offsetWeeks: 0, heightIn: 68.5, meetDate: "2028-01-01", shifts: LINE27 }, nutri: { mode: "maintain", since: "2026-11-01", maint: { kcal: 2800, band: 140, at: "2026-12-01" } },
+  bw: dkSeq("2026-11-01", 38, () => 191), meas: { "2026-12-01": { wa: 35.5, nk: 15.5 } } };
+T["budget: the two-week Costco list is priced under $300, and the plan follows it when switched on"] = async (b) => {
+  const { ctx, page, errors } = await open(b, { time: "2026-12-08T07:05:00", state: ROADSEED });
+  await page.evaluate(() => { goTab("trends"); prepSheet(0); });
+  await page.click('#sheet .seg button:text("2 weeks · budget")');
+  const t = await page.$eval("#sheet", (e) => e.innerText), total = +((t.match(/about \$([\d.]+)/i) || [])[1]);
+  ok(total > 200 && total < 300, "the sheet prices the two weeks under $300: $" + total);
+  ok(/Dec 13 to Dec 26/.test(t) && /MAINTAIN 2800/.test(t), "it covers the two weeks from the next Sunday at the plan's calories");
+  const lines = await page.$$eval("#sheet .frow .fv", (els) => els.map((e) => e.textContent));
+  const sum = Math.round(lines.reduce((a, x) => a + +((x.match(/\$([\d.]+)/) || [0, 0])[1]), 0) * 100) / 100;
+  ok(lines.length >= 25 && sum === total, `every line carries a price and they add up to the total (${lines.length} lines, $${sum})`);
+  ok(/Top round/.test(t) && /Chicken breasts/.test(t) && !/Top sirloin|Flank|Tenderloin|Ahi tuna|Sockeye|Shrimp/.test(t), "the three cheap dishes' cuts are on it and the pricey cuts are not");
+  ok(/will not all keep two weeks/.test(t) && /freeze the meat/i.test(t), "it says what keeps and what to buy the second weekend");
+  ok(await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "hawaiianSirloin", "opening the list does not change the plan");
+  await page.click('#sheet button:text("Use the budget rotation")');
+  ok((await getS(page)).nutri.budget === true && await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "roastChicken", "switched on, the daily plan follows the budget rotation");
+  ok(/Back to the full rotation/.test(await page.$eval("#sheet", (e) => e.innerText)), "the sheet now offers the way back");
+  await page.evaluate(() => { closeSheet(); setNutriMode("gain"); });
+  ok((await getS(page)).nutri.mode === "gain" && (await getS(page)).nutri.budget === true && await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "roastChicken", "a new food phase keeps the budget rotation on");
+  await page.evaluate(() => { goTab("today"); budgetSheet(); });
+  await page.click('#sheet button:text("Back to the full rotation")');
+  ok((await getS(page)).nutri.budget === false && await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "hawaiianSirloin", "switched off, the full rotation is back");
+  await page.click('#sheet button:text("Food road 2027–28")');
+  ok(/Food road · 2027–2028/.test(await page.$eval("#sheet h2", (e) => e.textContent)), "the list links to the food road");
+  const errs = errors.filter((e) => !/^dialog: End the MAINTAIN phase/.test(e)); // ending a phase asks first
+  ok(!errs.length, "no page errors " + errs.join(" | "));
+  await ctx.close();
+};
+T["road: today the Fuel card holds for the January test, and the food road dates the line through the 2028 cut"] = async (b) => {
+  const { ctx, page, errors } = await open(b, { time: "2026-12-08T07:05:00", state: ROADSEED });
+  await page.evaluate(() => goTab("trends"));
+  const v = await page.$eval("#view", (e) => e.innerText);
+  ok(/→ HOLD MAINTENANCE/.test(v) && /the gain starts 2027-01-04/.test(v) && /no trim starts before the final test \(2027-12-31\)/.test(v) && !/NO TRIM IN CYCLES/.test(v), "at tape 20% the call is to hold for the gain, not a January trim");
+  await page.click('#view button:text("Food road 2027–28")');
+  const t = await page.$eval("#sheet", (e) => e.innerText), R = await page.evaluate(() => roadNow());
+  eq(R.phases.map((p) => [p.mode, p.from, p.to]), [["maintain", "2026-12-08", "2027-01-03"], ["gain", "2027-01-04", "2027-05-23"], ["maintain", "2027-05-24", "2028-01-02"]], "the line on the app's own calendar: hold, gain to the class weight, hold through the final test");
+  ok(/Dec 8, 2026 – Jan 3, 2027/.test(t) && /Jan 4 – May 23, 2027 · 191–196 lb/.test(t) && /2,925–2,975 kcal/.test(t) && /May 24, 2027 – Jan 2, 2028 · 196 lb/.test(t), "the sheet shows each stretch with its dates, weights and calories");
+  ok(/from Jan 3, 2028/.test(t) && new RegExp(`At today's lean mass 15% is ${R.cut.at} lb: ${R.cut.lb} lb to lose from 196`).test(t), "the cut is dated and sized from the tape's lean mass: " + R.cut.at + " lb");
+  ok(/June meet · Jun 18, 2027/.test(t) && /Final test · Dec 31, 2027/.test(t) && (t.match(/2\.4 lb inside the 90 kg limit \(198\.4 lb\)/g) || []).length === 2 && /196 lb · 90 kg/.test(t), "both meets read 2.4 lb inside the 90 kg limit");
+  ok((t.match(/two-week list about \$\d+/g) || []).length === 4 && (t.match(/two-week list about \$(\d+)/g) || []).every((x) => +x.replace(/\D/g, "") < 300), "every stretch shows the list's cost, under $300");
+  await page.click('#sheet button:text("100 kg · gain to 200 lb")');
+  const t2 = await page.$eval("#sheet", (e) => e.innerText);
+  ok((await getS(page)).settings.cls === 100 && /Jun 21 – Oct 10, 2027 · 196–200 lb/.test(t2) && /1\.6 lb over the 90 kg limit: a 100 kg lifter/.test(t2) && /200 lb · 100 kg/.test(t2), "choosing 100 kg runs the gain to 200 after June and says so at the scale");
+  await page.click('#sheet button:text("90 kg · hold at 196 lb")');
+  ok((await getS(page)).settings.cls === undefined && /May 24, 2027 – Jan 2, 2028/.test(await page.$eval("#sheet", (e) => e.innerText)), "and 90 kg puts the hold back");
+  ok(!errors.length, "no page errors " + errors.join(" | "));
+  await ctx.close();
+};
+T["road: on Jan 4 the call is the gain, at the class weight it is a hold, and after the final test the cut"] = async (b) => {
+  const at = async (time, state) => { const o = await open(b, { time, state }); await o.page.evaluate(() => goTab("trends")); return { ...o, v: await o.page.$eval("#view", (e) => e.innerText) }; };
+  const nights = (from, n) => dkSeq(from, n, () => ({ sleep: 8 }));
+  let x = await at("2027-01-04T07:05:00", { ...ROADSEED, bw: dkSeq("2026-11-01", 65, () => 191), meas: { "2026-12-28": { wa: 35.5, nk: 15.5 } } });
+  ok(/→ GAIN/.test(x.v) && /gain 0\.25 lb a week to 196 lb/.test(x.v) && !/→ TRIM/.test(x.v), "Jan 4 at tape 20%: the gain, with no trim offered");
+  ok(!x.errors.length, "no page errors " + x.errors.join(" | ")); await x.ctx.close();
+  x = await at("2027-05-24T07:05:00", { ...ROADSEED, nutri: { mode: "gain", since: "2027-01-04", maint: { kcal: 2850, band: 140, at: "2027-05-01" } }, bw: dkSeq("2027-01-04", 141, (i) => +(191.2 + (i * 0.25) / 7).toFixed(2)), meas: { "2027-01-04": { wa: 35.5, nk: 15.5 }, "2027-05-17": { wa: 35.75, nk: 15.75 } } });
+  ok(/→ HOLD MAINTENANCE/.test(x.v) && /196 lb keeps you 2\.4 lb inside the 90 kg limit/.test(x.v) && /through the June meet \(2027-06-18\)/.test(x.v), "at 196 lb the gain holds for the June meet");
+  ok(!x.errors.length, "no page errors " + x.errors.join(" | ")); await x.ctx.close();
+  x = await at("2028-01-03T07:05:00", { ...ROADSEED, nutri: { mode: "maintain", since: "2027-05-24", maint: { kcal: 2850, band: 140, at: "2027-12-01" } }, bw: dkSeq("2027-11-01", 64, () => 196), logs: nights("2027-12-20", 15), meas: { "2027-12-27": { wa: 36, nk: 15.75 } } });
+  ok(/→ TRIM/.test(x.v) && /the cut runs to 15%/.test(x.v) && /Start the trim/.test(x.v), "the Monday after the final test the cut's first trim is called");
+  ok(!x.errors.length, "no page errors " + x.errors.join(" | ")); await x.ctx.close();
+};
+
 (async () => {
   const browser = await pw.chromium.launch();
   const only = process.argv[2];

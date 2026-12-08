@@ -599,12 +599,12 @@ T["audit: the Road card gives the test-day range and the 3/4/5 window"] = async 
   const { ctx, page, errors } = await open(b, { time: "2026-11-19T07:05:00", state: { ...BASE, seen: { m2: 1 } } });
   await page.evaluate(() => goTab("road"));
   const t = await page.$eval("#view", (e) => e.innerText);
-  ok(/Test day, Wave 12 \(Jun 18, 2027\): bench 277\.5–295 · squat 340–375 · deadlift 430–465\./.test(t), "the Wave 12 test day shows the small-step to all-clean range");
-  ok(/All three reach 315 · 405 · 495 between Sep 2027 \(every gate clean\) and Jul 2028 \(small steps\)/.test(t), "the 3/4/5 window is stated with both ends");
+  ok(/Test day, Wave 6 \(Jan 1, 2027\): bench 265 · squat 310–315 · deadlift 405–410\./.test(t), "the next test day shows third attempts, small steps to every gate clean: " + (t.match(/Test day[^.]*\./) || [""])[0]);
+  ok(/All three reach 315 · 405 · 495 at the May 2028 test with every gate clean; small steps alone do not get there\./.test(t) && /restarts from 96%/.test(t), "3/4/5 is dated at the test where it can be made, with the post-test restart included");
   await page.evaluate(() => goTab("more"));
   await page.fill("#meetdate", "2027-07-10"); await page.$eval("#meetdate", (e) => e.dispatchEvent(new Event("change")));
   await page.evaluate(() => goTab("road"));
-  ok(/Meet day \(Jul 10, 2027\): bench 277\.5–295/.test(await page.$eval("#view", (e) => e.innerText)), "with a meet date the line reads Meet day on that date");
+  ok(/Meet day \(Jul 10, 2027\): bench 270–280 · squat 325–355 · deadlift 420–450/.test(await page.$eval("#view", (e) => e.innerText)), "with a meet date the line reads Meet day on that date, with the June numbers");
   const errs = errors.filter((e) => !/^dialog: Line the Wave 12 test up/.test(e)); // the meet date asks before it shifts the calendar
   ok(!errs.length, "no page errors " + errs.join(" | "));
   await ctx.close();

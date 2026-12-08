@@ -1383,6 +1383,27 @@ const showWeek = (dk) => {
   return { title: `Show week · ${out === 0 ? "today" : out === 1 ? "1 day out" : `${out} days out`}`, out, lines: lines.slice() };
 };
 
-const ENGINE = { MODEL2_FROM, modelOf, showWeek, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
+// FORECAST (v69). A projection past a max test has to carry the post-test reset: on test day the app pins
+// the next wave's base at 96% of the made lift (applyTestEntry). For every test wave from `from` on that has
+// no made lift pinned yet, assume the test is made at its target and pin the next wave the same way.
+// Before v69 the Road card skipped this and read 15 to 45 lb high a year out.
+function forecastGates(gates, from = 1, to = 60) {
+  const g = JSON.parse(JSON.stringify(gates || {}));
+  for (let T = Math.max(6, Math.ceil(from / 6) * 6); T <= to; T += 6) {
+    const att = testAttempts(cbFor(T, g));
+    const gw = (g[T + 1] = g[T + 1] || {});
+    gw.cb = gw.cb || {};
+    for (const L of LIFTS) if (gw.cb[L] == null) gw.cb[L] = postTestBase(att[L].a3);
+  }
+  return g;
+}
+// The first test wave (6, 12, 18, ...) from `from` on whose third attempt reaches the goal, or null.
+function etaTest(lift, goal, gates, from = 1, to = 60) {
+  const g = forecastGates(gates, from, to);
+  for (let T = Math.max(6, Math.ceil(from / 6) * 6); T <= to; T += 6) if (testAttempts(cbFor(T, g))[lift].a3 >= goal) return T;
+  return null;
+}
+
+const ENGINE = { MODEL2_FROM, modelOf, showWeek, forecastGates, etaTest, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
   FRAME_OPTS, FRAME_LABEL, DETAIL_OPTS, DETAIL_LABEL, DEFAULT_SPEC, isDefaultSpec, saturdaySession, sundaySession, sundayPlanned };
 if (typeof module !== "undefined") module.exports = ENGINE;

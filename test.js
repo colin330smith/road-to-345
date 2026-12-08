@@ -1873,10 +1873,20 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   { const names = (w) => sat(w, 1).map((b) => b.name), at = (w, re) => names(w).findIndex((n) => re.test(n));
     ok(at(7, /Farmer/) > at(7, /Pulldown/) && at(7, /Farmer/) > at(7, /Pull-Up/) && at(7, /Farmer/) < at(7, /Ab Wheel/), "audit: Wave 7 Saturday runs the farmer hold after the pulldown, before the abs");
     ok(at(4, /Farmer/) < at(4, /Pulldown/), "audit: Waves 4-6 keep the order they ran"); }
-  // the forecast the Road card shows
+  // v69: the forecast carries the post-test reset (the next wave restarts from 96% of the made lift)
   { const hi = {}; for (let w = 6; w <= 60; w++) hi[w] = { bn: "clean", sq: "clean", dl: "clean" };
-    eq([E.cbFor(12), E.cbFor(12, hi)], [{ bn: 277.5, sq: 340, dl: 430 }, { bn: 295, sq: 375, dl: 465 }], "audit: the Wave 12 test day ranges 277.5-295 / 340-375 / 430-465");
-    eq([Math.max(...E.LIFTS.map((L) => E.etaWave(L, { bn: 315, sq: 405, dl: 495 }[L], {}))), Math.max(...E.LIFTS.map((L) => E.etaWave(L, { bn: 315, sq: 405, dl: 495 }[L], hi)))], [27, 16], "audit: 3/4/5 lands between Wave 16 (every gate clean) and Wave 27 (small steps)"); }
+    const G3 = { bn: 315, sq: 405, dl: 495 };
+    const third = (w, g) => { const a = E.testAttempts(E.cbFor(w, E.forecastGates(g, 5))); return [a.sq.a3, a.bn.a3, a.dl.a3]; };
+    eq([third(6, hi), third(12, hi), third(18, hi), third(24, hi)], [[315, 265, 410], [355, 280, 450], [395, 300, 480], [430, 315, 515]], "forecast: every gate clean reads 395 / 300 / 480 on Dec 3, 2027 and 3/4/5 at the May 2028 test");
+    eq([third(12, {}), third(18, {})], [[325, 270, 420], [335, 275, 430]], "forecast: small steps read 325 / 270 / 420 in June and 335 / 275 / 430 in December");
+    eq(E.LIFTS.map((L) => E.etaTest(L, G3[L], hi, 5)), E.LIFTS.map(() => 24), "forecast: on clean gates each lift is first made at the Wave 24 test");
+    ok(E.LIFTS.every((L) => { const t = E.etaTest(L, G3[L], {}, 5); return t === null || t > 30; }), "forecast: small steps do not reach 3/4/5 by the Wave 30 test");
+    eq(E.cbFor(6, E.forecastGates(hi, 5)), E.cbFor(6, hi), "forecast: nothing moves before the next test");
+    const made = E.applyTestEntry({}, hi, 6, "sq", "made", 315, E.sessionDayUTC(6, 4, 5, 0), 0);
+    eq(E.cbFor(7, made.gates).sq, E.cbFor(7, E.forecastGates(hi, 5)).sq, "forecast: Wave 7 opens at the base a made 315 squat pins on test day");
+    eq(E.cbFor(8, E.forecastGates(made.gates, 6)).sq, E.cbFor(8, made.gates).sq, "forecast: a made lift already pinned is left alone");
+    ok(E.cbFor(18, E.forecastGates(hi, 5)).sq < E.cbFor(18, hi).sq - 30, "forecast: the no-reset arithmetic read more than 30 lb high on the squat a year out");
+    eq(E.cbFor(12, E.forecastGates(hi, 7)), E.cbFor(12, hi), "forecast: from Wave 7, a past test with no made lift is not guessed at"); }
 }
 
 // ═══ SHOW WEEK (Dec 4-11, 2026): a dated text overlay; no prescription moves ═══

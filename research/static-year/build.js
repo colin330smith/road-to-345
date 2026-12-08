@@ -5,15 +5,20 @@ const pw = require("playwright"), path = require("path"), fs = require("fs");
 const E = require("../../engine.js");
 const OUT = process.argv[2] || path.join(__dirname, "year.json");
 const FROM = "2026-12-08", TO = "2027-12-31", TESTS = [6, 12, 18];
-// 1. the state: clean gates, made lifts pinned the way test day pins them
+// 1. the state for the 3/4/5 line: every gate clean; Jan 1 made 315 / 270 / 410 (pins Wave 7 at 96%); the June
+//    test trained through (no pin, v70); the meet date Jan 1, 2028, which repeats week 2 of Waves 14-17 so the
+//    final test lands on Fri Dec 31, 2027.
 let gates = {}; for (let w = 6; w <= 20; w++) gates[w] = { bn: "clean", sq: "clean", dl: "clean" };
+const SHIFTS = E.meetAlign("2028-01-01", [], Date.parse(FROM), 0).segments;
+const JAN = { sq: 315, bn: 270, dl: 410 };
 let testMax = {}; const tests = {};
-for (const T of TESTS) {
-  const cb = E.cbFor(T, gates), att = E.testAttempts(cb), dk = new Date(E.sessionDayUTC(T, 4, 5, 0)).toISOString().slice(0, 10);
-  tests[dk] = { wave: T, base: cb, sq: [att.sq.a1, att.sq.a2, att.sq.a3], bn: [att.bn.a1, att.bn.a2, att.bn.a3], dl: [att.dl.a1, att.dl.a2, att.dl.a3] };
-  for (const L of E.LIFTS) { const r = E.applyTestEntry(testMax, gates, T, L, "made", att[L].a3, E.sessionDayUTC(T, 4, 5, 0), 0); testMax = r.testMax; gates = r.gates; }
-}
-const STATE = { logs: {}, gates, testMax: {}, bw: {}, settings: { offsetWeeks: 0 }, v32: 1, lastBackup: "2026-12-07", seen: { m2: 1 } };
+{ const cb = E.cbFor(6, gates), att = E.testAttempts(cb);
+  tests[new Date(E.sessionDayUTC(6, 4, 5, SHIFTS)).toISOString().slice(0, 10)] = { wave: 6, base: cb, sq: [att.sq.a1, att.sq.a2, JAN.sq], bn: [att.bn.a1, att.bn.a2, JAN.bn], dl: [att.dl.a1, att.dl.a2, JAN.dl] };
+  for (const L of E.LIFTS) { const r = E.applyTestEntry(testMax, gates, 6, L, "made", JAN[L], E.sessionDayUTC(6, 4, 5, SHIFTS), SHIFTS); testMax = r.testMax; gates = r.gates; } }
+for (const T of [12, 18]) { const cb = E.cbFor(T, gates), att = E.testAttempts(cb);
+  tests[new Date(E.sessionDayUTC(T, 4, 5, SHIFTS)).toISOString().slice(0, 10)] = { wave: T, base: cb, sq: [att.sq.a1, att.sq.a2, att.sq.a3], bn: [att.bn.a1, att.bn.a2, att.bn.a3], dl: [att.dl.a1, att.dl.a2, att.dl.a3] }; }
+const STATE = { logs: {}, gates, testMax: {}, bw: {}, settings: { offsetWeeks: 0, shifts: SHIFTS, meetDate: "2028-01-01" }, v32: 1, lastBackup: "2026-12-07", seen: { m2: 1 } };
+const CORE = /(— top single|— back-offs|— top set|— opener|— light|Paused |^Overhead Press$)/;
 const CYC = ["", "Calibration", "Build", "Accumulate", "Specificity", "Intensification", "Peak"];
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SKIP = /^(📏|🍳|Fuel —|Session note|Mobility$|TEST DAY)/;
@@ -44,14 +49,15 @@ const SKIP = /^(📏|🍳|Fuel —|Session note|Mobility$|TEST DAY)/;
       if (SKIP.test(c.eb)) continue;
       if (/^Show week/i.test(c.eb)) { d.show = c.lines.slice(1, -1); continue; }
       if (/warm-up$/i.test(c.eb)) { d.warm.push({ n: c.eb, t: c.lines.slice(1).join(", ") }); continue; }
-      if (c.rx) d.lifts.push({ n: c.eb.split(" · ")[0], rx: c.rx });
+      if (c.rx) { const n = c.eb.split(" · ")[0]; d.lifts.push(CORE.test(n) ? { n, rx: c.rx } : { n, rx: c.rx, a: 1 }); }
       else d.notes.push({ n: c.eb, t: c.lines.slice(1).join(" ").slice(0, 200) });
     }
     if (tests[dk]) d.test = tests[dk];
     days.push(d);
   }
   await b.close();
-  fs.writeFileSync(OUT, JSON.stringify({ built: "2026-12-08", from: FROM, to: TO, engine: "r345-v69", tests, days }));
+  const waves = []; for (let w = 6; w <= 18; w++) waves.push({ w, cyc: CYC[((w - 1) % 6) + 1], from: new Date(E.waveStartUTC(w, SHIFTS)).toISOString().slice(0, 10), cb: E.cbFor(w, gates) });
+  fs.writeFileSync(OUT, JSON.stringify({ built: "2026-12-08", from: FROM, to: TO, engine: "r345-v70", shifts: SHIFTS, tests, waves, days }));
   // 2. the day-by-day checks
   const train = days.filter((d) => d.lifts.length), over = train.filter((d) => d.min != null && d.min > (d.n === 6 ? 85 : 75));
   console.log("days", days.length, "| training days", train.length, "| rest or test days", days.length - train.length, "| page errors", errs.length);

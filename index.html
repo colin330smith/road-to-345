@@ -1333,6 +1333,11 @@ function testAttempts(cb, entered = {}, est = {}) {
 // the next wave's base after a test: 96% of the best made lift, so the next
 // build starts from submaximal work instead of from a peaked max
 const postTestBase = (max) => R5(max * 0.96);
+// THE 3/4/5 LINE (v70): the June 2027 test (Wave 12) is trained through. Its made lifts are recorded, but
+// the next wave keeps climbing on its gate instead of restarting at 96%. With a restart after every test,
+// a full year of clean gates ends at 395 / 300 / 480 in December 2027; trained through, it reads 3/4/5.
+const TRAIN_THROUGH = [12];
+const trainsThrough = (w) => TRAIN_THROUGH.includes(w);
 // Test-day entries (MEET-2). TARGET drives the attempts only. MADE is accepted from the test Friday on
 // and sets the next wave's base at 96% of it. Clearing a field deletes it (and a made lift's pin).
 // Pure: returns new objects; a refused entry returns the inputs unchanged with `refused`.
@@ -1346,7 +1351,7 @@ function applyTestEntry(testMax, gates, w, L, field, value, todayMs, off) {
   if (v == null) delete cur[field]; else cur[field] = v;
   if (Object.keys(cur).length) row[L] = cur; else delete row[L];
   if (!Object.keys(row).length) delete tm[w];
-  if (field === "made") {
+  if (field === "made" && !trainsThrough(w)) {
     const gw = (g[w + 1] = g[w + 1] || {});
     gw.cb = gw.cb || {};
     if (v == null) delete gw.cb[L]; else gw.cb[L] = postTestBase(v);
@@ -1711,6 +1716,7 @@ const showWeek = (dk) => {
 function forecastGates(gates, from = 1, to = 60) {
   const g = JSON.parse(JSON.stringify(gates || {}));
   for (let T = Math.max(6, Math.ceil(from / 6) * 6); T <= to; T += 6) {
+    if (trainsThrough(T)) continue; // no restart after a trained-through test
     const att = testAttempts(cbFor(T, g));
     const gw = (g[T + 1] = g[T + 1] || {});
     gw.cb = gw.cb || {};
@@ -1725,7 +1731,7 @@ function etaTest(lift, goal, gates, from = 1, to = 60) {
   return null;
 }
 
-const ENGINE = { MODEL2_FROM, modelOf, showWeek, forecastGates, etaTest, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
+const ENGINE = { MODEL2_FROM, modelOf, showWeek, forecastGates, etaTest, trainsThrough, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
   FRAME_OPTS, FRAME_LABEL, DETAIL_OPTS, DETAIL_LABEL, DEFAULT_SPEC, isDefaultSpec, saturdaySession, sundaySession, sundayPlanned };
 if (typeof module !== "undefined") module.exports = ENGINE;
 
@@ -3391,6 +3397,7 @@ const MODEL2 = {
     ["Logging", "Extra sets visible, edited weights carry to the next set, rest timer starts itself, swaps and 'last time' per exercise."],
     ["Data safety", "Imports checked before they replace anything, a recovery screen, dated schedule shifts that never move past logs."],
     ["Nutrition", "Accurate weekly rate, no trims in Cycles 5–6, a sleep gate that needs logged sleep, adjustments that move the targets."],
+    ["The 3/4/5 line for 2027 (v70)", "The June 2027 test is trained through: Wave 13 carries the base forward on its gate instead of restarting at 96%. Set the meet date to Jan 1, 2028 and the app moves the final test to Fri Dec 31, 2027. On clean gates, with a 270 bench on Jan 1, that test reads 415 / 315 / 510."],
     ["The forecast, corrected (v69)", "After every max test the next wave restarts from 96% of the lift you made. The Road card left that out and read 15 to 45 lb high a year out. It now carries the restart: on clean gates all three goals are first made at the May 2028 test, and the card shows third attempts for the next test day."],
     ["Show week (Dec 4 to 11)", "Today carries a dated card for each of the eight days: the extra upper-body sets, the Dec 11 pump, and the food and grooming countdown. Your programmed lifts are unchanged."],
     ["The 2027 audit (from Wave 7, Jan 4)", "Saturday keeps its full sets in week 3 and in Intensification. The first two peak weeks keep a maintenance dose instead of dropping the accessories four weeks out. Thursday's two pushdown sets become side-delt raises. The farmer hold moves after the last pull. The Road card now shows the honest range for meet day. Waves 4–6 are untouched."],
@@ -4155,7 +4162,7 @@ function projectionCard() {
   const mDay = new Date(meetW && meetW >= w0 ? Date.parse(S.settings.meetDate) : E.sessionDayUTC(mw, 4, 5, off)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const hiTxt = etaHi ? `at the ${tmo(etaHi)} test with every gate clean` : "beyond this chart, even with every gate clean";
   const loTxt = etaLo ? (etaLo === etaHi ? "" : `, and at the ${tmo(etaLo)} test on small steps`) : "; small steps alone do not get there";
-  const forecast = `<p class="note" style="margin-top:6px"><b style="color:var(--chalk)">${meetW && meetW >= w0 ? "Meet day" : `Test day, Wave ${mw}`} (${esc(mDay)}):</b> bench ${rng(lowM.bn, hiM.bn)} · squat ${rng(lowM.sq, hiM.sq)} · deadlift ${rng(lowM.dl, hiM.dl)}. These are third attempts: the low end on small steps, the high end with every gate clean from here. After each test the next wave restarts from 96% of the lift you made, and this forecast includes that. All three reach 315 · 405 · 495 ${hiTxt}${loTxt}.</p>`;
+  const forecast = `<p class="note" style="margin-top:6px"><b style="color:var(--chalk)">${meetW && meetW >= w0 ? "Meet day" : `Test day, Wave ${mw}`} (${esc(mDay)}):</b> bench ${rng(lowM.bn, hiM.bn)} · squat ${rng(lowM.sq, hiM.sq)} · deadlift ${rng(lowM.dl, hiM.dl)}. These are third attempts: the low end on small steps, the high end with every gate clean from here. After a max test the next wave restarts from 96% of the lift you made, except June 2027, which is trained through. This forecast includes that. All three reach 315 · 405 · 495 ${hiTxt}${loTxt}.</p>`;
   return `<div class="card"><div class="eyebrow sig">Road to 315 · 405 · 495</div>
     <div class="chartwrap"><svg viewBox="0 0 340 146" role="img" aria-label="Projected bases as a percent of goal: solid with every gate clean, dashed on small steps">
       <line x1="30" x2="326" y1="${Y(1)}" y2="${Y(1)}" stroke="#e9e7e1" stroke-opacity=".45" stroke-dasharray="4 4"/>
@@ -4317,7 +4324,7 @@ window.waveSheet = (w) => {
       <div class="eyebrow" style="margin-top:10px">Test-day attempts</div>
       <div class="tablewrap"><table><tr><th>Lift</th><th>Target</th><th>Made</th><th>Opener</th><th>2nd</th><th>3rd</th></tr>
       ${E.LIFTS.map((L) => `<tr><td>${E.LIFT_NAME[L]}<br><small class="note">est. ${Math.round(pe.est[L])}</small></td><td><input type="number" step="5" data-f="target" placeholder="${att[L].max}" value="${ent(L).target ?? ""}" onchange="setTestEntry(${w},'${L}','target',this.value)"></td><td><input type="number" step="5" data-f="made" ${canMade ? "" : "disabled"} placeholder="${canMade ? "lb" : "test day"}" value="${ent(L).made ?? ""}" onchange="setTestEntry(${w},'${L}','made',this.value)"></td><td>${attKg[L].a1} kg<br><small class="note">${att[L].a1}</small></td><td>${attKg[L].a2} kg<br><small class="note">${att[L].a2}</small></td><td>${attKg[L].a3} kg<br><small class="note">${att[L].a3}</small></td></tr>`).join("")}</table></div>
-      <p class="note">Lb in, kg out (USPA loads kg, 2.5 kg steps; the opener rounds down). Empty target = your estimated max × 1.02 (from this wave's rated singles; a taper allowance, judgment). Opener ~91%, 2nd ~95.5%, 3rd = target. MADE opens on test day: the next wave's base becomes 96% of it. Clear a box to undo it.</p>`;
+      <p class="note">Lb in, kg out (USPA loads kg, 2.5 kg steps; the opener rounds down). Empty target = your estimated max × 1.02 (from this wave's rated singles; a taper allowance, judgment). Opener ~91%, 2nd ~95.5%, 3rd = target. MADE opens on test day${E.trainsThrough(w) ? `. This test is trained through: Wave ${w + 1} carries the base forward on the gate you pick, with no restart at 96%` : ": the next wave's base becomes 96% of it"}. Clear a box to undo it.</p>`;
   }
   if (w < 19) h += gateEditor(w + 1);
   openSheet(h);
@@ -4331,6 +4338,7 @@ function gateEditor(intoWave) {
       if (pinned && made != null) return `<div style="margin:8px 0"><b style="font-size:13px">${E.LIFT_NAME[L]}</b><div class="note">Base set from your made ${made} (96%): ${E.cbFor(intoWave, GX())[L]}. Clear Made to use the gate buttons.</div></div>`;
       return `<div style="margin:8px 0"><b style="font-size:13px">${E.LIFT_NAME[L]}</b>
       ${pinned ? `<div class="note">Base set directly: ${E.cbFor(intoWave, GX())[L]}.</div>` : ""}
+      ${!pinned && made != null && E.trainsThrough(intoWave - 1) ? `<div class="note">Made ${made} at the test. Trained through: no restart. Tap clean only if the third attempt was made.</div>` : ""}
       ${a && !set[L] ? `<div class="note">Auto from the Wk${a.week} single ${a.w} @ RPE ${a.rpe}: ${esc(a.result)} (${Math.round(a.ratio * 100)}% of the planned e1RM).</div>` : !set[L] && !pinned ? `<div class="note">Not set: ${intoWave > 3 ? "the projection assumes the small step" : "assumed clean"}.</div>` : ""}
       <div class="rowbtns">${["clean","small","repeat","reset"].map((o) =>
         `<button class="btn ghost" style="${cur === o ? "border-color:#6b5518;color:var(--signal)" : ""}" onclick="setGate(${intoWave},'${L}','${o}')">${o === "clean" ? "clean +" + (L === "bn" ? 5 : 10) : o === "small" ? "+" + (L === "bn" ? "2.5" : "5") : o === "repeat" ? "repeat" : "−5%"}</button>`).join("")}
@@ -4841,7 +4849,7 @@ render();
 </script>
 
 <script>
-window.BUILD = "r345-v69";
+window.BUILD = "r345-v70";
 if ("serviceWorker" in navigator) addEventListener("load", async () => {
   try {
     const reg = await navigator.serviceWorker.register("./sw.js");

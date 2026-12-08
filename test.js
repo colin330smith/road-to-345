@@ -1873,20 +1873,36 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   { const names = (w) => sat(w, 1).map((b) => b.name), at = (w, re) => names(w).findIndex((n) => re.test(n));
     ok(at(7, /Farmer/) > at(7, /Pulldown/) && at(7, /Farmer/) > at(7, /Pull-Up/) && at(7, /Farmer/) < at(7, /Ab Wheel/), "audit: Wave 7 Saturday runs the farmer hold after the pulldown, before the abs");
     ok(at(4, /Farmer/) < at(4, /Pulldown/), "audit: Waves 4-6 keep the order they ran"); }
-  // v69: the forecast carries the post-test reset (the next wave restarts from 96% of the made lift)
+  // v69: the forecast carries the post-test restart (the next wave opens at 96% of the made lift).
+  // v70: the June 2027 test (Wave 12) is trained through, so nothing restarts after it.
   { const hi = {}; for (let w = 6; w <= 60; w++) hi[w] = { bn: "clean", sq: "clean", dl: "clean" };
     const G3 = { bn: 315, sq: 405, dl: 495 };
-    const third = (w, g) => { const a = E.testAttempts(E.cbFor(w, E.forecastGates(g, 5))); return [a.sq.a3, a.bn.a3, a.dl.a3]; };
-    eq([third(6, hi), third(12, hi), third(18, hi), third(24, hi)], [[315, 265, 410], [355, 280, 450], [395, 300, 480], [430, 315, 515]], "forecast: every gate clean reads 395 / 300 / 480 on Dec 3, 2027 and 3/4/5 at the May 2028 test");
-    eq([third(12, {}), third(18, {})], [[325, 270, 420], [335, 275, 430]], "forecast: small steps read 325 / 270 / 420 in June and 335 / 275 / 430 in December");
-    eq(E.LIFTS.map((L) => E.etaTest(L, G3[L], hi, 5)), E.LIFTS.map(() => 24), "forecast: on clean gates each lift is first made at the Wave 24 test");
+    const third = (w, g, from = 5) => { const a = E.testAttempts(E.cbFor(w, E.forecastGates(g, from))); return [a.sq.a3, a.bn.a3, a.dl.a3]; };
+    eq([third(6, hi), third(12, hi), third(18, hi), third(24, hi)], [[315, 265, 410], [355, 280, 450], [415, 310, 510], [455, 325, 540]], "forecast: every gate clean reads 355 / 280 / 450 in June and 415 / 310 / 510 at the December test");
+    eq({ sq: E.etaTest("sq", 405, hi, 5), bn: E.etaTest("bn", 315, hi, 5), dl: E.etaTest("dl", 495, hi, 5) }, { sq: 18, bn: 24, dl: 18 }, "forecast: on clean gates the squat and deadlift are first made at the Wave 18 test, the bench at Wave 24");
     ok(E.LIFTS.every((L) => { const t = E.etaTest(L, G3[L], {}, 5); return t === null || t > 30; }), "forecast: small steps do not reach 3/4/5 by the Wave 30 test");
     eq(E.cbFor(6, E.forecastGates(hi, 5)), E.cbFor(6, hi), "forecast: nothing moves before the next test");
     const made = E.applyTestEntry({}, hi, 6, "sq", "made", 315, E.sessionDayUTC(6, 4, 5, 0), 0);
     eq(E.cbFor(7, made.gates).sq, E.cbFor(7, E.forecastGates(hi, 5)).sq, "forecast: Wave 7 opens at the base a made 315 squat pins on test day");
     eq(E.cbFor(8, E.forecastGates(made.gates, 6)).sq, E.cbFor(8, made.gates).sq, "forecast: a made lift already pinned is left alone");
-    ok(E.cbFor(18, E.forecastGates(hi, 5)).sq < E.cbFor(18, hi).sq - 30, "forecast: the no-reset arithmetic read more than 30 lb high on the squat a year out");
-    eq(E.cbFor(12, E.forecastGates(hi, 7)), E.cbFor(12, hi), "forecast: from Wave 7, a past test with no made lift is not guessed at"); }
+    ok(E.cbFor(18, E.forecastGates(hi, 5)).sq < E.cbFor(18, hi).sq - 20, "forecast: the no-restart arithmetic read more than 20 lb high on the squat a year out");
+    eq(E.cbFor(12, E.forecastGates(hi, 7)), E.cbFor(12, hi), "forecast: from Wave 7, a past test with no made lift is not guessed at");
+    // the train-through rule
+    eq([6, 12, 18, 24].map(E.trainsThrough), [false, true, false, false], "3/4/5 line: only the June 2027 test (Wave 12) is trained through");
+    const june = E.applyTestEntry({}, hi, 12, "sq", "made", 355, E.sessionDayUTC(12, 4, 5, 0), 0);
+    ok(june.testMax[12].sq.made === 355 && !(june.gates[13] && june.gates[13].cb), "3/4/5 line: a made lift at the June test is recorded and pins nothing");
+    eq(E.cbFor(13, june.gates).sq, E.cbFor(12, hi).sq + 10, "3/4/5 line: Wave 13 carries the base forward on its clean gate");
+    const dec = E.applyTestEntry({}, hi, 18, "sq", "made", 415, E.sessionDayUTC(18, 4, 5, 0), 0);
+    eq(dec.gates[19].cb.sq, 400, "3/4/5 line: the December test restarts Wave 19 at 96% as before");
+    // the line itself: Jan 1 made 315 / 270 / 410, every gate clean
+    let g = JSON.parse(JSON.stringify(hi)), tm = {};
+    for (const [L, v] of [["sq", 315], ["bn", 270], ["dl", 410]]) { const r = E.applyTestEntry(tm, g, 6, L, "made", v, E.sessionDayUTC(6, 4, 5, 0), 0); tm = r.testMax; g = r.gates; }
+    eq([E.cbFor(7, g), E.cbFor(12, g), E.cbFor(13, g), E.cbFor(18, g)], [{ bn: 260, sq: 300, dl: 395 }, { bn: 285, sq: 350, dl: 445 }, { bn: 290, sq: 360, dl: 455 }, { bn: 315, sq: 410, dl: 505 }], "3/4/5 line: bases 300 / 260 / 395 in January, 410 / 315 / 505 at the final peak");
+    eq([third(12, g, 7), third(18, g, 7)], [[355, 290, 450], [415, 315, 510]], "3/4/5 line: 355 / 290 / 450 in June and 415 / 315 / 510 at the final test");
+    // the meet date Jan 1, 2028 puts the final test on Fri Dec 31, 2027 with one repeated week 2 in Waves 14-17
+    const al = E.meetAlign("2028-01-01", [], Date.parse("2026-12-08"), 0);
+    eq([al.wave, al.weeks, al.segments.map((x) => x.from)], [18, 4, ["2027-08-02", "2027-09-06", "2027-10-11", "2027-11-15"]], "3/4/5 line: the meet date Jan 1, 2028 repeats week 2 of Waves 14 to 17");
+    eq([new Date(E.sessionDayUTC(18, 4, 5, al.segments)).toISOString().slice(0, 10), new Date(E.sessionDayUTC(12, 4, 5, al.segments)).toISOString().slice(0, 10)], ["2027-12-31", "2027-06-18"], "3/4/5 line: the final test lands on Fri Dec 31, 2027 and the June test does not move"); }
 }
 
 // ═══ SHOW WEEK (Dec 4-11, 2026): a dated text overlay; no prescription moves ═══

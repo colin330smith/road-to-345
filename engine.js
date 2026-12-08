@@ -1012,6 +1012,11 @@ function testAttempts(cb, entered = {}, est = {}) {
 // the next wave's base after a test: 96% of the best made lift, so the next
 // build starts from submaximal work instead of from a peaked max
 const postTestBase = (max) => R5(max * 0.96);
+// THE 3/4/5 LINE (v70): the June 2027 test (Wave 12) is trained through. Its made lifts are recorded, but
+// the next wave keeps climbing on its gate instead of restarting at 96%. With a restart after every test,
+// a full year of clean gates ends at 395 / 300 / 480 in December 2027; trained through, it reads 3/4/5.
+const TRAIN_THROUGH = [12];
+const trainsThrough = (w) => TRAIN_THROUGH.includes(w);
 // Test-day entries (MEET-2). TARGET drives the attempts only. MADE is accepted from the test Friday on
 // and sets the next wave's base at 96% of it. Clearing a field deletes it (and a made lift's pin).
 // Pure: returns new objects; a refused entry returns the inputs unchanged with `refused`.
@@ -1025,7 +1030,7 @@ function applyTestEntry(testMax, gates, w, L, field, value, todayMs, off) {
   if (v == null) delete cur[field]; else cur[field] = v;
   if (Object.keys(cur).length) row[L] = cur; else delete row[L];
   if (!Object.keys(row).length) delete tm[w];
-  if (field === "made") {
+  if (field === "made" && !trainsThrough(w)) {
     const gw = (g[w + 1] = g[w + 1] || {});
     gw.cb = gw.cb || {};
     if (v == null) delete gw.cb[L]; else gw.cb[L] = postTestBase(v);
@@ -1390,6 +1395,7 @@ const showWeek = (dk) => {
 function forecastGates(gates, from = 1, to = 60) {
   const g = JSON.parse(JSON.stringify(gates || {}));
   for (let T = Math.max(6, Math.ceil(from / 6) * 6); T <= to; T += 6) {
+    if (trainsThrough(T)) continue; // no restart after a trained-through test
     const att = testAttempts(cbFor(T, g));
     const gw = (g[T + 1] = g[T + 1] || {});
     gw.cb = gw.cb || {};
@@ -1404,6 +1410,6 @@ function etaTest(lift, goal, gates, from = 1, to = 60) {
   return null;
 }
 
-const ENGINE = { MODEL2_FROM, modelOf, showWeek, forecastGates, etaTest, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
+const ENGINE = { MODEL2_FROM, modelOf, showWeek, forecastGates, etaTest, trainsThrough, kgDown, kgNear, attemptsKg, e1rm, LB_PER_KG, defaultGate, RPE_PCT_1, pctAt, RATE, RATE_LABEL, singleFactor, autoregulate, autoGate, withAutoGates, sessionDayUTC, GATE_CUTS, postTestBase, CALIBRATION, PROJ_DEFAULT, cbChain, etaWave, explicitCB, TRACKED, trackedCB, trackedFor, ARM_START, ARM_GOAL, clearedInWave, inclineCB, inclineFor, INCLINE_START, INCLINE_GOAL, pkeyOf, accStateLogged, R5, R25, START, LIFTS, LIFT_NAME, gateDelta, cbFor, cycleOf, macroOf, CYCLE_NAME, waveStartUTC, whereIs, NOTES, mainTables, ohpFor, ACC, accState, accFor, sessionFor, testAttempts, yellowW, yellowFor, redSession, offsetAt, segsOf, planDateUTC, ratedAt, meetAlign, sanitizeState, migrateSetKeys, noTrimWindows, RTS_N, pctReps, dayE1RM, ALT, altKey, WAVE1_MONDAY, MS_DAY, capNum, effRPE, targetsOf, peakEstimate, applyTestEntry, migrateTestMax, lbFloor, COMMANDS, PEAK_CAP,
   FRAME_OPTS, FRAME_LABEL, DETAIL_OPTS, DETAIL_LABEL, DEFAULT_SPEC, isDefaultSpec, saturdaySession, sundaySession, sundayPlanned };
 if (typeof module !== "undefined") module.exports = ENGINE;

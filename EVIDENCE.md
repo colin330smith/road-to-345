@@ -259,6 +259,16 @@ A science-based audit on 2026-11-19 asked whether the plan hits its marks. Progr
 | A refused save shows a warning | Truth | — | `save()` swallowed storage errors: with storage full or blocked the app kept working in memory and lost the session on reload. |
 | Net effect on a six-wave macro | Truth | Arithmetic (engine, default frame, Waves 7–12 before and after) | Working sets go 2,550 → 2,707 across the 24 weeks (106.3 → 112.8 a week, +6%), all of it Saturday and peak-week accessory work; no weekday gets longer and no main-lift set changes. Average weekly fractional sets: side delts 9.8 → 12.6, biceps 15.4 → 16.6, lats 10.0 → 11.0, rear delts 9.9 → 10.5, upper chest 13.0 → 13.8, triceps 20.4 → 20.7; quads 11.4, hamstrings 10.1 and calves 4.5 unchanged. |
 
+## The 3/4/5 line for 2027 (v70)
+
+On 2026-12-08 the lifter chose strength first and set the target himself: 315 / 405 / 495 by Dec 31, 2027. This section records what the plan does to put that on the calendar. It is a target line, not a forecast.
+
+| Element | Label | Source | What it supports |
+|---|---|---|---|
+| The June 2027 test (Wave 12) is trained through: its made lifts are recorded, and Wave 13 climbs on its gate with no restart at 96% | Judgment (the lifter's instruction) | Arithmetic (`research/static-year/sim.js`) | With a restart after every test, a year of clean gates ends at 395 / 300 / 480 in December 2027. Trained through June, the same gates read 415 / 310 / 510, and with a 270 bench on Jan 1, 415 / 315 / 510. The restart is this plan's own convention for re-anchoring the base, not a measured requirement. Skipping it once removes the slack it gives: every single from June to December has to stay under its cap. If a third attempt is missed in June, the gate into Wave 13 is still the lifter's to set (small, repeat or −5%). |
+| The final test moves to Fri Dec 31, 2027, by setting the meet date to Jan 1, 2028 | Judgment | Rogerson 2024 (above) | The app repeats week 2 once in each of Waves 14–17, so those waves have four loading weeks before their gate and a deload every fifth week, inside the 5.6 ± 2.3 weeks that survey reports. It uses the whole calendar year. |
+| What the line asks for | Truth | Arithmetic · Latella and colleagues, *J Strength Cond Res* 34(9):2412 (first-year figure as summarised by a 2023 review, not checked against the paper) | From the Jan 1 test to the final test the tested max has to rise about 100 lb on the squat, 45 on the bench and 100 on the deadlift (about 32%, 17% and 24%) in 52 weeks. Competitive lifters are reported to gain about 7.5–12.5% in their first year of competing. The line is two to three times that pace. On it the squat and deadlift can each take two small gates out of eleven, the bench one. |
+
 ## Show week (Dec 4–11, 2026)
 
 A one-week overlay the lifter asked for, to look his best on Dec 11. It is a dated text card on Today (`showWeek` in engine.js). No prescription changes, so the Wave 4–6 freeze test still holds. Sources were checked on 2026-12-03 from abstracts and search summaries, not full texts.
@@ -304,3 +314,4 @@ Each goal gets a metric, a measuring protocol, the pace it needs to reach its ta
 9. The strict home-cooked system: the starting MAINTAIN number (2,800); the estimator's thresholds (7-day run-in, 21 and 28 days, 6 of 7 complete days, 5 weigh-ins a week, the 1.0 lb / ρ 0.5 band floor, moves past the band and 100 kcal, rounded to 50); TRIM 500 under and GAIN 125 over a measured number; the 18% tape trigger; log before eating and the "day complete" tap; the two-week rotation, the slot times and which dish travels; the whey exception to no liquid calories; the alcohol cap's count and timing; the zero-Hillstone rule's details.
 10. The 2027 audit: keeping 3:1; Saturday full in week 3 and Cycle 5; the peak's first two weeks at the week-3 dose with a 2-set Saturday; the pushdown-for-lateral swap and which muscle got the sets; no mid-back credit for vertical pulls.
 11. Show week (Dec 4–11, 2026): the added sets and where they sit, the 100 g carbohydrate bump, and the timing of the Dec 11 pump.
+12. The 3/4/5 line: training through the June 2027 test, and the four repeated weeks that put the final test on Dec 31, 2027.

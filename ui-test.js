@@ -655,6 +655,7 @@ T["budget: the two-week Costco list is priced under $300, and the plan follows i
   ok(lines.length >= 25 && sum === total, `every line carries a price and they add up to the total (${lines.length} lines, $${sum})`);
   ok(/Top round/.test(t) && /Chicken breasts/.test(t) && !/Top sirloin|Flank|Tenderloin|Ahi tuna|Sockeye|Shrimp/.test(t), "the three cheap dishes' cuts are on it and the pricey cuts are not");
   ok(/will not all keep two weeks/.test(t) && /freeze the meat/i.test(t), "it says what keeps and what to buy the second weekend");
+  ok(/About \$220\.00 of it is eaten in these two weeks/.test(t) && /not in the total/i.test(t) && /582 g a fortnight is 30% of the 4\.25 lb bag/.test(t) && /goes over \$300/.test(t), "it says what the total leaves out: the pack sizes that carry over, the pantry, and the whey");
   ok(await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "hawaiianSirloin", "opening the list does not change the plan");
   await page.click('#sheet button:text("Use the budget rotation")');
   ok((await getS(page)).nutri.budget === true && await page.evaluate(() => NUTRI.blockOf("2026-12-17").dinner) === "roastChicken", "switched on, the daily plan follows the budget rotation");

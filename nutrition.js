@@ -540,6 +540,8 @@ const PRICE = {
   parmesan: { pack: 6, g: 142, unit: "5 oz wedge", est: true, where: "Publix" },
   sourdough: { pack: 8.99, g: 2041, unit: "3-loaf pack", est: true, note: "loaf weight not verified" },
   wholeGrainBread: { pack: 8.96, g: 1531, unit: "2-loaf pack", src: "price tracker" },
+  // a pantry staple, never in the list's total: priced only to say what the two weeks' whey is worth
+  wheyAscent: { pack: 54.36, g: 1928, unit: "4.25 lb bag", src: "price tracker" },
 };
 const PANTRY2 = ["butter"]; // on this list but not priced: a 4 lb Costco pack lasts months
 // The two weeks from the next Sunday (today, if today is a Sunday), on the budget rotation, bought as whole packs
@@ -555,23 +557,28 @@ function shopList2(dk, kcal) {
   if (steak) { need.topRound = (need.topRound || 0) + steak; delete need.topSirloin; }
   const spud = (need.potatoYukon || 0) + (need.potatoRusset || 0);
   if (spud) { need.potato = spud; meta.potato = { name: "Potatoes, gold or russet", item: "Gold Potatoes or Baking Potatoes, 10 lbs", section: "Produce" }; delete need.potatoYukon; delete need.potatoRusset; }
-  const secs = {}, pantry = [], unpriced = [];
-  let total = 0;
+  const secs = {}, pantry = [], unpriced = [], use = [];
+  let total = 0, eaten = 0;
   for (const [food, g] of Object.entries(need)) {
     const m = meta[food] || { name: food, item: "", section: "Pantry" };
-    if (STAPLES.includes(food) || PANTRY2.includes(food)) { pantry.push(m.name); continue; }
+    if (STAPLES.includes(food) || PANTRY2.includes(food)) { pantry.push(m.name); use.push({ food, name: m.name, g: Math.round(g) }); continue; }
     const P = PRICE[food];
-    let buy = `${Math.round(g)} g`, cost = null;
+    let buy = `${Math.round(g)} g`, cost = null, got = 0;
     if (!P) unpriced.push(m.name);
-    else if (P.lb != null) { const q = Math.max(P.minLb || 0, Math.ceil((g / 453.59237) * 2) / 2); buy = `${q} lb`; cost = q * P.lb; }
-    else if (P.pack != null) { const k = Math.max(1, Math.ceil(g / P.g - (P.tol || 0.02))); buy = `${k} × ${P.unit}`; cost = k * P.pack; }
-    else { const k = Math.max(1, Math.ceil(g / P.g - 0.05)); buy = `${k} ${P.unit}`; cost = k * P.each; }
-    if (cost != null) { cost = Math.round(cost * 100) / 100; total += cost; } // the total is the sum of the lines as shown
+    else if (P.lb != null) { const q = Math.max(P.minLb || 0, Math.ceil((g / 453.59237) * 2) / 2); buy = `${q} lb`; cost = q * P.lb; got = q * 453.59237; }
+    else if (P.pack != null) { const k = Math.max(1, Math.ceil(g / P.g - (P.tol || 0.02))); buy = `${k} × ${P.unit}`; cost = k * P.pack; got = k * P.g; }
+    else { const k = Math.max(1, Math.ceil(g / P.g - 0.05)); buy = `${k} ${P.unit}`; cost = k * P.each; got = k * P.g; }
+    // the total is the sum of the lines as shown; `eaten` is the share of each pack the two weeks use
+    if (cost != null) { cost = Math.round(cost * 100) / 100; total += cost; eaten += cost * Math.min(1, g / got); }
     const note = [food === "topRound" && steak ? `includes ${Math.round(steak / 45.36) / 10} lb for steak & eggs, in place of sirloin` : "", (P && P.note) || ""].filter(Boolean).join(". ");
     (secs[m.section] = secs[m.section] || []).push({ food, name: m.name, item: m.item, g: Math.round(g), buy, cost, est: !!(P && P.est), where: (P && P.where) || "Costco", note });
   }
   const order = ["Meat", "Seafood", "Frozen", "Produce", "Dairy & eggs", "Bakery", "Pantry", "Supplements"];
-  return { from, to: addDays(from, 13), kcal, total: Math.round(total * 100) / 100, unpriced, pantry: pantry.sort(),
+  // BUDGET-3: what the total leaves out. The pantry is used but not bought every run; whey is the big item.
+  const wh = use.find((x) => x.food === "wheyAscent"), WP = PRICE.wheyAscent;
+  const whey = wh && wh.g > 0 ? { g: wh.g, unit: WP.unit, bag: WP.pack, share: Math.round((wh.g / WP.g) * 100), cost: Math.round((wh.g / WP.g) * WP.pack * 100) / 100, weeks: Math.round((WP.g / wh.g) * 2 * 10) / 10 } : null;
+  return { from, to: addDays(from, 13), kcal, total: Math.round(total * 100) / 100, eaten: Math.round(eaten * 100) / 100, unpriced, pantry: pantry.sort(),
+    pantryUse: use.sort((a, b) => b.g - a.g).map(({ name, g }) => ({ name, g })), whey,
     sections: order.filter((x) => secs[x]).map((x) => ({ section: x, items: secs[x].sort((a, b) => (b.cost || 0) - (a.cost || 0)) })) };
 }
 // MAINT-8: the strict rules, each with its evidence label (EVIDENCE.md, Nutrition: the strict home-cooked system)

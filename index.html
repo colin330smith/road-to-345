@@ -2828,6 +2828,8 @@ const PRICE = {
   parmesan: { pack: 6, g: 142, unit: "5 oz wedge", est: true, where: "Publix" },
   sourdough: { pack: 8.99, g: 2041, unit: "3-loaf pack", est: true, note: "loaf weight not verified" },
   wholeGrainBread: { pack: 8.96, g: 1531, unit: "2-loaf pack", src: "price tracker" },
+  // a pantry staple, never in the list's total: priced only to say what the two weeks' whey is worth
+  wheyAscent: { pack: 54.36, g: 1928, unit: "4.25 lb bag", src: "price tracker" },
 };
 const PANTRY2 = ["butter"]; // on this list but not priced: a 4 lb Costco pack lasts months
 // The two weeks from the next Sunday (today, if today is a Sunday), on the budget rotation, bought as whole packs
@@ -2843,23 +2845,28 @@ function shopList2(dk, kcal) {
   if (steak) { need.topRound = (need.topRound || 0) + steak; delete need.topSirloin; }
   const spud = (need.potatoYukon || 0) + (need.potatoRusset || 0);
   if (spud) { need.potato = spud; meta.potato = { name: "Potatoes, gold or russet", item: "Gold Potatoes or Baking Potatoes, 10 lbs", section: "Produce" }; delete need.potatoYukon; delete need.potatoRusset; }
-  const secs = {}, pantry = [], unpriced = [];
-  let total = 0;
+  const secs = {}, pantry = [], unpriced = [], use = [];
+  let total = 0, eaten = 0;
   for (const [food, g] of Object.entries(need)) {
     const m = meta[food] || { name: food, item: "", section: "Pantry" };
-    if (STAPLES.includes(food) || PANTRY2.includes(food)) { pantry.push(m.name); continue; }
+    if (STAPLES.includes(food) || PANTRY2.includes(food)) { pantry.push(m.name); use.push({ food, name: m.name, g: Math.round(g) }); continue; }
     const P = PRICE[food];
-    let buy = `${Math.round(g)} g`, cost = null;
+    let buy = `${Math.round(g)} g`, cost = null, got = 0;
     if (!P) unpriced.push(m.name);
-    else if (P.lb != null) { const q = Math.max(P.minLb || 0, Math.ceil((g / 453.59237) * 2) / 2); buy = `${q} lb`; cost = q * P.lb; }
-    else if (P.pack != null) { const k = Math.max(1, Math.ceil(g / P.g - (P.tol || 0.02))); buy = `${k} × ${P.unit}`; cost = k * P.pack; }
-    else { const k = Math.max(1, Math.ceil(g / P.g - 0.05)); buy = `${k} ${P.unit}`; cost = k * P.each; }
-    if (cost != null) { cost = Math.round(cost * 100) / 100; total += cost; } // the total is the sum of the lines as shown
+    else if (P.lb != null) { const q = Math.max(P.minLb || 0, Math.ceil((g / 453.59237) * 2) / 2); buy = `${q} lb`; cost = q * P.lb; got = q * 453.59237; }
+    else if (P.pack != null) { const k = Math.max(1, Math.ceil(g / P.g - (P.tol || 0.02))); buy = `${k} × ${P.unit}`; cost = k * P.pack; got = k * P.g; }
+    else { const k = Math.max(1, Math.ceil(g / P.g - 0.05)); buy = `${k} ${P.unit}`; cost = k * P.each; got = k * P.g; }
+    // the total is the sum of the lines as shown; `eaten` is the share of each pack the two weeks use
+    if (cost != null) { cost = Math.round(cost * 100) / 100; total += cost; eaten += cost * Math.min(1, g / got); }
     const note = [food === "topRound" && steak ? `includes ${Math.round(steak / 45.36) / 10} lb for steak & eggs, in place of sirloin` : "", (P && P.note) || ""].filter(Boolean).join(". ");
     (secs[m.section] = secs[m.section] || []).push({ food, name: m.name, item: m.item, g: Math.round(g), buy, cost, est: !!(P && P.est), where: (P && P.where) || "Costco", note });
   }
   const order = ["Meat", "Seafood", "Frozen", "Produce", "Dairy & eggs", "Bakery", "Pantry", "Supplements"];
-  return { from, to: addDays(from, 13), kcal, total: Math.round(total * 100) / 100, unpriced, pantry: pantry.sort(),
+  // BUDGET-3: what the total leaves out. The pantry is used but not bought every run; whey is the big item.
+  const wh = use.find((x) => x.food === "wheyAscent"), WP = PRICE.wheyAscent;
+  const whey = wh && wh.g > 0 ? { g: wh.g, unit: WP.unit, bag: WP.pack, share: Math.round((wh.g / WP.g) * 100), cost: Math.round((wh.g / WP.g) * WP.pack * 100) / 100, weeks: Math.round((WP.g / wh.g) * 2 * 10) / 10 } : null;
+  return { from, to: addDays(from, 13), kcal, total: Math.round(total * 100) / 100, eaten: Math.round(eaten * 100) / 100, unpriced, pantry: pantry.sort(),
+    pantryUse: use.sort((a, b) => b.g - a.g).map(({ name, g }) => ({ name, g })), whey,
     sections: order.filter((x) => secs[x]).map((x) => ({ section: x, items: secs[x].sort((a, b) => (b.cost || 0) - (a.cost || 0)) })) };
 }
 // MAINT-8: the strict rules, each with its evidence label (EVIDENCE.md, Nutrition: the strict home-cooked system)
@@ -3567,6 +3574,7 @@ const MODEL2 = {
     ["Logging", "Extra sets visible, edited weights carry to the next set, rest timer starts itself, swaps and 'last time' per exercise."],
     ["Data safety", "Imports checked before they replace anything, a recovery screen, dated schedule shifts that never move past logs."],
     ["Nutrition", "Accurate weekly rate, no trims in Cycles 5–6, a sleep gate that needs logged sleep, adjustments that move the targets."],
+    ["What the $271 leaves out (v72)", "The two-week sheet now says it in numbers: about $220 of the cart is eaten in the two weeks and the rest is pack size that carries over; the pantry shows what two weeks use; whey is about $16 a fortnight, and a run that buys the bag goes over $300."],
     ["Two weeks under $300, and the food road (v71)", "Prep & Costco list has a third tab: a priced two-week run for a budget rotation of roast chicken, smash burger bowl and French dip, about $271. Switch it on and the daily plan follows it. The Fuel card's new Food road dates your line through 2027 and the 2028 cut: hold to the January test, gain 0.25 lb a week from Jan 4, hold at 196 lb (2.4 lb inside the 90 kg limit) through the meets, cut after the final test. The decision rule follows that line now: no January trim. After June you choose the class for the final meet on that sheet: 90 kg, or 100 kg and the gain to 200 lb."],
     ["The 3/4/5 line for 2027 (v70)", "The June 2027 test is trained through: Wave 13 carries the base forward on its gate instead of restarting at 96%. Set the meet date to Jan 1, 2028 and the app moves the final test to Fri Dec 31, 2027. On clean gates, with a 270 bench on Jan 1, that test reads 415 / 315 / 510."],
     ["The forecast, corrected (v69)", "After every max test the next wave restarts from 96% of the lift you made. The Road card left that out and read 15 to 45 lb high a year out. It now carries the restart: on clean gates all three goals are first made at the May 2028 test, and the card shows third attempts for the next test day."],
@@ -4137,13 +4145,14 @@ window.budgetSheet = () => {
   const T = fuelTargets(), L = NUTRI.shopList2(keyOf(todayUTC()), T.kcal), on = !!S.nutri.budget, day = (x) => fmtShort(Date.parse(x)), money = (n) => "$" + n.toFixed(2);
   openSheet(`<button class="closex" onclick="closeSheet()">×</button><h2>🧾 Two weeks under $300</h2>
     <div class="seg" role="group" aria-label="Which list"><button class="y" onclick="prepSheet(0)">This week</button><button class="y" onclick="prepSheet(1)">Next week</button><button class="y on" onclick="budgetSheet()">2 weeks · budget</button></div>
-    <div class="card single" style="margin-top:10px"><div class="eyebrow sig">About ${money(L.total)}</div><p class="note">${day(L.from)} to ${day(L.to)} · ${esc(T.label)} ${T.kcal} · whole packs. Prices are tracker averages and estimates from Dec 2026, marked ~ where estimated. The shelf decides.</p></div>
+    <div class="card single" style="margin-top:10px"><div class="eyebrow sig">About ${money(L.total)}</div><p class="note">${day(L.from)} to ${day(L.to)} · ${esc(T.label)} ${T.kcal} · whole packs, from an empty fridge. About ${money(L.eaten)} of it is eaten in these two weeks; the rest is pack size that carries into the next run (frozen chicken, bread, eggs, egg whites, cottage cheese). Prices are tracker averages and estimates from Dec 2026, marked ~ where estimated. The shelf decides.</p></div>
     <p class="note">This list feeds the budget rotation: roast chicken, smash burger bowl and French dip, with your usual breakfasts, snacks and shakes. Sizes are fitted the same way, so your calories and protein stay on target. ${on ? "The budget rotation is on." : "Turn it on so the daily plan matches the list."}</p>
     <div class="rowbtns"><button class="btn ${on ? "ghost" : ""}" onclick="setBudget(${on ? "false" : "true"})">${on ? "Back to the full rotation" : "Use the budget rotation"}</button></div>
     ${L.sections.map((sec) => `<div class="eyebrow" style="margin-top:10px">${esc(sec.section)}</div>${sec.items.map((it) => `<div class="frow"><span class="fn">${esc(it.name)}<small>${esc(it.where)}${it.item && it.where === "Costco" ? ": " + esc(it.item) : ""}${it.note ? " · " + esc(it.note) : ""}</small></span><span class="fv">${esc(it.buy)} · ${it.est ? "~" : ""}${money(it.cost)}</span></div>`).join("")}`).join("")}
     ${L.unpriced.length ? `<p class="note">Not priced: ${L.unpriced.map(esc).join(", ")}.</p>` : ""}
     <p class="note">One run covers the meat, dairy, eggs, bread, potatoes and frozen berries: freeze the meat for every cook after the first on the day you buy it, and move each cook's meat to the fridge two nights before. Salad greens, mushrooms, cucumbers and bananas will not all keep two weeks: buy the first week's now and the second week's next weekend. Same items, same total.</p>
-    <div class="eyebrow" style="margin-top:12px">Pantry · check stock, not priced</div><p class="note">${L.pantry.map(esc).join(", ")}.</p>
+    <div class="eyebrow" style="margin-top:12px">Pantry · not in the total · what two weeks use</div><p class="note">${L.pantryUse.map((x) => `${esc(x.name)} ${x.g >= 1000 ? (x.g / 1000).toFixed(1) + " kg" : x.g + " g"}`).join(" · ")}.</p>
+    ${L.whey ? `<p class="note">Whey is the one that matters: ${L.whey.g} g a fortnight is ${L.whey.share}% of the ${esc(L.whey.unit)} (about ${money(L.whey.bag)} at the tracker's average), so about ${money(L.whey.cost)} a fortnight and a new bag every ${Math.round(L.whey.weeks)} weeks. A run that includes the bag goes over $300 if you also buy every pack above.</p>` : ""}
     <p class="note">Steak &amp; eggs comes off the top round on this list. For sirloin instead, add 2 lb, about $26.</p>
     <p class="note">The list is rebuilt from your target every time you open it, so it follows the line through 2027 and the 2028 cut: more food on the gain, less on the trim, the same shop.</p>
     <div class="rowbtns"><button class="btn ghost" onclick="roadSheet()">🗺 Food road 2027–28</button></div>`);
@@ -5067,7 +5076,7 @@ render();
 </script>
 
 <script>
-window.BUILD = "r345-v71";
+window.BUILD = "r345-v72";
 if ("serviceWorker" in navigator) addEventListener("load", async () => {
   try {
     const reg = await navigator.serviceWorker.register("./sw.js");

@@ -57,7 +57,7 @@ for (const d of y.days) {
 const sig = (L) => L.sections.flatMap((s) => s.items).map((i) => i.food + ":" + i.buy).join("|");
 const L = N.shopList2("2026-12-08", 2800), same = [2800, 2850, 2900, 2925, 2975, 3025, 3050].every((k) => sig(N.shopList2("2026-12-08", k)) === sig(L));
 if (!same) throw new Error("the two-week cart differs across the year's calorie levels: print one list per stretch instead");
-y.list = { total: L.total, kcal: [2800, 3050], pantry: L.pantry, sections: L.sections.map((s) => ({ section: s.section, items: s.items.map((i) => ({ name: i.name, buy: i.buy, cost: i.cost, est: i.est ? 1 : 0, where: i.where })) })) };
+y.list = { total: L.total, eaten: L.eaten, whey: L.whey, pantryUse: L.pantryUse, kcal: [2800, 3050], pantry: L.pantry, sections: L.sections.map((s) => ({ section: s.section, items: s.items.map((i) => ({ name: i.name, buy: i.buy, cost: i.cost, est: i.est ? 1 : 0, where: i.where })) })) };
 y.body = { gainFrom: GAIN_FROM, rate: RATE, classLimit: N.ROAD.limit[90], hold: N.roadTarget(ROAD, ROAD.mid), goal: N.ROAD.goal, margin: N.ROAD.margin, mid: ROAD.mid, test: ROAD.test, kcalLb: N.ROAD.kcalLb,
   kcal: { maintain: N.targets("maintain", 0, 2800).kcal, gain: N.targets("gain", 0, 2800).kcal, trim: N.targets("trim", 0, 2800).kcal } };
 y.app = "v71";

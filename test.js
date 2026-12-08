@@ -1947,6 +1947,13 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   eq(Math.round(lines.reduce((a, i) => a + i.cost, 0) * 100) / 100, L.total, "budget: the total is the sum of its lines");
   ok(lines.every((i) => { const P = NB.PRICE[i.food]; const got = P.lb != null ? parseFloat(i.buy) * 453.59237 : parseFloat(i.buy) * P.g; return got >= i.g * (1 - (P.tol || 0.06)); }), "budget: every line buys what the two weeks need");
   ok(lines.every((i) => NB.PRICE[i.food].est || NB.PRICE[i.food].src), "budget: every price is either sourced or marked as an estimate");
+  // BUDGET-3: what the total leaves out, said in numbers
+  ok(L.eaten === 220 && L.eaten < L.total && NB.shopList2("2026-12-08", 2350).eaten < 220, `budget: of the $${L.total} cart, $${L.eaten} is eaten in the two weeks; the rest is pack size that carries over`);
+  eq([L.pantryUse.map((x) => x.name).sort(), L.pantryUse.every((x, i, a) => x.g > 0 && (i === 0 || a[i - 1].g >= x.g))], [L.pantry, true], "budget: every pantry item shows what two weeks use, largest first");
+  ok(!lines.some((i) => i.food === "wheyAscent") && L.pantryUse.some((x) => /Whey/.test(x.name) && x.g === 582), "budget: whey is a pantry item, never in the total: 582 g a fortnight at 2,800 kcal");
+  eq([L.whey.g, L.whey.share, L.whey.cost, L.whey.weeks], [582, 30, 16.41, 6.6], "budget: that whey is 30% of a 4.25 lb bag, about $16 a fortnight, a bag every 6.6 weeks");
+  eq(+((L.whey.g / NB.PRICE.wheyAscent.g) * NB.PRICE.wheyAscent.pack).toFixed(2), L.whey.cost, "budget: the whey figure is the bag's price times the share used");
+  ok(L.total + NB.PRICE.wheyAscent.pack > 300, "budget: a run that also buys the whey bag passes $300, and the sheet says so");
   const before = NB.blockOf("2026-12-17").dinner; NB.shopList2("2026-12-08", 2800);
   eq([before, NB.blockOf("2026-12-17").dinner], ["hawaiianSirloin", "hawaiianSirloin"], "budget: pricing the list does not switch the plan");
 }

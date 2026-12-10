@@ -8,6 +8,13 @@ renders both from engine.js so the app stays the single source of truth.
 
     python3 sync.py notes 1 2 3 4     # wave note bodies -> out/note-waveN.txt
     python3 sync.py cal 1 2 3 4       # per-day event descriptions -> out/cal-waveN.json
+    python3 sync.py plan [YYYY-MM-DD] [weight] [maintenance] [body fat %]
+                                      # the whole plan as ONE note -> out/note-plan.txt
+
+The plan note (research/static-year/note.js) is the consolidated Apple Notes version: the 3/4/5 line, the
+year wave by wave, the week, the food road, the two-week Costco cart, body marks, test and meet days and the
+key dates, all rendered from engine.js / nutrition.js / goals.js for the given day (default: today). Give your
+7-day average weight (and measured maintenance, tape body fat) to run the food road on your own numbers.
 """
 import json
 import subprocess
@@ -100,8 +107,14 @@ def note_body(wave, data):
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "notes"
-    waves = [int(x) for x in sys.argv[2:]] or [1, 2, 3, 4]
     OUT.mkdir(exist_ok=True)
+    if mode == "plan":
+        import datetime
+        day = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
+        r = subprocess.run(["node", "research/static-year/note.js", day, str(OUT / "note-plan.txt"), *sys.argv[3:6]], cwd=ROOT, capture_output=True, text=True, check=True)
+        print(r.stdout.strip())
+        sys.exit(0)
+    waves = [int(x) for x in sys.argv[2:]] or [1, 2, 3, 4]
     for w in waves:
         data = sessions(w)
         if mode == "notes":

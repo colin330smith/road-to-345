@@ -2049,5 +2049,47 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   eq(NR.foodRoad({ today: "2026-12-08", w: 191, road: R90 }).cut.at, null, "road: with no tape reading the cut is not sized");
 }
 
+// ═══ PLAN NOTE: the whole plan as one Apple Notes note, rendered from the engines ═══
+{
+  const PN = require("./research/static-year/note.js"), CAD = require("./research/static-year/cadence.js"), NN = require("./nutrition.js");
+  const before = NN.blockOf("2026-12-17").dinner, note = PN.planNote("2026-12-10"), lines = note.split("\n");
+  eq(lines[0], "🏁 ROAD TO 3/4/5 — THE WHOLE PLAN", "plan note: the first line is the title Apple Notes shows");
+  ok(note.includes("(The lifts are Wave 7's, from Jan 4. Until the Jan 1 test you are in the peak, which runs lighter. The app has the loads, sets and reps for every day.)") && note.includes("Direct sets a week from Jan 4 (Wave 7, week 1): curls 11"), "plan note: during the peak the split shown is Wave 7's, and it says so");
+  ok(!/undefined|NaN|null|\[object/.test(note), "plan note: no blank value leaks into the text");
+  eq(NN.blockOf("2026-12-17").dinner, before, "plan note: building it leaves the rotation in force alone");
+  // the line is the Road Book's line, straight from the engine
+  const ln = PN.theLine();
+  eq(ln.tests.map((t) => [t.wave, t.dk, t.made.bn, t.made.sq, t.made.dl]), [[6, "2027-01-01", 270, 315, 410], [12, "2027-06-18", 290, 355, 450], [18, "2027-12-31", 315, 415, 510]], "plan note: the line's three tests, dated, bench / squat / deadlift");
+  eq([PN.slack(ln, "bn"), PN.slack(ln, "sq"), PN.slack(ln, "dl")], [1, 2, 2], "plan note: of eleven gates the bench can take one small one, the squat and the deadlift two");
+  for (const s of ["Bases today (Wave 6): 265 / 315 / 405", "Fri Jan 1 · max test: 270 / 315 / 410", "Mon Jan 4 · restart: 260 / 300 / 395", "Fri Jun 18 · meet or test: 290 / 355 / 450", "Mon Jun 21 · carry on: 290 / 360 / 455", "Fri Dec 31 · final test: 315 / 415 / 510", "Goal: 315 / 405 / 495",
+    "W18 · Dec 6 · Peak · 315 / 410 / 505 · FINAL TEST Fri Dec 31", "W14 · Jul 19 · Build · 295 / 370 / 465 · 5 weeks (week 2 repeats)", "From 265 the bench line ends at 310.", "Fri Jan 1: bench 240 / 255 / 265 · squat 285 / 300 / 315 · deadlift 375 / 390 / 410", "curls 11 · triceps 13 · upper chest 14 · side delts 15 · rear delts 9 · traps 6 · rows 7",
+    "  Squat (top single + back-offs) · Seated Leg Curl · Leg Press · Standing Calf Raise · Hanging Leg Raise · Low-to-High Cable Fly · Machine / DB Shrug · Bayesian Cable Curl", "Sat — Frame Spec\n  Incline DB Curl · Bayesian Cable Curl"])
+    ok(note.includes(s), "plan note: the training reads \"" + s + "\"");
+  // the food road, the class weight and the cart are the engine's
+  for (const s of ["• Dec 10, 2026 – Jan 3, 2027 · MAINTAIN · 2,800 kcal · 191 lb", "• Jan 4 – May 23, 2027 · GAIN · 2,925 → 2,975 kcal · 191 → 196 lb (+0.25 lb a week)", "• May 24, 2027 – Jan 2, 2028 · MAINTAIN · 2,850 kcal · 196 lb", "• From Jan 3, 2028 · TRIM · 2,350 kcal",
+    "MAINTAIN 200P / 80F / 320C · GAIN 190P / 78F / 366C · TRIM 200P / 72F / 213C", "196.0 lb at both the June meet and the final test: 2.4 lb inside", "🧾 COSTCO · every second Saturday · about $271", "Next runs: Dec 12 · Dec 26 · Jan 9 · Jan 23", "About $220 of the $271 is eaten in the two weeks", "582 g a fortnight is 30% of the 4.25 lb bag",
+    "Total 2,806 kcal · 228P", "Every product NSF Certified for Sport or Informed Sport"])
+    ok(note.includes(s), "plan note: the food reads \"" + s + "\"");
+  const cartAt = lines.findIndex((x) => /^🧾 COSTCO/.test(x)), suppAt = lines.indexOf("💊 SUPPLEMENTS"), L2 = NN.shopList2("2026-12-10", 2800);
+  const shop = lines.slice(cartAt, suppAt).filter((x) => /^• /.test(x) && !/^• (About \$|Not in the total|Whey is|Freeze the meat|Salad greens|\d+ of the \d+ prices|The same cart|In the app)/.test(x));
+  eq(shop.length, L2.sections.flatMap((x) => x.items).length, "plan note: one shopping line for every item in the cart");
+  ok(shop.includes("• Top round (London broil) — 5.5 lb") && shop.includes("• 14 bananas (Publix)") && shop.includes("• Eggs, large — 1 × 24-count carton"), "plan note: the shopping lines read as a list to shop from");
+  eq(lines.filter((x) => /^\d+\. /.test(x)).length, NN.RULES.length + 8, "plan note: every food rule and the eight app steps are numbered");
+  // dates: one line a day, the tests included, nothing behind today
+  const key = lines.slice(lines.indexOf("📅 KEY DATES")).filter((x) => /^• /.test(x)), days = key.map((x) => x.split(" — ")[0]);
+  ok(days.length === new Set(days).size && key.some((x) => /^• Fri Jan 1 — MAX TEST\./.test(x)) && key.some((x) => /^• Fri Dec 31 — FINAL TEST\./.test(x)) && key.some((x) => /^• Fri Jun 18 — MEET OR TEST/.test(x)) && key.length === 23, "plan note: the key dates fold to one line a day and carry the three tests (" + key.length + ")");
+  NN.useRotation("budget"); PN.planNote("2026-12-10"); eq(NN.blockOf("2026-12-17").dinner, "roastChicken", "plan note: and it leaves the budget rotation on when that is the one in force"); NN.useRotation("standard");
+  // it re-renders for any day on the line, and on the lifter's own numbers
+  const mar = PN.planNote("2027-03-15"), dec = PN.planNote("2027-12-28"), own = PN.planNote("2027-03-15", { w: 194.2, maint: 2900, bf: 18 });
+  ok(/Wave 9 · Accumulate · week 3 of 4/.test(mar) && /The lifts are Wave 9's\./.test(mar) && /Direct sets a week \(Wave 9, week 1\)/.test(mar) && mar.includes("• Mar 15 – May 23, 2027 · GAIN · 2,950 → 2,975 kcal · 193.5 → 196 lb") && !/W6 · /.test(mar) && !/MAX TEST/.test(mar), "plan note: in March it opens on Wave 9, part-way up the gain, with January behind it");
+  ok(/Wave 18 · Peak · week 4 of 4/.test(dec) && /Final test Fri Dec 31, 3 days out/.test(dec) && /Food: MAINTAIN at 2,850 kcal/.test(dec), "plan note: in the last week it counts down to the final test");
+  ok(own.includes("From your numbers on Mar 15: 194.2 lb and a 2,900 maintenance.") && own.includes("• Mar 15 – May 4, 2027 · GAIN · 3,025 → 3,050 kcal · 194.2 → 196 lb") && !/undefined|NaN/.test(own), "plan note: given a weight and a maintenance it runs the food road on them");
+  ok(![mar, dec, own].some((x) => /undefined|NaN|\[object/.test(x)), "plan note: later dates render clean");
+  eq([CAD.measureDays().length, CAD.shopDays().length, CAD.barberDays().length, CAD.shopDays()[0], CAD.measureDays()[1]], [14, 28, 28, "2026-12-12", "2027-01-04"], "cadence: 14 measure days, 28 Costco runs and 28 barber days through Dec 31, 2027");
+  // the note in the repo is the generator's output for the day it names
+  const saved = require("fs").readFileSync(require("path").join(__dirname, "out", "note-plan.txt"), "utf8"), m = saved.match(/for \w{3} (\w{3}) (\d{1,2}), (\d{4})\./);
+  ok(!!m && saved.split("\n")[0] === lines[0] && /Generated from the app's engine/.test(saved), "plan note: out/note-plan.txt is a generated plan note");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

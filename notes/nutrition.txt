@@ -1,12 +1,13 @@
 🍚 NUTRITION — 200 @ 15% + 3/4/5
 Companion to 💪 Powerlifting + Juicy Arms v7 · synced to the wave calendar + app
+REVISED 2026-12-10: the 2027–28 food line changed. There is no January trim: GAIN from Jan 4 to 196 lb, hold through the meets, cut after the final test. The current line, with the two-week Costco cart, is in 🏁 ROAD TO 3/4/5 — THE WHOLE PLAN. The recipes, cooks and rules below still stand.
 REVISED 2026-11-01. The strict home-cooked plan. The goal is unchanged: 200 lb @ 15% body fat while hitting 315 bench / 405 squat / 495 deadlift. What changed is how you eat: ZERO RESTAURANT FOOD. Every bite is cooked at home, weighed, and logged before you eat it.
 
 ━━━━━━━━━━━━━━━━━━
 🚨 RIGHT NOW
 ━━━━━━━━━━━━━━━━━━
 
-MAINTAIN from today through the peak (Cycles 5–6: Wave 5 starts Mon Nov 9, the max test is Fri Jan 1). Then on Mon Jan 4 the app makes one call: a six-week TRIM if the tape reads 18%+ or the waist is up 1" since today, otherwise back to a slow GAIN.
+MAINTAIN from today through the peak (Cycles 5–6: Wave 5 starts Mon Nov 9, the max test is Fri Jan 1). Then on Mon Jan 4 the app calls GAIN: 0.25 lb a week to 196 lb (2.4 lb inside the 90 kg limit), a hold through the meets, and the cut after the final test on Fri Dec 31, 2027. No January trim on this line.
 Why maintenance, not a gain or a cut: holding energy balance through the peak protects the muscle you have and the waist. The strength comes from the training either way (Murphy & Koehler 2022: a deficit cut lean-mass gains, not strength gains). No trims in Cycles 5–6 is still the rule.
 Why it failed before: not the maths, the counting. Restaurant food has no number you can trust (meals measured at ±465 kcal, Urban 2016), and grazing on shift is food nobody logs. A diet-resistant group in a classic study turned out to be eating 47% more than they wrote down; their metabolism was normal (Lichtman 1992). Zero Hillstone food removes the one stream you could never weigh.
 
@@ -33,13 +34,13 @@ MAINTAIN — now, through the peak:
 2,800 kcal to start · Protein 200 g · Fat 80 g · Carbs 320 g · Fibre 39 g
 2,800 is a starting number (the midpoint of the old GAIN and TRIM). Your own logs replace it (below).
 
-TRIM — only at ~18%, never in Cycles 5–6:
+TRIM — on the 2027 line only after the final test (the cut to 15% from Jan 3, 2028); never in Cycles 5–6:
 2,500 kcal (or 500 under your measured maintenance) · Protein 200 g · Fat 72 g · Carbs 263 g
 Rate: −1 lb/week (~0.5% of bodyweight). Faster than about 1% a week risks muscle (Garthe 2011; the 0.5–1% band is Helms 2014). Six weeks at most. Ends early when the waist is down 1" or the 7-day average is down 6 lb.
 Sleep gate: don't START a trim until sleep is logged 3+ nights this week, averages 7 h+, and no night was under 6 h. A deficit on short sleep takes the loss from muscle (Nedeltcheva 2010).
 The pre-lift shake keeps its banana on a trim. The deficit comes from smaller starch and fat portions, never protein.
 
-GAIN — after the trim, or on Jan 4 if no trim is due:
+GAIN — from Mon Jan 4 until the 7-day average reaches 196 lb:
 3,050 kcal (or 125 over your measured maintenance) · Protein 190 g · Fat 78 g · Carbs 397 g
 Rate: +0.25 lb/week. Slow is what makes it lean.
 
@@ -186,11 +187,11 @@ THE SHREDDED BACK is this phase's job. Back work builds the muscle under the fat
 ✅ Creatine 5 g daily, forever
 ✅ Weigh in every morning; mark every day complete
 ✅ 7.5–9 h sleep — the real bottleneck
-❌ No trims in Cycles 5–6. No cut longer than six weeks. Six weeks at most, then back to building.
+❌ No trims in Cycles 5–6, and on the 2027 line none before the final test. No trim longer than six weeks.
 ❌ No guessing. If it isn't weighed, it doesn't go in.
 
 ━━━━━━━━━━━━━━━━━━
 🧭 THE ONE LINE
 ━━━━━━━━━━━━━━━━━━
 
-Cook it, weigh it, log it, every bite, every day. Hold maintenance through the peak, let your own logs set the number, trim six weeks at most if the tape says 18% on Jan 4, then build slowly to 200 @ 15%.
+Cook it, weigh it, log it, every bite, every day. Hold maintenance through the peak, let your own logs set the number, gain slowly from Jan 4 to 196 lb, hold through the meets, cut after the final test, then build slowly to 200 @ 15%.

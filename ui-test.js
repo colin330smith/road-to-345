@@ -736,6 +736,32 @@ T["calendar: More offers the workout calendar when the app is served over https,
   await o.ctx.close();
 };
 
+T["calendar: the one-tap page hands the feed to Calendar and gives the address to paste"] = async (b) => {
+  const fs = require("fs"), dir = __dirname, HOST = "https://colin330smith.github.io";
+  for (const [name, opts, auto] of [["a phone", pw.devices["iPhone 14"], true], ["a computer that has no Calendar handler", { viewport: { width: 390, height: 844 } }, false]]) {
+    const ctx = await b.newContext(opts), page = await ctx.newPage(), errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    // record where the page tries to send the browser, instead of letting a webcal link leave the test
+    await page.addInitScript(() => { window.__went = []; window.__go = (u) => window.__went.push(String(u)); });
+    await page.route(HOST + "/**", (route) => {
+      const p = route.request().url().replace(HOST, "").split("?")[0];
+      if (p === "/road-to-345/calendar.html") return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: fs.readFileSync(path.join(dir, "calendar.html")) });
+      if (p === "/road-to-345/workouts.ics") return route.fulfill({ status: 200, contentType: "text/calendar", body: fs.readFileSync(path.join(dir, "workouts.ics")) });
+      return route.fulfill({ status: 404, body: "" });
+    });
+    await page.goto(HOST + "/road-to-345/calendar.html");
+    const r = await page.evaluate(() => ({ sub: document.getElementById("sub").getAttribute("href"), addr: document.getElementById("addr").textContent, once: document.querySelector('a[href="workouts.ics"]').href, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    eq([r.sub, r.addr, r.once, r.wide], ["webcal://colin330smith.github.io/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", 0], `on ${name}: the button subscribes to the feed, the address to paste is the same feed, and the page fits the screen`);
+    await page.waitForTimeout(1000);
+    const went = await page.evaluate(() => window.__went);
+    eq(went, auto ? ["webcal://colin330smith.github.io/road-to-345/workouts.ics"] : [], auto ? "on a phone it hands the feed to Calendar by itself, once" : "elsewhere it waits for the tap");
+    const feed = await page.evaluate(async (u) => (await (await fetch(u)).text()).slice(0, 15), r.addr);
+    eq(feed, "BEGIN:VCALENDAR", `on ${name}: that address serves the calendar`);
+    ok(!errors.length, "no page errors " + errors.join(" | "));
+    await ctx.close();
+  }
+};
+
 (async () => {
   const browser = await pw.chromium.launch();
   const only = process.argv[2];

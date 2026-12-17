@@ -178,6 +178,8 @@ python3 sync.py plan            # -> out/note-plan.txt    (the whole plan as one
 python3 sync.py ics [FROM] [TO] # -> out/cal-days.json + workouts.ics   (the calendar feed; needs Playwright)
 ```
 
+`calendar.html` beside the app is the one-tap way in: on a phone it hands the feed to Calendar, and it shows the address to paste by hand.
+
 `sync.py ics` opens the built app with the clock set to each day in turn, reads what Today shows, and writes one calendar event a day. GitHub Pages serves `workouts.ics` beside the app, so a phone subscribes once and every rebuild reaches the calendar. `test.js` checks the feed against the engine row by row and against the app version in `sw.js`, so rebuild it after any program change and after every version bump.
 
 Run both after any program change. The app is the source of truth; those artifacts are downstream copies.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<title>Workout calendar · Road to 3/4/5</title>
+<!-- A one-tap way into the calendar feed (workouts.ics, built by `python3 sync.py ics`). Static: not part of the app build. -->
+<style>
+  :root{--iron:#101216;--plate:#1a1e24;--steel:#2a303a;--chalk:#e9e7e1;--ash:#8b919c;--signal:#ffb224}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--iron);color:var(--chalk);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+  main{max-width:30rem;margin:0 auto;display:grid;gap:18px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);font-weight:700;margin:0}
+  h1{font-size:30px;line-height:1.1;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  .lede{color:var(--chalk)}
+  .muted{color:var(--ash);font-size:14.5px}
+  .go{display:block;text-align:center;background:var(--signal);color:#1b1405;font-weight:800;font-size:18px;text-decoration:none;border-radius:12px;padding:16px 18px}
+  .go:active{filter:brightness(.92)}
+  .card{background:var(--plate);border:1px solid var(--steel);border-radius:12px;padding:14px;display:grid;gap:10px}
+  ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+  .addr{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--iron);border:1px solid var(--steel);border-radius:8px;padding:10px;word-break:break-all;-webkit-user-select:all;user-select:all}
+  button,.ghost{font:600 15px/1 inherit;color:var(--chalk);background:none;border:1px solid var(--steel);border-radius:9px;padding:12px 14px;text-decoration:none;display:inline-block;cursor:pointer}
+  .row{display:flex;flex-wrap:wrap;gap:8px}
+  a{color:var(--signal)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Road to 3/4/5</p>
+  <h1>Your workouts, in your calendar</h1>
+  <p class="lede">Every training day at 7:00–8:30 with a 30-minute alert, plus the test, the taper and the gate days. It refreshes by itself whenever the plan is rebuilt.</p>
+
+  <a class="go" id="sub" href="webcal://colin330smith.github.io/road-to-345/workouts.ics">Subscribe in Calendar</a>
+
+  <div class="card">
+    <ol>
+      <li>Tap <b>Subscribe in Calendar</b>.</li>
+      <li>Your phone asks whether to subscribe. Say yes, then add it.</li>
+      <li>Open Calendar. Your next session is there.</li>
+    </ol>
+    <p class="muted">For the 6:30 alert, leave "Remove Alarms" off if your phone shows that switch.</p>
+  </div>
+
+  <div class="card">
+    <p><b>Nothing happened?</b> In Calendar tap Calendars, then Add Calendar, then Add Subscription Calendar, and paste this address:</p>
+    <div class="addr" id="addr">https://colin330smith.github.io/road-to-345/workouts.ics</div>
+    <div class="row"><button type="button" id="copy">Copy the address</button><a class="ghost" href="workouts.ics">Add the events once instead</a></div>
+    <p class="muted" id="said" role="status" aria-live="polite">Adding them once works too, but those copies will not update.</p>
+  </div>
+
+  <p class="muted">Loads are the plan's line with every mark hit. In the gym, the number the app shows wins. <a href="./">Open the app</a></p>
+</main>
+<script>
+(function () {
+  var FEED = "https://colin330smith.github.io/road-to-345/workouts.ics", WEBCAL = FEED.replace(/^https:/, "webcal:");
+  var said = document.getElementById("said");
+  document.getElementById("copy").addEventListener("click", function () {
+    var done = function () { said.textContent = "Copied. Paste it into Add Subscription Calendar."; };
+    var manual = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById("addr")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); said.textContent = "The address is selected: copy it, then paste it into Add Subscription Calendar."; };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(FEED).then(done, manual); else manual(); } catch (e) { manual(); }
+  });
+  // On an iPhone, iPad or Mac, hand the feed to Calendar straight away; the button stays for a second try.
+  // (window.__go lets the browser test see the hand-off without leaving the page.)
+  var go = window.__go || function (u) { location.href = u; };
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) && !/[?&]stay\b/.test(location.search)) setTimeout(function () { try { go(WEBCAL); } catch (e) {} }, 700);
+})();
+</script>
+</body>
+</html>

@@ -705,6 +705,37 @@ T["road: on Jan 4 the call is the gain, at the class weight it is a hold, and af
   ok(!x.errors.length, "no page errors " + x.errors.join(" | ")); await x.ctx.close();
 };
 
+// ═══ CALENDAR FEED (v73) ═══
+T["calendar: More offers the workout calendar when the app is served over https, and not when it is opened from a file"] = async (b) => {
+  const fs = require("fs"), dir = __dirname;
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: "America/New_York" }), page = await ctx.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.clock.install({ time: new Date("2026-12-17T07:05:00") });
+  await page.addInitScript((s) => { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("r345.v1", JSON.stringify(s)); sessionStorage.setItem("seeded", "1"); } }, { ...BASE, seen: { m2: 1 } });
+  // the app and its feed, served the way GitHub Pages serves them: side by side under one path
+  await page.route("https://app.test/**", (route) => {
+    const p = route.request().url().replace("https://app.test", "").split("?")[0]; // URL is this file's own constant
+    if (p === "/road-to-345/") return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: fs.readFileSync(path.join(dir, "road-to-345.html")) });
+    if (p === "/road-to-345/workouts.ics") return route.fulfill({ status: 200, contentType: "text/calendar; charset=utf-8", body: fs.readFileSync(path.join(dir, "workouts.ics")) });
+    return route.fulfill({ status: 404, body: "" });
+  });
+  await page.goto("https://app.test/road-to-345/");
+  await page.evaluate(() => goTab("more"));
+  eq(await page.$eval("#calsub", (a) => a.getAttribute("href")), "webcal://app.test/road-to-345/workouts.ics", "the Subscribe button opens the feed that sits beside the app, as a calendar subscription");
+  const shown = await page.$eval("#calurl", (e) => e.textContent);
+  eq(shown, "https://app.test/road-to-345/workouts.ics", "and the same address is shown to copy by hand");
+  const feed = await page.evaluate(async (u) => { const r = await fetch(u); return { ok: r.ok, type: r.headers.get("content-type"), text: await r.text() }; }, shown);
+  ok(feed.ok && /text\/calendar/.test(feed.type) && /^BEGIN:VCALENDAR\r\n/.test(feed.text) && (feed.text.match(/BEGIN:VEVENT/g) || []).length > 50, "that address serves the calendar: " + (feed.text.match(/BEGIN:VEVENT/g) || []).length + " events");
+  ok(/re-reads it by itself/.test(await page.$eval("#view", (e) => e.innerText)) && /Remove Alarms/.test(await page.$eval("#view", (e) => e.innerText)), "the card says the calendar refreshes itself and how to keep the alerts");
+  ok(!errors.length, "no page errors " + errors.join(" | "));
+  await ctx.close();
+  const o = await open(b, { time: "2026-12-17T07:05:00", state: { ...BASE, seen: { m2: 1 } } });
+  await o.page.evaluate(() => goTab("more"));
+  ok(!(await o.page.$("#calsub")) && /Companion pieces/i.test(await o.page.$eval("#view", (e) => e.innerText)), "opened from a file there is no feed to point at, so the button is not shown");
+  ok(!o.errors.length, "no page errors " + o.errors.join(" | "));
+  await o.ctx.close();
+};
+
 (async () => {
   const browser = await pw.chromium.launch();
   const only = process.argv[2];

@@ -10,11 +10,20 @@ renders both from engine.js so the app stays the single source of truth.
     python3 sync.py cal 1 2 3 4       # per-day event descriptions -> out/cal-waveN.json
     python3 sync.py plan [YYYY-MM-DD] [weight] [maintenance] [body fat %]
                                       # the whole plan as ONE note -> out/note-plan.txt
+    python3 sync.py ics [FROM] [TO] [backup.json]
+                                      # the daily workouts as a calendar feed -> out/cal-days.json + workouts.ics
 
 The plan note (research/static-year/note.js) is the consolidated Apple Notes version: the 3/4/5 line, the
 year wave by wave, the week, the food road, the two-week Costco cart, body marks, test and meet days and the
 key dates, all rendered from engine.js / nutrition.js / goals.js for the given day (default: today). Give your
 7-day average weight (and measured maintenance, tape body fat) to run the food road on your own numbers.
+
+The calendar feed (research/static-year/build.js + calendar.js) opens the built app in a browser with the clock
+set to each day from FROM (default: today) to TO (default: 104 days on), reads what Today shows, and writes one
+event a day to workouts.ics, which GitHub Pages serves beside the app: a phone subscribes to it once and every
+rebuild reaches the calendar. It needs Playwright, like ui-test.js. Give the lifter's own backup (More -> Back
+up now) to build it from his logs and gates; without one it is the plan's line, every mark hit. test.js checks
+the feed row by row against the engine, so rebuild it after any program change.
 """
 import json
 import subprocess
@@ -112,6 +121,22 @@ if __name__ == "__main__":
         import datetime
         day = sys.argv[2] if len(sys.argv) > 2 else datetime.date.today().isoformat()
         r = subprocess.run(["node", "research/static-year/note.js", day, str(OUT / "note-plan.txt"), *sys.argv[3:6]], cwd=ROOT, capture_output=True, text=True, check=True)
+        print(r.stdout.strip())
+        sys.exit(0)
+    if mode == "ics":
+        import datetime
+        today = datetime.date.today()
+        frm = sys.argv[2] if len(sys.argv) > 2 else today.isoformat()
+        to = sys.argv[3] if len(sys.argv) > 3 else (datetime.date.fromisoformat(frm) + datetime.timedelta(days=103)).isoformat()
+        cmd = ["node", "research/static-year/build.js", str(OUT / "cal-days.json"), "--from", frm, "--to", to]
+        if len(sys.argv) > 4:
+            cmd += ["--state", sys.argv[4]]
+        subprocess.run(["python3", "build.py", "--check"], cwd=ROOT, capture_output=True, text=True, check=True)  # the feed is read off a fresh build
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        print(r.stdout.strip() or r.stderr.strip()[:600])
+        if r.returncode:
+            sys.exit(r.returncode)
+        r = subprocess.run(["node", "research/static-year/calendar.js"], cwd=ROOT, capture_output=True, text=True, check=True)
         print(r.stdout.strip())
         sys.exit(0)
     waves = [int(x) for x in sys.argv[2:]] or [1, 2, 3, 4]

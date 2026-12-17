@@ -1,0 +1,2714 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Road to 345//Workouts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Road to 3/4/5 · Workouts
+X-WR-CALDESC:Daily workouts from the Road to 3/4/5 app (v73)\, Dec 17 to Ma
+ r 30\, built Dec 17. On the plan's line\, every mark hit.
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:r345-20261217@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261217T070000
+DTEND:20261217T083000
+SUMMARY:🏋️ Paused Bench + OHP · W6 wk 2 · peak
+DESCRIPTION:Wave 6 · Peak · week 2 of 4 · Thu Dec 17\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\nAbout 18 minutes of sets on the app's clo
+ ck.\n\n· Band External Rotation: Band × 20 × 1 @ RPE 7\n▸ Paused Benc
+ h (easy): 160 × 5 × 2 @ RPE 6\n· Rope Pushdown: 100 × 15 × 1 @ RPE 7 
+ (easy)\n· Overhead Cable Extension: 80 × 15 × 2 @ RPE 7 (easy)\n· Face
+  Pull: 65 × 20 × 2 @ RPE 7 (easy)\n· Prone Y-Raise: 10 × 20 × 1 · pe
+ r hand @ RPE 7 (easy)\n· Wrist Extension: 17.5 × 25 × 2 · per hand @ R
+ PE 7 (easy)\n· Neck Extension: 15 × 20 × 1 @ RPE 7 (easy)\n\nMain-lift 
+ loads follow the plan's line. If your app's header shows different bases\,
+  go by the app.\nAccessory loads are the app's estimates until your own lo
+ gs set them: in the gym\, the number your app shows wins.\n\nThe app: http
+ s://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W6 wk 2 · peak
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261218@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261218T070000
+DTEND:20261218T083000
+SUMMARY:🏋️ Deadlift · W6 wk 2 · peak
+DESCRIPTION:Wave 6 · Peak · week 2 of 4 · Fri Dec 18\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\nAbout 32 minutes of sets on the app's clo
+ ck.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 · indi
+ cator 🎥\, 330 × 1 · bridge\n\n▸ Deadlift — top single: 370 × 1 
+ · cap RPE 8–8.5\n   Meet commands: hold the lockout\, standing tall\, u
+ ntil DOWN\; then lower it under control with both hands.\n▸ Deadlift —
+  back-offs: 320 × 2 × 3 @ RPE 7–7.5\n· Leg Press Calf Raise: 270 × 1
+ 5 × 2 @ RPE 7 (easy)\n· High-Elbow Chest-Supported Row: 105 × 12 × 2 @
+  RPE 7 (easy)\n· Reverse Cable Curl: 70 × 15 × 2 @ RPE 7 (easy)\n· Cab
+ le / DB Wrist Curl: 40 × 25 × 2 @ RPE 7 (easy)\n\nMain-lift loads follow
+  the plan's line. If your app's header shows different bases\, go by the a
+ pp.\nAccessory loads are the app's estimates until your own logs set them:
+  in the gym\, the number your app shows wins.\n\nThe app: https://colin330
+ smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W6 wk 2 · peak
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261219-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:No frame session · peak
+DESCRIPTION:Wave 6 · Peak · week 2 of 4 · Sat Dec 19\n\nPeak week — no
+  specialization: Brief maintenance only if anything. Frame work resumes ne
+ xt macro — the peak exposes strength\, it doesn't build the physique.\n\
+ nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261221@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261221T070000
+DTEND:20261221T083000
+SUMMARY:🏋️ Squat · W6 wk 3 · opener week
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Mon Dec 21\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\nAbout 17 minutes of sets on the app's clo
+ ck.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 225 × 1
+  · indicator 🎥\, 240 × 1 · bridge\n\n▸ Squat — opener 127.5 kg: 
+ 280 × 1 · cap RPE 7–8 · the weight you hand in\n   Meet commands: wal
+ k out\, stand still\, wait for SQUAT\; hold the lockout until RACK.\n▸ S
+ quat — back-offs: 220 × 2 × 2 @ RPE easy\n\nMain-lift loads follow the
+  plan's line. If your app's header shows different bases\, go by the app.\
+ n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W6 wk 3 · opener week
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261222@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261222T070000
+DTEND:20261222T083000
+SUMMARY:🏋️ Bench · W6 wk 3 · opener week
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Tue Dec 22\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\nAbout 17 minutes of sets on the app's clo
+ ck.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165 × 1
+  · indicator 🎥\, 210 × 1 · bridge\n\n▸ Bench — opener 107.5 kg: 
+ 235 × 1 · cap RPE 7–8 · the weight you hand in\n   Meet commands: arm
+ s locked and still\, wait for START\; bar motionless on the chest until PR
+ ESS\; hold the lockout until RACK. Never move before the call.\n▸ Bench 
+ — back-offs: 185 × 2 × 2 @ RPE easy\n\nMain-lift loads follow the plan
+ 's line. If your app's header shows different bases\, go by the app.\n\nTh
+ e app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W6 wk 3 · opener week
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261223-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Opener week: rest\, or 1–2 easy accessories
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Wed Dec 23\n\nOpener week — 
+ 1–2 easy accessories only: No OHP\, no arm work\, no conditioning fatigu
+ e this week.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261224-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Opener week: rest\, or 1–2 easy accessories
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Thu Dec 24\n\nOpener week — 
+ 1–2 easy accessories only: No OHP\, no arm work\, no conditioning fatigu
+ e this week.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261225@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261225T070000
+DTEND:20261225T083000
+SUMMARY:🏋️ Deadlift · W6 wk 3 · opener week
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Fri Dec 25\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\nAbout 17 minutes of sets on the app's clo
+ ck.\n\n⚠ Christmas Day. If the gym is closed\, do this session on Sat De
+ c 26. That is still six days before the test.\n\nDeadlift warm-up: 135 × 
+ 5\, 225 × 3\, 275 × 2\, 315 × 1 · indicator 🎥\, 330 × 1 · bridge\
+ n\n▸ Deadlift — opener 170 kg: 372.5 × 1 · cap RPE 7–8 · the weig
+ ht you hand in\n   Meet commands: hold the lockout\, standing tall\, until
+  DOWN\; then lower it under control with both hands.\n▸ Deadlift — bac
+ k-offs: 285 × 2 × 2 @ RPE easy\n\nMain-lift loads follow the plan's line
+ . If your app's header shows different bases\, go by the app.\n\nThe app: 
+ https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W6 wk 3 · opener week
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261226-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:No frame session · peak
+DESCRIPTION:Wave 6 · Peak · week 3 of 4 · Sat Dec 26\n\nPeak week — no
+  specialization: Brief maintenance only if anything. Frame work resumes ne
+ xt macro — the peak exposes strength\, it doesn't build the physique.\n\
+ nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261228@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261228T070000
+DTEND:20261228T083000
+SUMMARY:🏋️ Taper: last heavy touch · W6 wk 4
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Mon Dec 28\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\n\nTAPER — last heavy touch\, then rest:
+  Squat opener 127.5 kg (280 lb) × 1\, then bench opener 107.5 kg (235 lb)
+  × 1. Crisp\, nothing more. Intensity stays up\, volume goes to almost no
+ thing. Deadlift's last heavy pull was last Friday. Test is Friday.\n\nMain
+ -lift loads follow the plan's line. If your app's header shows different b
+ ases\, go by the app.\n\nThe app: https://colin330smith.github.io/road-to-
+ 345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Taper: last heavy touch · W6 wk 4
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261229@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20261229T070000
+DTEND:20261229T083000
+SUMMARY:Optional: light bench · taper
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Tue Dec 29\nBases\, bench / sq
+ uat / deadlift: 265 / 315 / 405\n\nTAPER — optional light bench: 2–3 c
+ risp doubles at 200\, only if it reliably helps you. Otherwise rest. Test 
+ is Friday.\n\nMain-lift loads follow the plan's line. If your app's header
+  shows different bases\, go by the app.\n\nThe app: https://colin330smith.
+ github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Optional: light bench · taper
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261230-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Rest · taper\, no lifting
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Wed Dec 30\n\nTAPER — full r
+ est: Walk\, eat\, sleep. Nothing heavier than a warm-up. Test is Friday.\n
+ \nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20261231-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Rest · taper\, no lifting
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Thu Dec 31\n\nTAPER — full r
+ est: Walk\, eat\, sleep. Nothing heavier than a warm-up. Test is Friday.\n
+ \nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270101@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270101T070000
+DTEND:20270101T093000
+SUMMARY:🏆 MAX TEST · squat\, bench\, deadlift · W6 wk 4
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Fri Jan 1\nBases\, bench / squ
+ at / deadlift: 265 / 315 / 405\n\n⚠ New Year's Day. Check the gym's hour
+ s. If you worked late on New Year's Eve\, sleep first and test in the afte
+ rnoon\, or test on Sat Jan 2.\n\nSquat\, then bench\, then deadlift. Safet
+ ies and spotters. No misses.\nOpener / second / third:\nSquat: 285 / 300 /
+  315 lb (127.5 / 135 / 142.5 kg)\nBench: 240 / 255 / 265 lb (107.5 / 115 /
+  120 kg). The line takes 270 if 255 moves well.\nDeadlift: 375 / 390 / 410
+  lb (170 / 177.5 / 185 kg)\nOpener about 91%\, second about 95.5%\, third 
+ is the target. Take the third only if the second moved well.\n\nSquat comm
+ ands: walk out\, stand still\, wait for SQUAT\; hold the lockout until RAC
+ K.\nBench commands: arms locked and still\, wait for START\; bar motionles
+ s on the chest until PRESS\; hold the lockout until RACK. Never move befor
+ e the call.\nDeadlift commands: hold the lockout\, standing tall\, until D
+ OWN\; then lower it under control with both hands.\n\nAfter the test: ente
+ r the three lifts you made on the Wave 6 sheet. Wave 7 restarts from 96% o
+ f them.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏆 MAX TEST · squat\, bench\, deadlift · W6 wk 4
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270102-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:No frame session · peak
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Sat Jan 2\n\nPeak week — no 
+ specialization: Brief maintenance only if anything. Frame work resumes nex
+ t macro — the peak exposes strength\, it doesn't build the physique.\n\n
+ The app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270103-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Gate day · set the Wave 7 gates
+DESCRIPTION:Wave 6 · Peak · week 4 of 4 · Sun Jan 3\n\n⚠ Gate day — 
+ end of Wave 6: Review the wave\, then set each lift's gate for Wave 7.\nWa
+ ve 7's bases come from the test: 96% of the lifts you made.\nAlso today: t
+ he weak-point ledger for the block that just ended.\n\nThe app: https://co
+ lin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270104@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270104T070000
+DTEND:20270104T083000
+SUMMARY:🏋️ Squat · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Mon Jan 4\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 61 minutes of sets on the app
+ 's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 21
+ 5 × 1 · indicator 🎥\, 230 × 1 · bridge\n\n▸ Squat — top single:
+  255 × 1 · cap RPE 7\n▸ Squat — back-offs: 220 × 5 × 4 @ RPE 6.5
+ –7\n· Seated Leg Curl: 165 × 10 × 3 @ RPE 8–9\n· Leg Press: 570 ×
+  10 × 3 @ RPE 8\n· Standing Calf Raise: 250 × 10 × 3 @ RPE 8–9\n· H
+ anging Leg Raise: BW × 10 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 45 
+ × 12 × 4 @ RPE 8–9\n· Machine / DB Shrug: 170 × 12 × 3 @ RPE 8–9\
+ n· Bayesian Cable Curl (Mon): 30 × 12 × 3 @ RPE 8\n\nLoads follow the p
+ lan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test.
+  This calendar is rebuilt from the lifts you make.\nAccessory loads are th
+ e app's estimates until your own logs set them: in the gym\, the number yo
+ ur app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345
+ /
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270105@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270105T070000
+DTEND:20270105T083000
+SUMMARY:🏋️ Bench · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Tue Jan 5\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 70 minutes of sets on the app
+ 's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 16
+ 5 × 1 · indicator 🎥\, 205 × 1 · bridge\n\n· Band External Rotation
+ : Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 20 × 2 @ RPE 7\n
+ ▸ Bench — top single: 220 × 1 · cap RPE 7\n▸ Bench — back-offs: 
+ 185 × 5 × 5 @ RPE 6.5–7\n▸ Incline Bench — top set: 150 × 5 · ca
+ p RPE 7\n▸ Incline Bench — back-offs: 135 × 8 × 3 @ RPE 7–8\n· Ch
+ est-Supported DB Row: 75 × 8 × 4 · per hand @ RPE 8–9\n· Leaning DB 
+ Lateral Raise: 27.5 × 10 × 4 · per hand @ RPE 8–9\n· Overhead Cable 
+ Extension (Tue): 70 × 12 × 3 @ RPE 8\n· Reverse Pec Deck: 160 × 12 × 
+ 3 @ RPE 8–9\n· Neck Curl: 12.5 × 12 × 2 @ RPE 8–9\n\nLoads follow t
+ he plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 t
+ est. This calendar is rebuilt from the lifts you make.\nAccessory loads ar
+ e the app's estimates until your own logs set them: in the gym\, the numbe
+ r your app shows wins.\n\nThe app: https://colin330smith.github.io/road-to
+ -345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270106@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270106T070000
+DTEND:20270106T083000
+SUMMARY:🏋️ Paused Squat · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Wed Jan 6\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 49 minutes of sets on the app
+ 's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 ×
+  3\n\n▸ Paused Squat (2-sec pause): 190 × 5 × 2 @ RPE 6\n· Squat — 
+ hypertrophy back-offs (no pause): 205 × 8 × 2 @ RPE 7.5–8\n· Seated L
+ eg Curl: 165 × 10 × 4 @ RPE 8–9\n· Cable Preacher Curl: 65 × 8 × 3 
+ @ RPE 8–9\n· Hammer Curl: 50 × 10 × 3 · per hand @ RPE 8\n· Leg Ext
+ ension: 185 × 12 × 2 @ RPE 8–9\n· Cable Lateral Raise: 27.5 × 10 × 
+ 4 @ RPE 8–9\n· Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 8–9\n· 
+ Conditioning: Incline Walk 20 min · 3 mph · 6%\n\nLoads follow the plan'
+ s line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Thi
+ s calendar is rebuilt from the lifts you make.\nAccessory loads are the ap
+ p's estimates until your own logs set them: in the gym\, the number your a
+ pp shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270107@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270107T070000
+DTEND:20270107T083000
+SUMMARY:🏋️ Paused Bench + OHP · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Thu Jan 7\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 62 minutes of sets on the app
+ 's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 ×
+  3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench
+  (1–2 sec pause): 170 × 6 × 2 @ RPE 6.5–7\n· Incline Bench — hype
+ rtrophy back-offs (30°): 140 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press:
+  110 × 6 × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +30 × 6 · cap 
+ RPE 7\n▸ Weighted Dip — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Overh
+ ead Cable Extension: 85 × 10 × 3 @ RPE 8–9\n· Cable Lateral Raise (Th
+ ursday): 20 × 10 × 2 @ RPE 8\n· Face Pull: 70 × 12 × 3 @ RPE 8\n· Pr
+ one Y-Raise: 12.5 × 12 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 
+ 20 × 15 × 3 · per hand @ RPE 8–9\n· Neck Extension: 17.5 × 12 × 2 
+ @ RPE 8–9\n\nLoads follow the plan's line: every gate clean\, and 270 / 
+ 315 / 410 made on the Jan 1 test. This calendar is rebuilt from the lifts 
+ you make.\nAccessory loads are the app's estimates until your own logs set
+  them: in the gym\, the number your app shows wins.\n\nThe app: https://co
+ lin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270108@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270108T070000
+DTEND:20270108T083000
+SUMMARY:🏋️ Deadlift · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Fri Jan 8\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 67 minutes of sets on the app
+ 's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 305 × 1 
+ · indicator 🎥\, 320 × 1 · bridge\n\n▸ Deadlift — top single: 335
+  × 1 · cap RPE 7\n▸ Deadlift — back-offs: 280 × 5 × 3 @ RPE 6.5–
+ 7\n▸ RDL — top set: 260 × 6 · cap RPE 7\n▸ RDL — back-offs: 235 
+ × 8 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +30 × 6 · cap R
+ PE 7\n▸ Weighted Chin-Up — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Le
+ g Press Calf Raise: 290 × 10 × 3 @ RPE 8–9\n· High-Elbow Chest-Suppor
+ ted Row: 105 × 12 × 3 @ RPE 8\n· Reverse Cable Curl: 75 × 12 × 3 @ RP
+ E 8–9\n· Cable / DB Wrist Curl: 45 × 15 × 3 @ RPE 8–9\n\nLoads foll
+ ow the plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan
+  1 test. This calendar is rebuilt from the lifts you make.\nAccessory load
+ s are the app's estimates until your own logs set them: in the gym\, the n
+ umber your app shows wins.\n\nThe app: https://colin330smith.github.io/roa
+ d-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270109@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270109T070000
+DTEND:20270109T083000
+SUMMARY:🏋️ Frame Spec · W7 wk 1
+DESCRIPTION:Wave 7 · Calibration · week 1 of 4 · Sat Jan 9\nBases\, benc
+ h / squat / deadlift: 260 / 300 / 395\nAbout 65 minutes of sets on the app
+ 's clock.\n\n· Incline DB Curl: 50 × 10–12 × 3 · per hand @ RPE 8–
+ 9\n· Bayesian Cable Curl: 40 × 10–12 × 2 @ RPE 8–9\n· Cross-Body C
+ able Y-Raise: 35 × 10–12 × 5 @ RPE 8\n· Overhead Cable Extension: 85 
+ × 10–12 × 4 @ RPE 8–9\n· Incline DB Press (30°): 70 × 8–10 × 4
+  · per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 15 
+ × 15–20 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +5 × 12–15 
+ × 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 55 × 12–15 × 3 @ RPE 8
+ \n· Unilateral Cable Pulldown: 125 × 10–12 × 3 @ RPE 8\n· Rope / Sin
+ gle-Arm Pushdown: 105 × 10–12 × 3 @ RPE 8–9\n· Heavy Farmer Hold (s
+ econds): 100 × 30–40 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cable 
+ Crunch: 90 × 8–10 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (bi
+  + tri) priority: Overload day. Hit your weak point fresh — quality reps
+ \, not a set count.\n\nLoads follow the plan's line: every gate clean\, an
+ d 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from th
+ e lifts you make.\nAccessory loads are the app's estimates until your own 
+ logs set them: in the gym\, the number your app shows wins.\n\nThe app: ht
+ tps://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W7 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270111@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270111T070000
+DTEND:20270111T083000
+SUMMARY:🏋️ Squat · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Mon Jan 11\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 64 minutes of sets on the ap
+ p's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 2
+ 15 × 1 · indicator 🎥\, 230 × 1 · bridge\n\n▸ Squat — top single
+ : 265 × 1 · cap RPE 7.5\n▸ Squat — back-offs: 230 × 4 × 5 @ RPE 7
+ –7.5\n· Seated Leg Curl: 165 × 12 × 3 @ RPE 8–9\n· Leg Press: 570 
+ × 12 × 3 @ RPE 8\n· Standing Calf Raise: 250 × 12 × 3 @ RPE 8–9\n·
+  Hanging Leg Raise: BW × 12 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 4
+ 5 × 15 × 4 @ RPE 8–9\n· Machine / DB Shrug: 170 × 15 × 3 @ RPE 8–
+ 9\n· Bayesian Cable Curl (Mon): 30 × 15 × 3 @ RPE 8\n\nLoads follow the
+  plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 tes
+ t. This calendar is rebuilt from the lifts you make.\nAccessory loads are 
+ the app's estimates until your own logs set them: in the gym\, the number 
+ your app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-3
+ 45/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270112@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270112T070000
+DTEND:20270112T083000
+SUMMARY:🏋️ Bench · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Tue Jan 12\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 70 minutes of sets on the ap
+ p's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 1
+ 65 × 1 · indicator 🎥\, 205 × 1 · bridge\n\n· Band External Rotatio
+ n: Band × 20 × 2 @ RPE 7\n· Band Pull-Apart: Band × 25 × 2 @ RPE 7\n
+ ▸ Bench — top single: 225 × 1 · cap RPE 7.5\n▸ Bench — back-offs
+ : 200 × 4 × 5 @ RPE 7–7.5\n▸ Incline Bench — top set: 160 × 4 · 
+ cap RPE 7.5\n▸ Incline Bench — back-offs: 140 × 7 × 3 @ RPE 7–8\n
+ · Chest-Supported DB Row: 75 × 10 × 4 · per hand @ RPE 8–9\n· Leani
+ ng DB Lateral Raise: 27.5 × 12 × 4 · per hand @ RPE 8–9\n· Overhead 
+ Cable Extension (Tue): 70 × 15 × 3 @ RPE 8\n· Reverse Pec Deck: 160 × 
+ 15 × 3 @ RPE 8–9\n· Neck Curl: 12.5 × 15 × 2 @ RPE 8–9\n\nLoads fo
+ llow the plan's line: every gate clean\, and 270 / 315 / 410 made on the J
+ an 1 test. This calendar is rebuilt from the lifts you make.\nAccessory lo
+ ads are the app's estimates until your own logs set them: in the gym\, the
+  number your app shows wins.\n\nThe app: https://colin330smith.github.io/r
+ oad-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270113@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270113T070000
+DTEND:20270113T083000
+SUMMARY:🏋️ Paused Squat · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Wed Jan 13\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 49 minutes of sets on the ap
+ p's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 
+ × 3\n\n▸ Paused Squat (2-sec pause): 200 × 4 × 2 @ RPE 6.5\n· Squat 
+ — hypertrophy back-offs (no pause): 210 × 8 × 2 @ RPE 7.5–8\n· Seat
+ ed Leg Curl: 165 × 12 × 4 @ RPE 8–9\n· Cable Preacher Curl: 65 × 10 
+ × 3 @ RPE 8–9\n· Hammer Curl: 50 × 12 × 3 · per hand @ RPE 8\n· Le
+ g Extension: 185 × 15 × 2 @ RPE 8–9\n· Cable Lateral Raise: 27.5 × 1
+ 2 × 4 @ RPE 8–9\n· Stomach Vacuum (seconds): BW × 45 × 2 @ RPE 8–9
+ \n· Conditioning: Incline Walk 20 min · 3 mph · 7%\n\nLoads follow the 
+ plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test
+ . This calendar is rebuilt from the lifts you make.\nAccessory loads are t
+ he app's estimates until your own logs set them: in the gym\, the number y
+ our app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-34
+ 5/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270114@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270114T070000
+DTEND:20270114T083000
+SUMMARY:🏋️ Paused Bench + OHP · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Thu Jan 14\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 66 minutes of sets on the ap
+ p's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 
+ × 3\n\n· Band External Rotation: Band × 20 × 2 @ RPE 7\n▸ Paused Ben
+ ch (1–2 sec pause): 180 × 5 × 3 @ RPE 7\n· Incline Bench — hypertro
+ phy back-offs (30°): 140 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 110
+  × 7 × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +40 × 5 · cap RPE 
+ 7.5\n▸ Weighted Dip — back-offs: +25 × 7 × 3 @ RPE 7–8\n· Overhea
+ d Cable Extension: 85 × 12 × 3 @ RPE 8–9\n· Cable Lateral Raise (Thur
+ sday): 20 × 12 × 2 @ RPE 8\n· Face Pull: 70 × 15 × 3 @ RPE 8\n· Pron
+ e Y-Raise: 12.5 × 15 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 20
+  × 20 × 3 · per hand @ RPE 8–9\n· Neck Extension: 17.5 × 15 × 2 @ 
+ RPE 8–9\n\nLoads follow the plan's line: every gate clean\, and 270 / 31
+ 5 / 410 made on the Jan 1 test. This calendar is rebuilt from the lifts yo
+ u make.\nAccessory loads are the app's estimates until your own logs set t
+ hem: in the gym\, the number your app shows wins.\n\nThe app: https://coli
+ n330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270115@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270115T070000
+DTEND:20270115T083000
+SUMMARY:🏋️ Deadlift · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Fri Jan 15\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 70 minutes of sets on the ap
+ p's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 305 × 1 
+ · indicator 🎥\, 320 × 1 · bridge\n\n▸ Deadlift — top single: 345
+  × 1 · cap RPE 7.5\n▸ Deadlift — back-offs: 295 × 4 × 4 @ RPE 7–
+ 7.5\n▸ RDL — top set: 275 × 5 · cap RPE 7.5\n▸ RDL — back-offs: 
+ 245 × 7 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +40 × 5 · c
+ ap RPE 7.5\n▸ Weighted Chin-Up — back-offs: +25 × 7 × 3 @ RPE 7–8\
+ n· Leg Press Calf Raise: 290 × 12 × 3 @ RPE 8–9\n· High-Elbow Chest-
+ Supported Row: 105 × 15 × 3 @ RPE 8\n· Reverse Cable Curl: 75 × 15 × 
+ 3 @ RPE 8–9\n· Cable / DB Wrist Curl: 45 × 20 × 3 @ RPE 8–9\n\nLoad
+ s follow the plan's line: every gate clean\, and 270 / 315 / 410 made on t
+ he Jan 1 test. This calendar is rebuilt from the lifts you make.\nAccessor
+ y loads are the app's estimates until your own logs set them: in the gym\,
+  the number your app shows wins.\n\nThe app: https://colin330smith.github.
+ io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270116@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270116T070000
+DTEND:20270116T083000
+SUMMARY:🏋️ Frame Spec · W7 wk 2
+DESCRIPTION:Wave 7 · Calibration · week 2 of 4 · Sat Jan 16\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 65 minutes of sets on the ap
+ p's clock.\n\n· Incline DB Curl: 50 × 12 × 3 · per hand @ RPE 8–9\n
+ · Bayesian Cable Curl: 40 × 12 × 2 @ RPE 8–9\n· Cross-Body Cable Y-R
+ aise: 35 × 12 × 5 @ RPE 8\n· Overhead Cable Extension: 85 × 12 × 4 @ 
+ RPE 8–9\n· Incline DB Press (30°): 70 × 10 × 4 · per hand @ RPE 8\n
+ · Chest-Supported Rear-Delt Raise (thumbs up): 15 × 20 × 3 · per hand 
+ @ RPE 8\n· Wide-Grip Pull-Up: +5 × 15 × 3 @ RPE 8\n· Cable Y-Shrug (ar
+ ms 30° out): 55 × 15 × 3 @ RPE 8\n· Unilateral Cable Pulldown: 125 × 
+ 12 × 3 @ RPE 8\n· Rope / Single-Arm Pushdown: 105 × 12 × 3 @ RPE 8–9
+ \n· Heavy Farmer Hold (seconds): 100 × 40 × 2 · per hand @ RPE 8–9\n
+ · Ab Wheel / Cable Crunch: 90 × 10 × 2 @ RPE 8–9\n\nFrame Specializat
+ ion — Arms (bi + tri) priority: Overload day. Hit your weak point fresh 
+ — quality reps\, not a set count.\n\nLoads follow the plan's line: every
+  gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is
+  rebuilt from the lifts you make.\nAccessory loads are the app's estimates
+  until your own logs set them: in the gym\, the number your app shows wins
+ .\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W7 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270118@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270118T070000
+DTEND:20270118T083000
+SUMMARY:🏋️ Squat · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Mon Jan 18\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 54 minutes of sets on the ap
+ p's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 2
+ 15 × 1 · indicator 🎥\, 230 × 1 · bridge\n\n▸ Squat — top single
+ : 270 × 1 · cap RPE 8\n▸ Squat — back-offs: 240 × 3 × 5 @ RPE 7.5
+ –8\n· Seated Leg Curl: 165 × 10 × 2 @ RPE 8\n· Leg Press: 570 × 10 
+ × 2 @ RPE 8\n· Standing Calf Raise: 250 × 10 × 2 @ RPE 8\n· Hanging L
+ eg Raise: BW × 10 × 2 @ RPE 8\n· Low-to-High Cable Fly: 45 × 12 × 3 @
+  RPE 8\n· Machine / DB Shrug: 170 × 12 × 2 @ RPE 8\n· Bayesian Cable C
+ url (Mon): 30 × 12 × 2 @ RPE 8\n\nLoads follow the plan's line: every ga
+ te clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is re
+ built from the lifts you make.\nAccessory loads are the app's estimates un
+ til your own logs set them: in the gym\, the number your app shows wins.\n
+ \nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270119@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270119T070000
+DTEND:20270119T083000
+SUMMARY:🏋️ Bench · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Tue Jan 19\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 66 minutes of sets on the ap
+ p's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 1
+ 65 × 1 · indicator 🎥\, 205 × 1 · bridge\n\n· Band External Rotatio
+ n: Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 20 × 2 @ RPE 7\n
+ ▸ Bench — top single: 230 × 1 · cap RPE 8\n▸ Bench — back-offs: 
+ 210 × 3 × 6 @ RPE 7.5–8\n▸ Incline Bench — top set: 170 × 3 · ca
+ p RPE 8\n▸ Incline Bench — back-offs: 150 × 6 × 3 @ RPE 7–8\n· Ch
+ est-Supported DB Row: 75 × 8 × 3 · per hand @ RPE 8\n· Leaning DB Late
+ ral Raise: 27.5 × 10 × 3 · per hand @ RPE 8\n· Overhead Cable Extensio
+ n (Tue): 70 × 12 × 2 @ RPE 8\n· Reverse Pec Deck: 160 × 12 × 2 @ RPE 
+ 8\n· Neck Curl: 12.5 × 12 × 2 @ RPE 8\n\nLoads follow the plan's line: 
+ every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calend
+ ar is rebuilt from the lifts you make.\nAccessory loads are the app's esti
+ mates until your own logs set them: in the gym\, the number your app shows
+  wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270120@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270120T070000
+DTEND:20270120T083000
+SUMMARY:🏋️ Paused Squat · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Wed Jan 20\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 42 minutes of sets on the ap
+ p's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 
+ × 3\n\n▸ Paused Squat (2-sec pause): 215 × 3 × 2 @ RPE 7\n· Squat 
+ — hypertrophy back-offs (no pause): 210 × 8 × 2 @ RPE 7.5–8\n· Seat
+ ed Leg Curl: 165 × 10 × 3 @ RPE 8\n· Cable Preacher Curl: 65 × 8 × 3 
+ @ RPE 8\n· Hammer Curl: 50 × 10 × 2 · per hand @ RPE 8\n· Leg Extensi
+ on: 185 × 12 × 1 @ RPE 8\n· Cable Lateral Raise: 27.5 × 10 × 3 @ RPE 
+ 8\n· Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 8\n· Conditioning: In
+ cline Walk 15 min · 3 mph · 5%\n\nLoads follow the plan's line: every ga
+ te clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is re
+ built from the lifts you make.\nAccessory loads are the app's estimates un
+ til your own logs set them: in the gym\, the number your app shows wins.\n
+ \nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270121@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270121T070000
+DTEND:20270121T083000
+SUMMARY:🏋️ Paused Bench + OHP · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Thu Jan 21\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 59 minutes of sets on the ap
+ p's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 
+ × 3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Ben
+ ch (1–2 sec pause): 190 × 4 × 3 @ RPE 7–7.5\n· Incline Bench — hy
+ pertrophy back-offs (30°): 140 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Pres
+ s: 110 × 7 × 2 @ RPE 7–8\n▸ Weighted Dip — top set: +50 × 4 · ca
+ p RPE 8\n▸ Weighted Dip — back-offs: +30 × 6 × 3 @ RPE 7–8\n· Ove
+ rhead Cable Extension: 85 × 10 × 2 @ RPE 8\n· Cable Lateral Raise (Thur
+ sday): 20 × 10 × 2 @ RPE 8\n· Face Pull: 70 × 12 × 2 @ RPE 8\n· Pron
+ e Y-Raise: 12.5 × 12 × 2 · per hand @ RPE 8\n· Wrist Extension: 20 × 
+ 15 × 2 · per hand @ RPE 8\n· Neck Extension: 17.5 × 12 × 2 @ RPE 8\n\
+ nLoads follow the plan's line: every gate clean\, and 270 / 315 / 410 made
+  on the Jan 1 test. This calendar is rebuilt from the lifts you make.\nAcc
+ essory loads are the app's estimates until your own logs set them: in the 
+ gym\, the number your app shows wins.\n\nThe app: https://colin330smith.gi
+ thub.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270122@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270122T070000
+DTEND:20270122T083000
+SUMMARY:🏋️ Deadlift · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Fri Jan 22\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 66 minutes of sets on the ap
+ p's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 305 × 1 
+ · indicator 🎥\, 320 × 1 · bridge\n\n▸ Deadlift — top single: 355
+  × 1 · cap RPE 8\n▸ Deadlift — back-offs: 315 × 3 × 4 @ RPE 7.5–
+ 8\n▸ RDL — top set: 295 × 4 · cap RPE 8\n▸ RDL — back-offs: 255 
+ × 6 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +50 × 4 · cap R
+ PE 8\n▸ Weighted Chin-Up — back-offs: +30 × 6 × 3 @ RPE 7–8\n· Le
+ g Press Calf Raise: 290 × 10 × 2 @ RPE 8\n· High-Elbow Chest-Supported 
+ Row: 105 × 12 × 3 @ RPE 8\n· Reverse Cable Curl: 75 × 12 × 2 @ RPE 8\
+ n· Cable / DB Wrist Curl: 45 × 15 × 2 @ RPE 8\n\nLoads follow the plan'
+ s line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Thi
+ s calendar is rebuilt from the lifts you make.\nAccessory loads are the ap
+ p's estimates until your own logs set them: in the gym\, the number your a
+ pp shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270123@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270123T070000
+DTEND:20270123T083000
+SUMMARY:🏋️ Frame Spec · W7 wk 3
+DESCRIPTION:Wave 7 · Calibration · week 3 of 4 · Sat Jan 23\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 65 minutes of sets on the ap
+ p's clock.\n\n· Incline DB Curl: 50 × 10–12 × 3 · per hand @ RPE 8
+ –9\n· Bayesian Cable Curl: 40 × 10–12 × 2 @ RPE 8–9\n· Cross-Bod
+ y Cable Y-Raise: 35 × 10–12 × 5 @ RPE 8\n· Overhead Cable Extension: 
+ 85 × 10–12 × 4 @ RPE 8–9\n· Incline DB Press (30°): 70 × 8–10 
+ × 4 · per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 
+ 15 × 15–20 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +5 × 12–1
+ 5 × 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 55 × 12–15 × 3 @ RPE
+  8\n· Unilateral Cable Pulldown: 125 × 10–12 × 3 @ RPE 8\n· Rope / S
+ ingle-Arm Pushdown: 105 × 10–12 × 3 @ RPE 8–9\n· Heavy Farmer Hold 
+ (seconds): 100 × 30–40 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cabl
+ e Crunch: 90 × 8–10 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (
+ bi + tri) priority: Overload day. Hit your weak point fresh — quality re
+ ps\, not a set count.\n\nLoads follow the plan's line: every gate clean\, 
+ and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from 
+ the lifts you make.\nAccessory loads are the app's estimates until your ow
+ n logs set them: in the gym\, the number your app shows wins.\n\nThe app: 
+ https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W7 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270125@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270125T070000
+DTEND:20270125T083000
+SUMMARY:🏋️ Squat · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Mon Jan 25\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 41 minutes of sets on the ap
+ p's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\n\n
+ ▸ Squat — light triple: 195 × 3 × 3 @ RPE 5–6\n· Seated Leg Curl:
+  115 × 10 × 2 @ RPE 6–7\n· Leg Press: 400 × 10 × 2 @ RPE 6–7\n· 
+ Standing Calf Raise: 175 × 10 × 2 @ RPE 6–7\n· Hanging Leg Raise: BW 
+ × 10 × 2 @ RPE 6–7\n· Low-to-High Cable Fly: 30 × 12 × 2 @ RPE 6–
+ 7\n· Machine / DB Shrug: 120 × 12 × 2 @ RPE 6–7\n· Bayesian Cable Cu
+ rl (Mon): 20 × 12 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every
+  gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is
+  rebuilt from the lifts you make.\nAccessory loads are the app's estimates
+  until your own logs set them: in the gym\, the number your app shows wins
+ .\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270126@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270126T070000
+DTEND:20270126T083000
+SUMMARY:🏋️ Bench · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Tue Jan 26\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 44 minutes of sets on the ap
+ p's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\n\n
+ · Band External Rotation: Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Ba
+ nd × 20 × 2 @ RPE 7\n▸ Bench — light triple: 170 × 3 × 3 @ RPE 5
+ –6\n▸ Incline Bench — light: 120 × 6 × 3 @ RPE 5–6\n· Chest-Sup
+ ported DB Row: 52.5 × 8 × 2 · per hand @ RPE 6–7\n· Leaning DB Later
+ al Raise: 20 × 10 × 2 · per hand @ RPE 6–7\n· Overhead Cable Extensi
+ on (Tue): 50 × 12 × 2 @ RPE 6–7\n· Reverse Pec Deck: 110 × 12 × 2 @
+  RPE 6–7\n· Neck Curl: 10 × 12 × 2 @ RPE 6–7\n\nLoads follow the pl
+ an's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. 
+ This calendar is rebuilt from the lifts you make.\nAccessory loads are the
+  app's estimates until your own logs set them: in the gym\, the number you
+ r app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270127@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270127T070000
+DTEND:20270127T083000
+SUMMARY:🏋️ Paused Squat · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Wed Jan 27\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 32 minutes of sets on the ap
+ p's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 
+ × 3\n\n▸ Paused Squat (2-sec pause): 170 × 5 × 2 @ RPE 5–6\n· Seat
+ ed Leg Curl: 115 × 10 × 2 @ RPE 6–7\n· Cable Preacher Curl: 45 × 8 
+ × 2 @ RPE 6–7\n· Hammer Curl: 35 × 10 × 2 · per hand @ RPE 6–7\n
+ · Leg Extension: 130 × 12 × 2 @ RPE 6–7\n· Cable Lateral Raise: 20 
+ × 10 × 2 @ RPE 6–7\n· Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 6
+ –7\n· Conditioning: Incline Walk 15 min · 2.8 mph · 4%\n\nLoads follo
+ w the plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 
+ 1 test. This calendar is rebuilt from the lifts you make.\nAccessory loads
+  are the app's estimates until your own logs set them: in the gym\, the nu
+ mber your app shows wins.\n\nThe app: https://colin330smith.github.io/road
+ -to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270128@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270128T070000
+DTEND:20270128T083000
+SUMMARY:🏋️ Paused Bench + OHP · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Thu Jan 28\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 44 minutes of sets on the ap
+ p's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 
+ × 3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Ben
+ ch (1–2 sec pause): 145 × 5 × 3 @ RPE 5–6\n▸ Overhead Press: 85 ×
+  6 × 2 @ RPE 5–6\n▸ Weighted Dip — light: BW × 8 × 2 @ RPE 5–6\
+ n· Overhead Cable Extension: 60 × 10 × 2 @ RPE 6–7\n· Cable Lateral 
+ Raise (Thursday): 15 × 10 × 2 @ RPE 6–7\n· Face Pull: 50 × 12 × 2 @
+  RPE 6–7\n· Prone Y-Raise: 10 × 12 × 2 · per hand @ RPE 6–7\n· Wr
+ ist Extension: 15 × 15 × 2 · per hand @ RPE 6–7\n· Neck Extension: 1
+ 0 × 12 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every gate clean
+ \, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt fr
+ om the lifts you make.\nAccessory loads are the app's estimates until your
+  own logs set them: in the gym\, the number your app shows wins.\n\nThe ap
+ p: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270129@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270129T070000
+DTEND:20270129T083000
+SUMMARY:🏋️ Deadlift · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Fri Jan 29\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 42 minutes of sets on the ap
+ p's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\n\n▸ Deadlift — li
+ ght triple: 255 × 3 × 3 @ RPE 5–6\n▸ RDL — light: 185 × 6 × 2 @ 
+ RPE 5–6\n▸ Weighted Chin-Up — light: BW × 8 × 2 @ RPE 5–6\n· Le
+ g Press Calf Raise: 205 × 10 × 2 @ RPE 6–7\n· High-Elbow Chest-Suppor
+ ted Row: 75 × 12 × 2 @ RPE 6–7\n· Reverse Cable Curl: 55 × 12 × 2 @
+  RPE 6–7\n· Cable / DB Wrist Curl: 30 × 15 × 2 @ RPE 6–7\n\nLoads f
+ ollow the plan's line: every gate clean\, and 270 / 315 / 410 made on the 
+ Jan 1 test. This calendar is rebuilt from the lifts you make.\nAccessory l
+ oads are the app's estimates until your own logs set them: in the gym\, th
+ e number your app shows wins.\n\nThe app: https://colin330smith.github.io/
+ road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270130@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270130T070000
+DTEND:20270130T083000
+SUMMARY:🏋️ Frame Spec · W7 wk 4 · deload
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Sat Jan 30\nBases\, ben
+ ch / squat / deadlift: 260 / 300 / 395\nAbout 14 minutes of sets on the ap
+ p's clock.\n\n· Machine / Cable Lateral Raise: 12.5 × 12–15 × 2 @ RPE
+  6–7\n· Reverse-Pec-Deck: 50 × 15 × 2 @ RPE 6–7\n· Cable Triceps: 
+ 40 × 12–15 × 2 @ RPE 6–7\n· Ab Wheel / Cable Crunch: 65 × 10 × 2 
+ @ RPE 6–7\n\nFrame Specialization — Arms (bi + tri) priority: Light we
+ ek — maintenance only.\n\nLoads follow the plan's line: every gate clean
+ \, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt fr
+ om the lifts you make.\nAccessory loads are the app's estimates until your
+  own logs set them: in the gym\, the number your app shows wins.\n\nThe ap
+ p: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W7 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270131-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Gate day · set the Wave 8 gates
+DESCRIPTION:Wave 7 · Calibration · week 4 of 4 · Sun Jan 31\n\n⚠ Gate 
+ day — end of Wave 7: Review the wave\, then set each lift's gate for Wav
+ e 8.\nClean when the week-3 single was at or under its RPE cap. If it was 
+ not\, tap what is true.\nAlso today: the weak-point ledger for the block t
+ hat just ended.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270201@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270201T070000
+DTEND:20270201T083000
+SUMMARY:🏋️ Squat · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Mon Feb 1\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 61 minutes of sets on the app's clo
+ ck.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 220 × 1
+  · indicator 🎥\, 235 × 1 · bridge\n\n▸ Squat — top single: 265 
+ × 1 · cap RPE 7\n▸ Squat — back-offs: 225 × 5 × 4 @ RPE 6.5–7\n
+ · Seated Leg Curl: 165 × 12 × 3 @ RPE 8–9\n· Leg Press: 590 × 10 ×
+  3 @ RPE 8\n· Standing Calf Raise: 250 × 12 × 3 @ RPE 8–9\n· Hanging
+  Leg Raise: BW × 12 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 45 × 15 
+ × 4 @ RPE 8–9\n· Machine / DB Shrug: 180 × 10 × 3 @ RPE 8–9\n· Ba
+ yesian Cable Curl (Mon): 35 × 10 × 3 @ RPE 8\n\nLoads follow the plan's 
+ line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This 
+ calendar is rebuilt from the lifts you make.\nAccessory loads are the app'
+ s estimates until your own logs set them: in the gym\, the number your app
+  shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270202@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270202T070000
+DTEND:20270202T083000
+SUMMARY:🏋️ Bench · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Tue Feb 2\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 70 minutes of sets on the app's clo
+ ck.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165 × 1
+  · indicator 🎥\, 210 × 1 · bridge\n\n· Band External Rotation: Band
+  × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 25 × 2 @ RPE 7\n▸ Benc
+ h — top single: 225 × 1 · cap RPE 7\n▸ Bench — back-offs: 190 × 5
+  × 5 @ RPE 6.5–7\n▸ Incline Bench — top set: 155 × 5 · cap RPE 7\
+ n▸ Incline Bench — back-offs: 140 × 8 × 3 @ RPE 7–8\n· Chest-Supp
+ orted DB Row: 75 × 10 × 4 · per hand @ RPE 8–9\n· Leaning DB Lateral
+  Raise: 27.5 × 12 × 4 · per hand @ RPE 8–9\n· Overhead Cable Extensi
+ on (Tue): 75 × 10 × 3 @ RPE 8\n· Reverse Pec Deck: 170 × 12 × 3 @ RPE
+  8–9\n· Neck Curl: 12.5 × 15 × 2 @ RPE 8–9\n\nLoads follow the plan
+ 's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Th
+ is calendar is rebuilt from the lifts you make.\nAccessory loads are the a
+ pp's estimates until your own logs set them: in the gym\, the number your 
+ app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270203@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270203T070000
+DTEND:20270203T083000
+SUMMARY:🏋️ Paused Squat · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Wed Feb 3\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 49 minutes of sets on the app's clo
+ ck.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 × 3\n\n
+ ▸ Paused Squat (2-sec pause): 195 × 5 × 2 @ RPE 6\n· Squat — hypert
+ rophy back-offs (no pause): 215 × 8 × 2 @ RPE 7.5–8\n· Seated Leg Cur
+ l: 165 × 12 × 4 @ RPE 8–9\n· Cable Preacher Curl: 65 × 10 × 3 @ RPE
+  8–9\n· Hammer Curl: 50 × 12 × 3 · per hand @ RPE 8\n· Leg Extensio
+ n: 195 × 12 × 2 @ RPE 8–9\n· Cable Lateral Raise: 27.5 × 12 × 4 @ R
+ PE 8–9\n· Stomach Vacuum (seconds): BW × 45 × 2 @ RPE 8–9\n· Condi
+ tioning: Incline Walk 20 min · 3 mph · 6%\n\nLoads follow the plan's lin
+ e: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This cal
+ endar is rebuilt from the lifts you make.\nAccessory loads are the app's e
+ stimates until your own logs set them: in the gym\, the number your app sh
+ ows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270204@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270204T070000
+DTEND:20270204T083000
+SUMMARY:🏋️ Paused Bench + OHP · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Thu Feb 4\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 62 minutes of sets on the app's clo
+ ck.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 × 3\n\n
+ · Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench (1–
+ 2 sec pause): 175 × 6 × 2 @ RPE 6.5–7\n· Incline Bench — hypertroph
+ y back-offs (30°): 145 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 110 
+ × 7 × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +35 × 6 · cap RPE 7
+ \n▸ Weighted Dip — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Overhead C
+ able Extension: 85 × 12 × 3 @ RPE 8–9\n· Cable Lateral Raise (Thursda
+ y): 20 × 12 × 2 @ RPE 8\n· Face Pull: 70 × 15 × 3 @ RPE 8\n· Prone Y
+ -Raise: 12.5 × 15 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 20 ×
+  20 × 3 · per hand @ RPE 8–9\n· Neck Extension: 17.5 × 15 × 2 @ RPE
+  8–9\n\nLoads follow the plan's line: every gate clean\, and 270 / 315 /
+  410 made on the Jan 1 test. This calendar is rebuilt from the lifts you m
+ ake.\nAccessory loads are the app's estimates until your own logs set them
+ : in the gym\, the number your app shows wins.\n\nThe app: https://colin33
+ 0smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270205@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270205T070000
+DTEND:20270205T083000
+SUMMARY:🏋️ Deadlift · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Fri Feb 5\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 67 minutes of sets on the app's clo
+ ck.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 · indi
+ cator 🎥\, 330 × 1 · bridge\n\n▸ Deadlift — top single: 340 × 1 
+ · cap RPE 7\n▸ Deadlift — back-offs: 290 × 5 × 3 @ RPE 6.5–7\n▸
+  RDL — top set: 265 × 6 · cap RPE 7\n▸ RDL — back-offs: 240 × 8 
+ × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +35 × 6 · cap RPE 7\
+ n▸ Weighted Chin-Up — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Leg Pre
+ ss Calf Raise: 290 × 12 × 3 @ RPE 8–9\n· High-Elbow Chest-Supported R
+ ow: 110 × 10 × 3 @ RPE 8\n· Reverse Cable Curl: 80 × 12 × 3 @ RPE 8
+ –9\n· Cable / DB Wrist Curl: 45 × 20 × 3 @ RPE 8–9\n\nLoads follow 
+ the plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 
+ test. This calendar is rebuilt from the lifts you make.\nAccessory loads a
+ re the app's estimates until your own logs set them: in the gym\, the numb
+ er your app shows wins.\n\nThe app: https://colin330smith.github.io/road-t
+ o-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270206@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270206T070000
+DTEND:20270206T083000
+SUMMARY:🏋️ Frame Spec · W8 wk 1
+DESCRIPTION:Wave 8 · Build · week 1 of 4 · Sat Feb 6\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 65 minutes of sets on the app's clo
+ ck.\n\n· Incline DB Curl: 50 × 12–15 × 3 · per hand @ RPE 8–9\n· 
+ Bayesian Cable Curl: 40 × 12–15 × 2 @ RPE 8–9\n· Cross-Body Cable Y
+ -Raise: 35 × 12–15 × 5 @ RPE 8\n· Overhead Cable Extension: 85 × 12
+ –15 × 4 @ RPE 8–9\n· Incline DB Press (30°): 70 × 10–12 × 4 · 
+ per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 17.5 × 
+ 12–15 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +10 × 10–12 × 
+ 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 60 × 10–12 × 3 @ RPE 8\n
+ · Unilateral Cable Pulldown: 125 × 12–15 × 3 @ RPE 8\n· Rope / Singl
+ e-Arm Pushdown: 105 × 12–15 × 3 @ RPE 8–9\n· Heavy Farmer Hold (sec
+ onds): 100 × 40–50 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cable Cr
+ unch: 90 × 10–12 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (bi 
+ + tri) priority: Overload day. Hit your weak point fresh — quality reps\
+ , not a set count.\n\nLoads follow the plan's line: every gate clean\, and
+  270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from the
+  lifts you make.\nAccessory loads are the app's estimates until your own l
+ ogs set them: in the gym\, the number your app shows wins.\n\nThe app: htt
+ ps://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W8 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270208@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270208T070000
+DTEND:20270208T083000
+SUMMARY:🏋️ Squat · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Mon Feb 8\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 64 minutes of sets on the app's clo
+ ck.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 220 × 1
+  · indicator 🎥\, 235 × 1 · bridge\n\n▸ Squat — top single: 270 
+ × 1 · cap RPE 7.5\n▸ Squat — back-offs: 235 × 4 × 5 @ RPE 7–7.5\
+ n· Seated Leg Curl: 165 × 15 × 3 @ RPE 8–9\n· Leg Press: 590 × 12 
+ × 3 @ RPE 8\n· Standing Calf Raise: 250 × 15 × 3 @ RPE 8–9\n· Hangi
+ ng Leg Raise: BW × 15 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 45 × 2
+ 0 × 4 @ RPE 8–9\n· Machine / DB Shrug: 180 × 12 × 3 @ RPE 8–9\n· 
+ Bayesian Cable Curl (Mon): 35 × 12 × 3 @ RPE 8\n\nLoads follow the plan'
+ s line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Thi
+ s calendar is rebuilt from the lifts you make.\nAccessory loads are the ap
+ p's estimates until your own logs set them: in the gym\, the number your a
+ pp shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270209@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270209T070000
+DTEND:20270209T083000
+SUMMARY:🏋️ Bench · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Tue Feb 9\nBases\, bench / sq
+ uat / deadlift: 265 / 310 / 405\nAbout 70 minutes of sets on the app's clo
+ ck.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165 × 1
+  · indicator 🎥\, 210 × 1 · bridge\n\n· Band External Rotation: Band
+  × 20 × 2 @ RPE 7\n· Band Pull-Apart: Band × 30 × 2 @ RPE 7\n▸ Benc
+ h — top single: 230 × 1 · cap RPE 7.5\n▸ Bench — back-offs: 200 ×
+  4 × 5 @ RPE 7–7.5\n▸ Incline Bench — top set: 165 × 4 · cap RPE 
+ 7.5\n▸ Incline Bench — back-offs: 145 × 7 × 3 @ RPE 7–8\n· Chest-
+ Supported DB Row: 75 × 12 × 4 · per hand @ RPE 8–9\n· Leaning DB Lat
+ eral Raise: 27.5 × 15 × 4 · per hand @ RPE 8–9\n· Overhead Cable Ext
+ ension (Tue): 75 × 12 × 3 @ RPE 8\n· Reverse Pec Deck: 170 × 15 × 3 @
+  RPE 8–9\n· Neck Curl: 12.5 × 20 × 2 @ RPE 8–9\n\nLoads follow the 
+ plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test
+ . This calendar is rebuilt from the lifts you make.\nAccessory loads are t
+ he app's estimates until your own logs set them: in the gym\, the number y
+ our app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-34
+ 5/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270210@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270210T070000
+DTEND:20270210T083000
+SUMMARY:🏋️ Paused Squat · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Wed Feb 10\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 49 minutes of sets on the app's cl
+ ock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 × 3\n\
+ n▸ Paused Squat (2-sec pause): 205 × 4 × 2 @ RPE 6.5\n· Squat — hyp
+ ertrophy back-offs (no pause): 215 × 8 × 2 @ RPE 7.5–8\n· Seated Leg 
+ Curl: 165 × 15 × 4 @ RPE 8–9\n· Cable Preacher Curl: 65 × 12 × 3 @ 
+ RPE 8–9\n· Hammer Curl: 50 × 15 × 3 · per hand @ RPE 8\n· Leg Exten
+ sion: 195 × 15 × 2 @ RPE 8–9\n· Cable Lateral Raise: 27.5 × 15 × 4 
+ @ RPE 8–9\n· Stomach Vacuum (seconds): BW × 60 × 2 @ RPE 8–9\n· Co
+ nditioning: Incline Walk 20 min · 3 mph · 7%\n\nLoads follow the plan's 
+ line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This 
+ calendar is rebuilt from the lifts you make.\nAccessory loads are the app'
+ s estimates until your own logs set them: in the gym\, the number your app
+  shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270211@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270211T070000
+DTEND:20270211T083000
+SUMMARY:🏋️ Paused Bench + OHP · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Thu Feb 11\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 66 minutes of sets on the app's cl
+ ock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 × 3\n\
+ n· Band External Rotation: Band × 20 × 2 @ RPE 7\n▸ Paused Bench (1
+ –2 sec pause): 185 × 5 × 3 @ RPE 7\n· Incline Bench — hypertrophy b
+ ack-offs (30°): 145 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 110 × 8
+  × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +45 × 5 · cap RPE 7.5\n
+ ▸ Weighted Dip — back-offs: +25 × 7 × 3 @ RPE 7–8\n· Overhead Cab
+ le Extension: 85 × 15 × 3 @ RPE 8–9\n· Cable Lateral Raise (Thursday)
+ : 20 × 15 × 2 @ RPE 8\n· Face Pull: 70 × 20 × 3 @ RPE 8\n· Prone Y-R
+ aise: 12.5 × 20 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 20 × 2
+ 5 × 3 · per hand @ RPE 8–9\n· Neck Extension: 17.5 × 20 × 2 @ RPE 8
+ –9\n\nLoads follow the plan's line: every gate clean\, and 270 / 315 / 4
+ 10 made on the Jan 1 test. This calendar is rebuilt from the lifts you mak
+ e.\nAccessory loads are the app's estimates until your own logs set them: 
+ in the gym\, the number your app shows wins.\n\nThe app: https://colin330s
+ mith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270212@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270212T070000
+DTEND:20270212T083000
+SUMMARY:🏋️ Deadlift · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Fri Feb 12\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 70 minutes of sets on the app's cl
+ ock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 · ind
+ icator 🎥\, 330 × 1 · bridge\n\n▸ Deadlift — top single: 355 × 1 
+ · cap RPE 7.5\n▸ Deadlift — back-offs: 305 × 4 × 4 @ RPE 7–7.5\n
+ ▸ RDL — top set: 280 × 5 · cap RPE 7.5\n▸ RDL — back-offs: 250 
+ × 7 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +45 × 5 · cap R
+ PE 7.5\n▸ Weighted Chin-Up — back-offs: +25 × 7 × 3 @ RPE 7–8\n· 
+ Leg Press Calf Raise: 290 × 15 × 3 @ RPE 8–9\n· High-Elbow Chest-Supp
+ orted Row: 110 × 12 × 3 @ RPE 8\n· Reverse Cable Curl: 80 × 15 × 3 @ 
+ RPE 8–9\n· Cable / DB Wrist Curl: 45 × 25 × 3 @ RPE 8–9\n\nLoads fo
+ llow the plan's line: every gate clean\, and 270 / 315 / 410 made on the J
+ an 1 test. This calendar is rebuilt from the lifts you make.\nAccessory lo
+ ads are the app's estimates until your own logs set them: in the gym\, the
+  number your app shows wins.\n\nThe app: https://colin330smith.github.io/r
+ oad-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270213@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270213T070000
+DTEND:20270213T083000
+SUMMARY:🏋️ Frame Spec · W8 wk 2
+DESCRIPTION:Wave 8 · Build · week 2 of 4 · Sat Feb 13\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 65 minutes of sets on the app's cl
+ ock.\n\n· Incline DB Curl: 50 × 15 × 3 · per hand @ RPE 8–9\n· Baye
+ sian Cable Curl: 40 × 15 × 2 @ RPE 8–9\n· Cross-Body Cable Y-Raise: 3
+ 5 × 15 × 5 @ RPE 8\n· Overhead Cable Extension: 85 × 15 × 4 @ RPE 8
+ –9\n· Incline DB Press (30°): 70 × 12 × 4 · per hand @ RPE 8\n· Ch
+ est-Supported Rear-Delt Raise (thumbs up): 17.5 × 15 × 3 · per hand @ R
+ PE 8\n· Wide-Grip Pull-Up: +10 × 12 × 3 @ RPE 8\n· Cable Y-Shrug (arms
+  30° out): 60 × 12 × 3 @ RPE 8\n· Unilateral Cable Pulldown: 125 × 15
+  × 3 @ RPE 8\n· Rope / Single-Arm Pushdown: 105 × 15 × 3 @ RPE 8–9\n
+ · Heavy Farmer Hold (seconds): 100 × 50 × 2 · per hand @ RPE 8–9\n·
+  Ab Wheel / Cable Crunch: 90 × 12 × 2 @ RPE 8–9\n\nFrame Specializatio
+ n — Arms (bi + tri) priority: Overload day. Hit your weak point fresh 
+ — quality reps\, not a set count.\n\nLoads follow the plan's line: every
+  gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is
+  rebuilt from the lifts you make.\nAccessory loads are the app's estimates
+  until your own logs set them: in the gym\, the number your app shows wins
+ .\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W8 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270215@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270215T070000
+DTEND:20270215T083000
+SUMMARY:🏋️ Squat · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Mon Feb 15\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 54 minutes of sets on the app's cl
+ ock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 220 × 
+ 1 · indicator 🎥\, 235 × 1 · bridge\n\n▸ Squat — top single: 280 
+ × 1 · cap RPE 8\n▸ Squat — back-offs: 250 × 3 × 5 @ RPE 7.5–8\n
+ · Seated Leg Curl: 165 × 12 × 2 @ RPE 8\n· Leg Press: 590 × 10 × 2 @
+  RPE 8\n· Standing Calf Raise: 250 × 12 × 2 @ RPE 8\n· Hanging Leg Rai
+ se: BW × 12 × 2 @ RPE 8\n· Low-to-High Cable Fly: 45 × 15 × 3 @ RPE 8
+ \n· Machine / DB Shrug: 180 × 10 × 2 @ RPE 8\n· Bayesian Cable Curl (M
+ on): 35 × 10 × 2 @ RPE 8\n\nLoads follow the plan's line: every gate cle
+ an\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt 
+ from the lifts you make.\nAccessory loads are the app's estimates until yo
+ ur own logs set them: in the gym\, the number your app shows wins.\n\nThe 
+ app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270216@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270216T070000
+DTEND:20270216T083000
+SUMMARY:🏋️ Bench · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Tue Feb 16\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 66 minutes of sets on the app's cl
+ ock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165 × 
+ 1 · indicator 🎥\, 210 × 1 · bridge\n\n· Band External Rotation: Ban
+ d × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 25 × 2 @ RPE 7\n▸ Ben
+ ch — top single: 235 × 1 · cap RPE 8\n▸ Bench — back-offs: 215 × 
+ 3 × 6 @ RPE 7.5–8\n▸ Incline Bench — top set: 170 × 3 · cap RPE 8
+ \n▸ Incline Bench — back-offs: 150 × 6 × 3 @ RPE 7–8\n· Chest-Sup
+ ported DB Row: 75 × 10 × 3 · per hand @ RPE 8\n· Leaning DB Lateral Ra
+ ise: 27.5 × 12 × 3 · per hand @ RPE 8\n· Overhead Cable Extension (Tue
+ ): 75 × 10 × 2 @ RPE 8\n· Reverse Pec Deck: 170 × 12 × 2 @ RPE 8\n· 
+ Neck Curl: 12.5 × 15 × 2 @ RPE 8\n\nLoads follow the plan's line: every 
+ gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is 
+ rebuilt from the lifts you make.\nAccessory loads are the app's estimates 
+ until your own logs set them: in the gym\, the number your app shows wins.
+ \n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270217@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270217T070000
+DTEND:20270217T083000
+SUMMARY:🏋️ Paused Squat · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Wed Feb 17\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 42 minutes of sets on the app's cl
+ ock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 × 3\n\
+ n▸ Paused Squat (2-sec pause): 220 × 3 × 2 @ RPE 7\n· Squat — hyper
+ trophy back-offs (no pause): 220 × 8 × 2 @ RPE 7.5–8\n· Seated Leg Cu
+ rl: 165 × 12 × 3 @ RPE 8\n· Cable Preacher Curl: 65 × 10 × 3 @ RPE 8\
+ n· Hammer Curl: 50 × 12 × 2 · per hand @ RPE 8\n· Leg Extension: 195 
+ × 12 × 1 @ RPE 8\n· Cable Lateral Raise: 27.5 × 12 × 3 @ RPE 8\n· St
+ omach Vacuum (seconds): BW × 45 × 2 @ RPE 8\n· Conditioning: Incline Wa
+ lk 15 min · 3 mph · 5%\n\nLoads follow the plan's line: every gate clean
+ \, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt fr
+ om the lifts you make.\nAccessory loads are the app's estimates until your
+  own logs set them: in the gym\, the number your app shows wins.\n\nThe ap
+ p: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270218@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270218T070000
+DTEND:20270218T083000
+SUMMARY:🏋️ Paused Bench + OHP · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Thu Feb 18\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 59 minutes of sets on the app's cl
+ ock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 × 3\n\
+ n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench (1
+ –2 sec pause): 195 × 4 × 3 @ RPE 7–7.5\n· Incline Bench — hypertr
+ ophy back-offs (30°): 145 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 11
+ 0 × 8 × 2 @ RPE 7–8\n▸ Weighted Dip — top set: +55 × 4 · cap RPE
+  8\n▸ Weighted Dip — back-offs: +30 × 6 × 3 @ RPE 7–8\n· Overhead
+  Cable Extension: 85 × 12 × 2 @ RPE 8\n· Cable Lateral Raise (Thursday)
+ : 20 × 12 × 2 @ RPE 8\n· Face Pull: 70 × 15 × 2 @ RPE 8\n· Prone Y-R
+ aise: 12.5 × 15 × 2 · per hand @ RPE 8\n· Wrist Extension: 20 × 20 ×
+  2 · per hand @ RPE 8\n· Neck Extension: 17.5 × 15 × 2 @ RPE 8\n\nLoad
+ s follow the plan's line: every gate clean\, and 270 / 315 / 410 made on t
+ he Jan 1 test. This calendar is rebuilt from the lifts you make.\nAccessor
+ y loads are the app's estimates until your own logs set them: in the gym\,
+  the number your app shows wins.\n\nThe app: https://colin330smith.github.
+ io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270219@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270219T070000
+DTEND:20270219T083000
+SUMMARY:🏋️ Deadlift · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Fri Feb 19\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 66 minutes of sets on the app's cl
+ ock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 · ind
+ icator 🎥\, 330 × 1 · bridge\n\n▸ Deadlift — top single: 365 × 1 
+ · cap RPE 8\n▸ Deadlift — back-offs: 320 × 3 × 4 @ RPE 7.5–8\n▸
+  RDL — top set: 300 × 4 · cap RPE 8\n▸ RDL — back-offs: 260 × 6 
+ × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +55 × 4 · cap RPE 8\
+ n▸ Weighted Chin-Up — back-offs: +30 × 6 × 3 @ RPE 7–8\n· Leg Pre
+ ss Calf Raise: 290 × 12 × 2 @ RPE 8\n· High-Elbow Chest-Supported Row: 
+ 110 × 10 × 3 @ RPE 8\n· Reverse Cable Curl: 80 × 12 × 2 @ RPE 8\n· C
+ able / DB Wrist Curl: 45 × 20 × 2 @ RPE 8\n\nLoads follow the plan's lin
+ e: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This cal
+ endar is rebuilt from the lifts you make.\nAccessory loads are the app's e
+ stimates until your own logs set them: in the gym\, the number your app sh
+ ows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270220@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270220T070000
+DTEND:20270220T083000
+SUMMARY:🏋️ Frame Spec · W8 wk 3
+DESCRIPTION:Wave 8 · Build · week 3 of 4 · Sat Feb 20\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 65 minutes of sets on the app's cl
+ ock.\n\n· Incline DB Curl: 50 × 12–15 × 3 · per hand @ RPE 8–9\n·
+  Bayesian Cable Curl: 40 × 12–15 × 2 @ RPE 8–9\n· Cross-Body Cable 
+ Y-Raise: 35 × 12–15 × 5 @ RPE 8\n· Overhead Cable Extension: 85 × 12
+ –15 × 4 @ RPE 8–9\n· Incline DB Press (30°): 70 × 10–12 × 4 · 
+ per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 17.5 × 
+ 12–15 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +10 × 10–12 × 
+ 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 60 × 10–12 × 3 @ RPE 8\n
+ · Unilateral Cable Pulldown: 125 × 12–15 × 3 @ RPE 8\n· Rope / Singl
+ e-Arm Pushdown: 105 × 12–15 × 3 @ RPE 8–9\n· Heavy Farmer Hold (sec
+ onds): 100 × 40–50 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cable Cr
+ unch: 90 × 10–12 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (bi 
+ + tri) priority: Overload day. Hit your weak point fresh — quality reps\
+ , not a set count.\n\nLoads follow the plan's line: every gate clean\, and
+  270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from the
+  lifts you make.\nAccessory loads are the app's estimates until your own l
+ ogs set them: in the gym\, the number your app shows wins.\n\nThe app: htt
+ ps://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W8 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270222@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270222T070000
+DTEND:20270222T083000
+SUMMARY:🏋️ Squat · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Mon Feb 22\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 41 minutes of sets on the app's cl
+ ock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\n\n▸ Sq
+ uat — light triple: 200 × 3 × 3 @ RPE 5–6\n· Seated Leg Curl: 115 
+ × 12 × 2 @ RPE 6–7\n· Leg Press: 415 × 10 × 2 @ RPE 6–7\n· Stand
+ ing Calf Raise: 175 × 12 × 2 @ RPE 6–7\n· Hanging Leg Raise: BW × 12
+  × 2 @ RPE 6–7\n· Low-to-High Cable Fly: 30 × 15 × 2 @ RPE 6–7\n·
+  Machine / DB Shrug: 125 × 10 × 2 @ RPE 6–7\n· Bayesian Cable Curl (M
+ on): 25 × 10 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every gate
+  clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebu
+ ilt from the lifts you make.\nAccessory loads are the app's estimates unti
+ l your own logs set them: in the gym\, the number your app shows wins.\n\n
+ The app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270223@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270223T070000
+DTEND:20270223T083000
+SUMMARY:🏋️ Bench · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Tue Feb 23\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 44 minutes of sets on the app's cl
+ ock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\n\n· Ban
+ d External Rotation: Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 
+ 25 × 2 @ RPE 7\n▸ Bench — light triple: 170 × 3 × 3 @ RPE 5–6\n
+ ▸ Incline Bench — light: 125 × 6 × 3 @ RPE 5–6\n· Chest-Supported
+  DB Row: 52.5 × 10 × 2 · per hand @ RPE 6–7\n· Leaning DB Lateral Ra
+ ise: 20 × 12 × 2 · per hand @ RPE 6–7\n· Overhead Cable Extension (T
+ ue): 55 × 10 × 2 @ RPE 6–7\n· Reverse Pec Deck: 120 × 12 × 2 @ RPE 
+ 6–7\n· Neck Curl: 10 × 15 × 2 @ RPE 6–7\n\nLoads follow the plan's 
+ line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This 
+ calendar is rebuilt from the lifts you make.\nAccessory loads are the app'
+ s estimates until your own logs set them: in the gym\, the number your app
+  shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270224@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270224T070000
+DTEND:20270224T083000
+SUMMARY:🏋️ Paused Squat · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Wed Feb 24\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 32 minutes of sets on the app's cl
+ ock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 × 3\n\
+ n▸ Paused Squat (2-sec pause): 175 × 5 × 2 @ RPE 5–6\n· Seated Leg 
+ Curl: 115 × 12 × 2 @ RPE 6–7\n· Cable Preacher Curl: 45 × 10 × 2 @ 
+ RPE 6–7\n· Hammer Curl: 35 × 12 × 2 · per hand @ RPE 6–7\n· Leg E
+ xtension: 135 × 12 × 2 @ RPE 6–7\n· Cable Lateral Raise: 20 × 12 × 
+ 2 @ RPE 6–7\n· Stomach Vacuum (seconds): BW × 45 × 2 @ RPE 6–7\n· 
+ Conditioning: Incline Walk 15 min · 2.8 mph · 4%\n\nLoads follow the pla
+ n's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. T
+ his calendar is rebuilt from the lifts you make.\nAccessory loads are the 
+ app's estimates until your own logs set them: in the gym\, the number your
+  app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270225@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270225T070000
+DTEND:20270225T083000
+SUMMARY:🏋️ Paused Bench + OHP · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Thu Feb 25\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 44 minutes of sets on the app's cl
+ ock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 × 3\n\
+ n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench (1
+ –2 sec pause): 150 × 5 × 3 @ RPE 5–6\n▸ Overhead Press: 85 × 6 ×
+  2 @ RPE 5–6\n▸ Weighted Dip — light: BW × 8 × 2 @ RPE 5–6\n· O
+ verhead Cable Extension: 60 × 12 × 2 @ RPE 6–7\n· Cable Lateral Raise
+  (Thursday): 15 × 12 × 2 @ RPE 6–7\n· Face Pull: 50 × 15 × 2 @ RPE 
+ 6–7\n· Prone Y-Raise: 10 × 15 × 2 · per hand @ RPE 6–7\n· Wrist E
+ xtension: 15 × 20 × 2 · per hand @ RPE 6–7\n· Neck Extension: 10 × 
+ 15 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every gate clean\, an
+ d 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from th
+ e lifts you make.\nAccessory loads are the app's estimates until your own 
+ logs set them: in the gym\, the number your app shows wins.\n\nThe app: ht
+ tps://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270226@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270226T070000
+DTEND:20270226T083000
+SUMMARY:🏋️ Deadlift · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Fri Feb 26\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 42 minutes of sets on the app's cl
+ ock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\n\n▸ Deadlift — light tr
+ iple: 265 × 3 × 3 @ RPE 5–6\n▸ RDL — light: 185 × 6 × 2 @ RPE 5
+ –6\n▸ Weighted Chin-Up — light: BW × 8 × 2 @ RPE 5–6\n· Leg Pre
+ ss Calf Raise: 205 × 12 × 2 @ RPE 6–7\n· High-Elbow Chest-Supported R
+ ow: 75 × 10 × 2 @ RPE 6–7\n· Reverse Cable Curl: 55 × 12 × 2 @ RPE 
+ 6–7\n· Cable / DB Wrist Curl: 30 × 20 × 2 @ RPE 6–7\n\nLoads follow
+  the plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1
+  test. This calendar is rebuilt from the lifts you make.\nAccessory loads 
+ are the app's estimates until your own logs set them: in the gym\, the num
+ ber your app shows wins.\n\nThe app: https://colin330smith.github.io/road-
+ to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270227@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270227T070000
+DTEND:20270227T083000
+SUMMARY:🏋️ Frame Spec · W8 wk 4 · deload
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Sat Feb 27\nBases\, bench / s
+ quat / deadlift: 265 / 310 / 405\nAbout 14 minutes of sets on the app's cl
+ ock.\n\n· Machine / Cable Lateral Raise: 12.5 × 12–15 × 2 @ RPE 6–7
+ \n· Reverse-Pec-Deck: 50 × 15 × 2 @ RPE 6–7\n· Cable Triceps: 40 × 
+ 12–15 × 2 @ RPE 6–7\n· Ab Wheel / Cable Crunch: 65 × 10 × 2 @ RPE 
+ 6–7\n\nFrame Specialization — Arms (bi + tri) priority: Light week —
+  maintenance only.\n\nLoads follow the plan's line: every gate clean\, and
+  270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from the
+  lifts you make.\nAccessory loads are the app's estimates until your own l
+ ogs set them: in the gym\, the number your app shows wins.\n\nThe app: htt
+ ps://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W8 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270228-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Gate day · set the Wave 9 gates
+DESCRIPTION:Wave 8 · Build · week 4 of 4 · Sun Feb 28\n\n⚠ Gate day 
+ — end of Wave 8: Review the wave\, then set each lift's gate for Wave 9.
+ \nClean when the week-3 single was at or under its RPE cap. If it was not\
+ , tap what is true.\nAlso today: the weak-point ledger for the block that 
+ just ended.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270301@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270301T070000
+DTEND:20270301T083000
+SUMMARY:🏋️ Squat · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Mon Mar 1\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 61 minutes of sets on the app'
+ s clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 225
+  × 1 · indicator 🎥\, 245 × 1 · bridge\n\n▸ Squat — top single: 
+ 270 × 1 · cap RPE 7\n▸ Squat — back-offs: 230 × 5 × 4 @ RPE 6.5–
+ 7\n· Seated Leg Curl: 175 × 10 × 3 @ RPE 8–9\n· Leg Press: 610 × 10
+  × 3 @ RPE 8\n· Standing Calf Raise: 260 × 10 × 3 @ RPE 8–9\n· Hang
+ ing Leg Raise: BW × 10 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 50 × 
+ 12 × 4 @ RPE 8–9\n· Machine / DB Shrug: 180 × 12 × 3 @ RPE 8–9\n·
+  Bayesian Cable Curl (Mon): 35 × 12 × 3 @ RPE 8\n\nLoads follow the plan
+ 's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Th
+ is calendar is rebuilt from the lifts you make.\nAccessory loads are the a
+ pp's estimates until your own logs set them: in the gym\, the number your 
+ app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270302@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270302T070000
+DTEND:20270302T083000
+SUMMARY:🏋️ Bench · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Tue Mar 2\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 70 minutes of sets on the app'
+ s clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165
+  × 1 · indicator 🎥\, 215 × 1 · bridge\n\n· Band External Rotation:
+  Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 20 × 2 @ RPE 7\n▸
+  Bench — top single: 230 × 1 · cap RPE 7\n▸ Bench — back-offs: 195
+  × 5 × 5 @ RPE 6.5–7\n▸ Incline Bench — top set: 160 × 5 · cap R
+ PE 7\n▸ Incline Bench — back-offs: 145 × 8 × 3 @ RPE 7–8\n· Chest
+ -Supported DB Row: 80 × 8 × 4 · per hand @ RPE 8–9\n· Leaning DB Lat
+ eral Raise: 30 × 10 × 4 · per hand @ RPE 8–9\n· Overhead Cable Exten
+ sion (Tue): 75 × 12 × 3 @ RPE 8\n· Reverse Pec Deck: 180 × 12 × 3 @ R
+ PE 8–9\n· Neck Curl: 15 × 12 × 2 @ RPE 8–9\n\nLoads follow the plan
+ 's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Th
+ is calendar is rebuilt from the lifts you make.\nAccessory loads are the a
+ pp's estimates until your own logs set them: in the gym\, the number your 
+ app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270303@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270303T070000
+DTEND:20270303T083000
+SUMMARY:🏋️ Paused Squat · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Wed Mar 3\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 49 minutes of sets on the app'
+ s clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 × 
+ 3\n\n▸ Paused Squat (2-sec pause): 205 × 5 × 2 @ RPE 6\n· Squat — h
+ ypertrophy back-offs (no pause): 220 × 8 × 2 @ RPE 7.5–8\n· Seated Le
+ g Curl: 175 × 10 × 4 @ RPE 8–9\n· Cable Preacher Curl: 70 × 8 × 3 @
+  RPE 8–9\n· Hammer Curl: 55 × 10 × 3 · per hand @ RPE 8\n· Leg Exte
+ nsion: 205 × 12 × 2 @ RPE 8–9\n· Cable Lateral Raise: 30 × 10 × 4 @
+  RPE 8–9\n· Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 8–9\n· Con
+ ditioning: Incline Walk 20 min · 3 mph · 6%\n\nLoads follow the plan's l
+ ine: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This c
+ alendar is rebuilt from the lifts you make.\nAccessory loads are the app's
+  estimates until your own logs set them: in the gym\, the number your app 
+ shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270304@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270304T070000
+DTEND:20270304T083000
+SUMMARY:🏋️ Paused Bench + OHP · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Thu Mar 4\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 62 minutes of sets on the app'
+ s clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 × 
+ 3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench 
+ (1–2 sec pause): 175 × 6 × 2 @ RPE 6.5–7\n· Incline Bench — hyper
+ trophy back-offs (30°): 150 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 
+ 115 × 6 × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +35 × 6 · cap R
+ PE 7\n▸ Weighted Dip — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Overhe
+ ad Cable Extension: 90 × 10 × 3 @ RPE 8–9\n· Cable Lateral Raise (Thu
+ rsday): 22.5 × 10 × 2 @ RPE 8\n· Face Pull: 75 × 12 × 3 @ RPE 8\n· P
+ rone Y-Raise: 15 × 12 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 2
+ 2.5 × 15 × 3 · per hand @ RPE 8–9\n· Neck Extension: 20 × 12 × 2 @
+  RPE 8–9\n\nLoads follow the plan's line: every gate clean\, and 270 / 3
+ 15 / 410 made on the Jan 1 test. This calendar is rebuilt from the lifts y
+ ou make.\nAccessory loads are the app's estimates until your own logs set 
+ them: in the gym\, the number your app shows wins.\n\nThe app: https://col
+ in330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270305@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270305T070000
+DTEND:20270305T083000
+SUMMARY:🏋️ Deadlift · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Fri Mar 5\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 67 minutes of sets on the app'
+ s clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 ·
+  indicator 🎥\, 335 × 1 · bridge\n\n▸ Deadlift — top single: 350 
+ × 1 · cap RPE 7\n▸ Deadlift — back-offs: 295 × 5 × 3 @ RPE 6.5–7
+ \n▸ RDL — top set: 270 × 6 · cap RPE 7\n▸ RDL — back-offs: 245 
+ × 8 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +35 × 6 · cap R
+ PE 7\n▸ Weighted Chin-Up — back-offs: +20 × 8 × 3 @ RPE 7–8\n· Le
+ g Press Calf Raise: 310 × 10 × 3 @ RPE 8–9\n· High-Elbow Chest-Suppor
+ ted Row: 110 × 12 × 3 @ RPE 8\n· Reverse Cable Curl: 85 × 12 × 3 @ RP
+ E 8–9\n· Cable / DB Wrist Curl: 50 × 15 × 3 @ RPE 8–9\n\nLoads foll
+ ow the plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan
+  1 test. This calendar is rebuilt from the lifts you make.\nAccessory load
+ s are the app's estimates until your own logs set them: in the gym\, the n
+ umber your app shows wins.\n\nThe app: https://colin330smith.github.io/roa
+ d-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270306@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270306T070000
+DTEND:20270306T083000
+SUMMARY:🏋️ Frame Spec · W9 wk 1
+DESCRIPTION:Wave 9 · Accumulate · week 1 of 4 · Sat Mar 6\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 65 minutes of sets on the app'
+ s clock.\n\n· Incline DB Curl: 55 × 10–12 × 3 · per hand @ RPE 8–9
+ \n· Bayesian Cable Curl: 45 × 10–12 × 2 @ RPE 8–9\n· Cross-Body Ca
+ ble Y-Raise: 40 × 10–12 × 5 @ RPE 8\n· Overhead Cable Extension: 90 
+ × 10–12 × 4 @ RPE 8–9\n· Incline DB Press (30°): 75 × 8–10 × 4
+  · per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 17.5
+  × 15–20 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +10 × 12–15
+  × 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 60 × 12–15 × 3 @ RPE 
+ 8\n· Unilateral Cable Pulldown: 135 × 10–12 × 3 @ RPE 8\n· Rope / Si
+ ngle-Arm Pushdown: 110 × 10–12 × 3 @ RPE 8–9\n· Heavy Farmer Hold (
+ seconds): 110 × 30–40 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cable
+  Crunch: 90 × 12–15 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (
+ bi + tri) priority: Overload day. Hit your weak point fresh — quality re
+ ps\, not a set count.\n\nLoads follow the plan's line: every gate clean\, 
+ and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from 
+ the lifts you make.\nAccessory loads are the app's estimates until your ow
+ n logs set them: in the gym\, the number your app shows wins.\n\nThe app: 
+ https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W9 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270308@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270308T070000
+DTEND:20270308T083000
+SUMMARY:🏋️ Squat · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Mon Mar 8\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 64 minutes of sets on the app'
+ s clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 225
+  × 1 · indicator 🎥\, 245 × 1 · bridge\n\n▸ Squat — top single: 
+ 280 × 1 · cap RPE 7.5\n▸ Squat — back-offs: 245 × 4 × 5 @ RPE 7–
+ 7.5\n· Seated Leg Curl: 175 × 12 × 3 @ RPE 8–9\n· Leg Press: 610 × 
+ 12 × 3 @ RPE 8\n· Standing Calf Raise: 260 × 12 × 3 @ RPE 8–9\n· Ha
+ nging Leg Raise: BW × 12 × 2 @ RPE 8–9\n· Low-to-High Cable Fly: 50 
+ × 15 × 4 @ RPE 8–9\n· Machine / DB Shrug: 180 × 15 × 3 @ RPE 8–9\
+ n· Bayesian Cable Curl (Mon): 35 × 15 × 3 @ RPE 8\n\nLoads follow the p
+ lan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test.
+  This calendar is rebuilt from the lifts you make.\nAccessory loads are th
+ e app's estimates until your own logs set them: in the gym\, the number yo
+ ur app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345
+ /
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270309@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270309T070000
+DTEND:20270309T083000
+SUMMARY:🏋️ Bench · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Tue Mar 9\nBases\, bench
+  / squat / deadlift: 270 / 320 / 415\nAbout 70 minutes of sets on the app'
+ s clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 165
+  × 1 · indicator 🎥\, 215 × 1 · bridge\n\n· Band External Rotation:
+  Band × 20 × 2 @ RPE 7\n· Band Pull-Apart: Band × 25 × 2 @ RPE 7\n▸
+  Bench — top single: 235 × 1 · cap RPE 7.5\n▸ Bench — back-offs: 2
+ 05 × 4 × 5 @ RPE 7–7.5\n▸ Incline Bench — top set: 170 × 4 · cap
+  RPE 7.5\n▸ Incline Bench — back-offs: 150 × 7 × 3 @ RPE 7–8\n· C
+ hest-Supported DB Row: 80 × 10 × 4 · per hand @ RPE 8–9\n· Leaning D
+ B Lateral Raise: 30 × 12 × 4 · per hand @ RPE 8–9\n· Overhead Cable 
+ Extension (Tue): 75 × 15 × 3 @ RPE 8\n· Reverse Pec Deck: 180 × 15 × 
+ 3 @ RPE 8–9\n· Neck Curl: 15 × 15 × 2 @ RPE 8–9\n\nLoads follow the
+  plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 tes
+ t. This calendar is rebuilt from the lifts you make.\nAccessory loads are 
+ the app's estimates until your own logs set them: in the gym\, the number 
+ your app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-3
+ 45/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270310@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270310T070000
+DTEND:20270310T083000
+SUMMARY:🏋️ Paused Squat · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Wed Mar 10\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 49 minutes of sets on the app
+ 's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 ×
+  3\n\n▸ Paused Squat (2-sec pause): 215 × 4 × 2 @ RPE 6.5\n· Squat 
+ — hypertrophy back-offs (no pause): 225 × 8 × 2 @ RPE 7.5–8\n· Seat
+ ed Leg Curl: 175 × 12 × 4 @ RPE 8–9\n· Cable Preacher Curl: 70 × 10 
+ × 3 @ RPE 8–9\n· Hammer Curl: 55 × 12 × 3 · per hand @ RPE 8\n· Le
+ g Extension: 205 × 15 × 2 @ RPE 8–9\n· Cable Lateral Raise: 30 × 12 
+ × 4 @ RPE 8–9\n· Stomach Vacuum (seconds): BW × 45 × 2 @ RPE 8–9\n
+ · Conditioning: Incline Walk 20 min · 3 mph · 7%\n\nLoads follow the pl
+ an's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. 
+ This calendar is rebuilt from the lifts you make.\nAccessory loads are the
+  app's estimates until your own logs set them: in the gym\, the number you
+ r app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270311@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270311T070000
+DTEND:20270311T083000
+SUMMARY:🏋️ Paused Bench + OHP · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Thu Mar 11\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 66 minutes of sets on the app
+ 's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 ×
+  3\n\n· Band External Rotation: Band × 20 × 2 @ RPE 7\n▸ Paused Bench
+  (1–2 sec pause): 190 × 5 × 3 @ RPE 7\n· Incline Bench — hypertroph
+ y back-offs (30°): 150 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press: 115 
+ × 7 × 3 @ RPE 7–8\n▸ Weighted Dip — top set: +50 × 5 · cap RPE 7
+ .5\n▸ Weighted Dip — back-offs: +25 × 7 × 3 @ RPE 7–8\n· Overhead
+  Cable Extension: 90 × 12 × 3 @ RPE 8–9\n· Cable Lateral Raise (Thurs
+ day): 22.5 × 12 × 2 @ RPE 8\n· Face Pull: 75 × 15 × 3 @ RPE 8\n· Pro
+ ne Y-Raise: 15 × 15 × 2 · per hand @ RPE 8–9\n· Wrist Extension: 22.
+ 5 × 20 × 3 · per hand @ RPE 8–9\n· Neck Extension: 20 × 15 × 2 @ R
+ PE 8–9\n\nLoads follow the plan's line: every gate clean\, and 270 / 315
+  / 410 made on the Jan 1 test. This calendar is rebuilt from the lifts you
+  make.\nAccessory loads are the app's estimates until your own logs set th
+ em: in the gym\, the number your app shows wins.\n\nThe app: https://colin
+ 330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270312@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270312T070000
+DTEND:20270312T083000
+SUMMARY:🏋️ Deadlift · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Fri Mar 12\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 70 minutes of sets on the app
+ 's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 
+ · indicator 🎥\, 335 × 1 · bridge\n\n▸ Deadlift — top single: 365
+  × 1 · cap RPE 7.5\n▸ Deadlift — back-offs: 310 × 4 × 4 @ RPE 7–
+ 7.5\n▸ RDL — top set: 285 × 5 · cap RPE 7.5\n▸ RDL — back-offs: 
+ 255 × 7 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +50 × 5 · c
+ ap RPE 7.5\n▸ Weighted Chin-Up — back-offs: +25 × 7 × 3 @ RPE 7–8\
+ n· Leg Press Calf Raise: 310 × 12 × 3 @ RPE 8–9\n· High-Elbow Chest-
+ Supported Row: 110 × 15 × 3 @ RPE 8\n· Reverse Cable Curl: 85 × 15 × 
+ 3 @ RPE 8–9\n· Cable / DB Wrist Curl: 50 × 20 × 3 @ RPE 8–9\n\nLoad
+ s follow the plan's line: every gate clean\, and 270 / 315 / 410 made on t
+ he Jan 1 test. This calendar is rebuilt from the lifts you make.\nAccessor
+ y loads are the app's estimates until your own logs set them: in the gym\,
+  the number your app shows wins.\n\nThe app: https://colin330smith.github.
+ io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270313@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270313T070000
+DTEND:20270313T083000
+SUMMARY:🏋️ Frame Spec · W9 wk 2
+DESCRIPTION:Wave 9 · Accumulate · week 2 of 4 · Sat Mar 13\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 65 minutes of sets on the app
+ 's clock.\n\n· Incline DB Curl: 55 × 12 × 3 · per hand @ RPE 8–9\n·
+  Bayesian Cable Curl: 45 × 12 × 2 @ RPE 8–9\n· Cross-Body Cable Y-Rai
+ se: 40 × 12 × 5 @ RPE 8\n· Overhead Cable Extension: 90 × 12 × 4 @ RP
+ E 8–9\n· Incline DB Press (30°): 75 × 10 × 4 · per hand @ RPE 8\n·
+  Chest-Supported Rear-Delt Raise (thumbs up): 17.5 × 20 × 3 · per hand 
+ @ RPE 8\n· Wide-Grip Pull-Up: +10 × 15 × 3 @ RPE 8\n· Cable Y-Shrug (a
+ rms 30° out): 60 × 15 × 3 @ RPE 8\n· Unilateral Cable Pulldown: 135 ×
+  12 × 3 @ RPE 8\n· Rope / Single-Arm Pushdown: 110 × 12 × 3 @ RPE 8–
+ 9\n· Heavy Farmer Hold (seconds): 110 × 40 × 2 · per hand @ RPE 8–9\
+ n· Ab Wheel / Cable Crunch: 90 × 15 × 2 @ RPE 8–9\n\nFrame Specializa
+ tion — Arms (bi + tri) priority: Overload day. Hit your weak point fresh
+  — quality reps\, not a set count.\n\nLoads follow the plan's line: ever
+ y gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar i
+ s rebuilt from the lifts you make.\nAccessory loads are the app's estimate
+ s until your own logs set them: in the gym\, the number your app shows win
+ s.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W9 wk 2
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270315@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270315T070000
+DTEND:20270315T083000
+SUMMARY:🏋️ Squat · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Mon Mar 15\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 54 minutes of sets on the app
+ 's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 22
+ 5 × 1 · indicator 🎥\, 245 × 1 · bridge\n\n▸ Squat — top single:
+  290 × 1 · cap RPE 8\n▸ Squat — back-offs: 255 × 3 × 5 @ RPE 7.5
+ –8\n· Seated Leg Curl: 175 × 10 × 2 @ RPE 8\n· Leg Press: 610 × 10 
+ × 2 @ RPE 8\n· Standing Calf Raise: 260 × 10 × 2 @ RPE 8\n· Hanging L
+ eg Raise: BW × 10 × 2 @ RPE 8\n· Low-to-High Cable Fly: 50 × 12 × 3 @
+  RPE 8\n· Machine / DB Shrug: 180 × 12 × 2 @ RPE 8\n· Bayesian Cable C
+ url (Mon): 35 × 12 × 2 @ RPE 8\n\nLoads follow the plan's line: every ga
+ te clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is re
+ built from the lifts you make.\nAccessory loads are the app's estimates un
+ til your own logs set them: in the gym\, the number your app shows wins.\n
+ \nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270316@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270316T070000
+DTEND:20270316T083000
+SUMMARY:🏋️ Bench · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Tue Mar 16\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 66 minutes of sets on the app
+ 's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 16
+ 5 × 1 · indicator 🎥\, 215 × 1 · bridge\n\n· Band External Rotation
+ : Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 20 × 2 @ RPE 7\n
+ ▸ Bench — top single: 240 × 1 · cap RPE 8\n▸ Bench — back-offs: 
+ 220 × 3 × 6 @ RPE 7.5–8\n▸ Incline Bench — top set: 175 × 3 · ca
+ p RPE 8\n▸ Incline Bench — back-offs: 155 × 6 × 3 @ RPE 7–8\n· Ch
+ est-Supported DB Row: 80 × 8 × 3 · per hand @ RPE 8\n· Leaning DB Late
+ ral Raise: 30 × 10 × 3 · per hand @ RPE 8\n· Overhead Cable Extension 
+ (Tue): 75 × 12 × 2 @ RPE 8\n· Reverse Pec Deck: 180 × 12 × 2 @ RPE 8\
+ n· Neck Curl: 15 × 12 × 2 @ RPE 8\n\nLoads follow the plan's line: ever
+ y gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar i
+ s rebuilt from the lifts you make.\nAccessory loads are the app's estimate
+ s until your own logs set them: in the gym\, the number your app shows win
+ s.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270317@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270317T070000
+DTEND:20270317T083000
+SUMMARY:🏋️ Paused Squat · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Wed Mar 17\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 42 minutes of sets on the app
+ 's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 ×
+  3\n\n▸ Paused Squat (2-sec pause): 225 × 3 × 2 @ RPE 7\n· Squat — 
+ hypertrophy back-offs (no pause): 225 × 8 × 2 @ RPE 7.5–8\n· Seated L
+ eg Curl: 175 × 10 × 3 @ RPE 8\n· Cable Preacher Curl: 70 × 8 × 3 @ RP
+ E 8\n· Hammer Curl: 55 × 10 × 2 · per hand @ RPE 8\n· Leg Extension: 
+ 205 × 12 × 1 @ RPE 8\n· Cable Lateral Raise: 30 × 10 × 3 @ RPE 8\n· 
+ Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 8\n· Conditioning: Incline 
+ Walk 15 min · 3 mph · 5%\n\nLoads follow the plan's line: every gate cle
+ an\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt 
+ from the lifts you make.\nAccessory loads are the app's estimates until yo
+ ur own logs set them: in the gym\, the number your app shows wins.\n\nThe 
+ app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270318@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270318T070000
+DTEND:20270318T083000
+SUMMARY:🏋️ Paused Bench + OHP · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Thu Mar 18\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 59 minutes of sets on the app
+ 's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 ×
+  3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench
+  (1–2 sec pause): 200 × 4 × 3 @ RPE 7–7.5\n· Incline Bench — hype
+ rtrophy back-offs (30°): 150 × 8 × 2 @ RPE 7.5–8\n▸ Overhead Press:
+  115 × 7 × 2 @ RPE 7–8\n▸ Weighted Dip — top set: +60 × 4 · cap 
+ RPE 8\n▸ Weighted Dip — back-offs: +35 × 6 × 3 @ RPE 7–8\n· Overh
+ ead Cable Extension: 90 × 10 × 2 @ RPE 8\n· Cable Lateral Raise (Thursd
+ ay): 22.5 × 10 × 2 @ RPE 8\n· Face Pull: 75 × 12 × 2 @ RPE 8\n· Pron
+ e Y-Raise: 15 × 12 × 2 · per hand @ RPE 8\n· Wrist Extension: 22.5 × 
+ 15 × 2 · per hand @ RPE 8\n· Neck Extension: 20 × 12 × 2 @ RPE 8\n\nL
+ oads follow the plan's line: every gate clean\, and 270 / 315 / 410 made o
+ n the Jan 1 test. This calendar is rebuilt from the lifts you make.\nAcces
+ sory loads are the app's estimates until your own logs set them: in the gy
+ m\, the number your app shows wins.\n\nThe app: https://colin330smith.gith
+ ub.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270319@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270319T070000
+DTEND:20270319T083000
+SUMMARY:🏋️ Deadlift · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Fri Mar 19\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 66 minutes of sets on the app
+ 's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\, 275 × 2\, 315 × 1 
+ · indicator 🎥\, 335 × 1 · bridge\n\n▸ Deadlift — top single: 375
+  × 1 · cap RPE 8\n▸ Deadlift — back-offs: 330 × 3 × 4 @ RPE 7.5–
+ 8\n▸ RDL — top set: 305 × 4 · cap RPE 8\n▸ RDL — back-offs: 260 
+ × 6 × 3 @ RPE 7–8\n▸ Weighted Chin-Up — top set: +60 × 4 · cap R
+ PE 8\n▸ Weighted Chin-Up — back-offs: +35 × 6 × 3 @ RPE 7–8\n· Le
+ g Press Calf Raise: 310 × 10 × 2 @ RPE 8\n· High-Elbow Chest-Supported 
+ Row: 110 × 12 × 3 @ RPE 8\n· Reverse Cable Curl: 85 × 12 × 2 @ RPE 8\
+ n· Cable / DB Wrist Curl: 50 × 15 × 2 @ RPE 8\n\nLoads follow the plan'
+ s line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Thi
+ s calendar is rebuilt from the lifts you make.\nAccessory loads are the ap
+ p's estimates until your own logs set them: in the gym\, the number your a
+ pp shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270320@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270320T070000
+DTEND:20270320T083000
+SUMMARY:🏋️ Frame Spec · W9 wk 3
+DESCRIPTION:Wave 9 · Accumulate · week 3 of 4 · Sat Mar 20\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 65 minutes of sets on the app
+ 's clock.\n\n· Incline DB Curl: 55 × 10–12 × 3 · per hand @ RPE 8–
+ 9\n· Bayesian Cable Curl: 45 × 10–12 × 2 @ RPE 8–9\n· Cross-Body C
+ able Y-Raise: 40 × 10–12 × 5 @ RPE 8\n· Overhead Cable Extension: 90 
+ × 10–12 × 4 @ RPE 8–9\n· Incline DB Press (30°): 75 × 8–10 × 4
+  · per hand @ RPE 8\n· Chest-Supported Rear-Delt Raise (thumbs up): 17.5
+  × 15–20 × 3 · per hand @ RPE 8\n· Wide-Grip Pull-Up: +10 × 12–15
+  × 3 @ RPE 8\n· Cable Y-Shrug (arms 30° out): 60 × 12–15 × 3 @ RPE 
+ 8\n· Unilateral Cable Pulldown: 135 × 10–12 × 3 @ RPE 8\n· Rope / Si
+ ngle-Arm Pushdown: 110 × 10–12 × 3 @ RPE 8–9\n· Heavy Farmer Hold (
+ seconds): 110 × 30–40 × 2 · per hand @ RPE 8–9\n· Ab Wheel / Cable
+  Crunch: 90 × 12–15 × 2 @ RPE 8–9\n\nFrame Specialization — Arms (
+ bi + tri) priority: Overload day. Hit your weak point fresh — quality re
+ ps\, not a set count.\n\nLoads follow the plan's line: every gate clean\, 
+ and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt from 
+ the lifts you make.\nAccessory loads are the app's estimates until your ow
+ n logs set them: in the gym\, the number your app shows wins.\n\nThe app: 
+ https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W9 wk 3
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270322@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270322T070000
+DTEND:20270322T083000
+SUMMARY:🏋️ Squat · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Mon Mar 22\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 41 minutes of sets on the app
+ 's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\n\n
+ ▸ Squat — light triple: 210 × 3 × 3 @ RPE 5–6\n· Seated Leg Curl:
+  120 × 10 × 2 @ RPE 6–7\n· Leg Press: 425 × 10 × 2 @ RPE 6–7\n· 
+ Standing Calf Raise: 180 × 10 × 2 @ RPE 6–7\n· Hanging Leg Raise: BW 
+ × 10 × 2 @ RPE 6–7\n· Low-to-High Cable Fly: 35 × 12 × 2 @ RPE 6–
+ 7\n· Machine / DB Shrug: 125 × 12 × 2 @ RPE 6–7\n· Bayesian Cable Cu
+ rl (Mon): 25 × 12 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every
+  gate clean\, and 270 / 315 / 410 made on the Jan 1 test. This calendar is
+  rebuilt from the lifts you make.\nAccessory loads are the app's estimates
+  until your own logs set them: in the gym\, the number your app shows wins
+ .\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270323@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270323T070000
+DTEND:20270323T083000
+SUMMARY:🏋️ Bench · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Tue Mar 23\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 44 minutes of sets on the app
+ 's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\n\n
+ · Band External Rotation: Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Ba
+ nd × 20 × 2 @ RPE 7\n▸ Bench — light triple: 175 × 3 × 3 @ RPE 5
+ –6\n▸ Incline Bench — light: 125 × 6 × 3 @ RPE 5–6\n· Chest-Sup
+ ported DB Row: 55 × 8 × 2 · per hand @ RPE 6–7\n· Leaning DB Lateral
+  Raise: 20 × 10 × 2 · per hand @ RPE 6–7\n· Overhead Cable Extension
+  (Tue): 55 × 12 × 2 @ RPE 6–7\n· Reverse Pec Deck: 125 × 12 × 2 @ R
+ PE 6–7\n· Neck Curl: 10 × 12 × 2 @ RPE 6–7\n\nLoads follow the plan
+ 's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 test. Th
+ is calendar is rebuilt from the lifts you make.\nAccessory loads are the a
+ pp's estimates until your own logs set them: in the gym\, the number your 
+ app shows wins.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270324@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270324T070000
+DTEND:20270324T083000
+SUMMARY:🏋️ Paused Squat · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Wed Mar 24\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 32 minutes of sets on the app
+ 's clock.\n\nPaused squat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 175 ×
+  3\n\n▸ Paused Squat (2-sec pause): 180 × 5 × 2 @ RPE 5–6\n· Seated
+  Leg Curl: 120 × 10 × 2 @ RPE 6–7\n· Cable Preacher Curl: 50 × 8 × 
+ 2 @ RPE 6–7\n· Hammer Curl: 37.5 × 10 × 2 · per hand @ RPE 6–7\n·
+  Leg Extension: 145 × 12 × 2 @ RPE 6–7\n· Cable Lateral Raise: 20 × 
+ 10 × 2 @ RPE 6–7\n· Stomach Vacuum (seconds): BW × 30 × 2 @ RPE 6–
+ 7\n· Conditioning: Incline Walk 15 min · 2.8 mph · 4%\n\nLoads follow t
+ he plan's line: every gate clean\, and 270 / 315 / 410 made on the Jan 1 t
+ est. This calendar is rebuilt from the lifts you make.\nAccessory loads ar
+ e the app's estimates until your own logs set them: in the gym\, the numbe
+ r your app shows wins.\n\nThe app: https://colin330smith.github.io/road-to
+ -345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Squat · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270325@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270325T070000
+DTEND:20270325T083000
+SUMMARY:🏋️ Paused Bench + OHP · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Thu Mar 25\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 44 minutes of sets on the app
+ 's clock.\n\nPaused bench warm-up: Bar × 15\, 95 × 8\, 115 × 5\, 135 ×
+  3\n\n· Band External Rotation: Band × 15 × 2 @ RPE 7\n▸ Paused Bench
+  (1–2 sec pause): 155 × 5 × 3 @ RPE 5–6\n▸ Overhead Press: 90 × 6
+  × 2 @ RPE 5–6\n▸ Weighted Dip — light: BW × 8 × 2 @ RPE 5–6\n
+ · Overhead Cable Extension: 65 × 10 × 2 @ RPE 6–7\n· Cable Lateral R
+ aise (Thursday): 15 × 10 × 2 @ RPE 6–7\n· Face Pull: 55 × 12 × 2 @ 
+ RPE 6–7\n· Prone Y-Raise: 10 × 12 × 2 · per hand @ RPE 6–7\n· Wri
+ st Extension: 15 × 15 × 2 · per hand @ RPE 6–7\n· Neck Extension: 15
+  × 12 × 2 @ RPE 6–7\n\nLoads follow the plan's line: every gate clean\
+ , and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt fro
+ m the lifts you make.\nAccessory loads are the app's estimates until your 
+ own logs set them: in the gym\, the number your app shows wins.\n\nThe app
+ : https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Paused Bench + OHP · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270326@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270326T070000
+DTEND:20270326T083000
+SUMMARY:🏋️ Deadlift · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Fri Mar 26\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 42 minutes of sets on the app
+ 's clock.\n\nDeadlift warm-up: 135 × 5\, 225 × 3\n\n▸ Deadlift — lig
+ ht triple: 270 × 3 × 3 @ RPE 5–6\n▸ RDL — light: 190 × 6 × 2 @ R
+ PE 5–6\n▸ Weighted Chin-Up — light: BW × 8 × 2 @ RPE 5–6\n· Leg
+  Press Calf Raise: 215 × 10 × 2 @ RPE 6–7\n· High-Elbow Chest-Support
+ ed Row: 75 × 12 × 2 @ RPE 6–7\n· Reverse Cable Curl: 60 × 12 × 2 @ 
+ RPE 6–7\n· Cable / DB Wrist Curl: 35 × 15 × 2 @ RPE 6–7\n\nLoads fo
+ llow the plan's line: every gate clean\, and 270 / 315 / 410 made on the J
+ an 1 test. This calendar is rebuilt from the lifts you make.\nAccessory lo
+ ads are the app's estimates until your own logs set them: in the gym\, the
+  number your app shows wins.\n\nThe app: https://colin330smith.github.io/r
+ oad-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Deadlift · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270327@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270327T070000
+DTEND:20270327T083000
+SUMMARY:🏋️ Frame Spec · W9 wk 4 · deload
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Sat Mar 27\nBases\, benc
+ h / squat / deadlift: 270 / 320 / 415\nAbout 14 minutes of sets on the app
+ 's clock.\n\n· Machine / Cable Lateral Raise: 12.5 × 12–15 × 2 @ RPE 
+ 6–7\n· Reverse-Pec-Deck: 50 × 15 × 2 @ RPE 6–7\n· Cable Triceps: 4
+ 0 × 12–15 × 2 @ RPE 6–7\n· Ab Wheel / Cable Crunch: 65 × 10 × 2 @
+  RPE 6–7\n\nFrame Specialization — Arms (bi + tri) priority: Light wee
+ k — maintenance only.\n\nLoads follow the plan's line: every gate clean\
+ , and 270 / 315 / 410 made on the Jan 1 test. This calendar is rebuilt fro
+ m the lifts you make.\nAccessory loads are the app's estimates until your 
+ own logs set them: in the gym\, the number your app shows wins.\n\nThe app
+ : https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Frame Spec · W9 wk 4 · deload
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270328-note@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Gate day · set the Wave 10 gates
+DESCRIPTION:Wave 9 · Accumulate · week 4 of 4 · Sun Mar 28\n\n⚠ Gate d
+ ay — end of Wave 9: Review the wave\, then set each lift's gate for Wave
+  10.\nClean when the week-3 single was at or under its RPE cap. If it was 
+ not\, tap what is true.\nAlso today: the weak-point ledger for the block t
+ hat just ended.\n\nThe app: https://colin330smith.github.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Training note
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270329@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270329T070000
+DTEND:20270329T083000
+SUMMARY:🏋️ Squat · W10 wk 1
+DESCRIPTION:Wave 10 · Specificity · week 1 of 4 · Mon Mar 29\nBases\, be
+ nch / squat / deadlift: 275 / 330 / 425\nAbout 61 minutes of sets on the a
+ pp's clock.\n\nSquat warm-up: Bar × 10\, 95 × 5\, 135 × 5\, 185 × 3\, 
+ 225 × 1 · indicator 🎥\, 250 × 1 · bridge\n\n▸ Squat — top singl
+ e: 275 × 1 · cap RPE 7\n   Meet commands: walk out\, stand still\, wait 
+ for SQUAT\; hold the lockout until RACK.\n▸ Squat — back-offs: 240 × 
+ 5 × 4 @ RPE 6.5–7\n· Seated Leg Curl: 175 × 12 × 3 @ RPE 8–9\n· L
+ eg Press: 630 × 10 × 3 @ RPE 8\n· Standing Calf Raise: 260 × 12 × 3 @
+  RPE 8–9\n· Hanging Leg Raise: BW × 12 × 2 @ RPE 8–9\n· Low-to-Hig
+ h Cable Fly: 50 × 15 × 4 @ RPE 8–9\n· Machine / DB Shrug: 190 × 10 
+ × 3 @ RPE 8–9\n· Bayesian Cable Curl (Mon): 40 × 10 × 3 @ RPE 8\n\nL
+ oads follow the plan's line: every gate clean\, and 270 / 315 / 410 made o
+ n the Jan 1 test. This calendar is rebuilt from the lifts you make.\nAcces
+ sory loads are the app's estimates until your own logs set them: in the gy
+ m\, the number your app shows wins.\n\nThe app: https://colin330smith.gith
+ ub.io/road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Squat · W10 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:r345-20270330@road-to-345
+DTSTAMP:20261217T120000Z
+LAST-MODIFIED:20261217T120000Z
+DTSTART:20270330T070000
+DTEND:20270330T083000
+SUMMARY:🏋️ Bench · W10 wk 1
+DESCRIPTION:Wave 10 · Specificity · week 1 of 4 · Tue Mar 30\nBases\, be
+ nch / squat / deadlift: 275 / 330 / 425\nAbout 70 minutes of sets on the a
+ pp's clock.\n\nBench warm-up: Bar × 15\, 95 × 8\, 135 × 5\, 155 × 3\, 
+ 165 × 1 · indicator 🎥\, 215 × 1 · bridge\n\n· Band External Rotati
+ on: Band × 15 × 2 @ RPE 7\n· Band Pull-Apart: Band × 25 × 2 @ RPE 7\n
+ ▸ Bench — top single: 235 × 1 · cap RPE 7\n   Meet commands: arms lo
+ cked and still\, wait for START\; bar motionless on the chest until PRESS\
+ ; hold the lockout until RACK. Never move before the call.\n▸ Bench — 
+ back-offs: 200 × 5 × 5 @ RPE 6.5–7\n▸ Incline Bench — top set: 165
+  × 5 · cap RPE 7\n▸ Incline Bench — back-offs: 145 × 8 × 3 @ RPE 7
+ –8\n· Chest-Supported DB Row: 80 × 10 × 4 · per hand @ RPE 8–9\n·
+  Leaning DB Lateral Raise: 30 × 12 × 4 · per hand @ RPE 8–9\n· Overh
+ ead Cable Extension (Tue): 80 × 10 × 3 @ RPE 8\n· Reverse Pec Deck: 190
+  × 12 × 3 @ RPE 8–9\n· Neck Curl: 15 × 15 × 2 @ RPE 8–9\n\nLoads 
+ follow the plan's line: every gate clean\, and 270 / 315 / 410 made on the
+  Jan 1 test. This calendar is rebuilt from the lifts you make.\nAccessory 
+ loads are the app's estimates until your own logs set them: in the gym\, t
+ he number your app shows wins.\n\nThe app: https://colin330smith.github.io
+ /road-to-345/
+URL:https://colin330smith.github.io/road-to-345/
+CATEGORIES:Workout
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🏋️ Bench · W10 wk 1
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

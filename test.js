@@ -2091,5 +2091,74 @@ eq(E.sessionFor(2, 1, 1, {}, E.DEFAULT_SPEC).find((b) => b.type === "warmup").ro
   ok(!!m && saved.split("\n")[0] === lines[0] && /Generated from the app's engine/.test(saved), "plan note: out/note-plan.txt is a generated plan note");
 }
 
+// ═══ CALENDAR FEED: the app's daily workouts as workouts.ics, checked row by row against the engine ═══
+{
+  const fsx = require("fs"), pth = require("path"), CAL = require("./research/static-year/calendar.js"), CD = require("./research/static-year/cadence.js");
+  const Y = JSON.parse(fsx.readFileSync(pth.join(__dirname, "out", "cal-days.json"), "utf8")), ICS = fsx.readFileSync(pth.join(__dirname, "workouts.ics"), "utf8");
+  const built = CAL.toICS(Y), P = CAL.parseICS(ICS), dkOf = (t) => new Date(t).toISOString().slice(0, 10);
+  // 1. the feed in the repo is exactly what the days render to: nothing typed, nothing stale
+  ok(built.text === ICS, "calendar: workouts.ics is the render of out/cal-days.json (run python3 sync.py ics after any program change)");
+  eq(Y.engine, (fsx.readFileSync(pth.join(__dirname, "sw.js"), "utf8").match(/r345-v\d+/) || [])[0], "calendar: the days were read off the app version in this repo");
+  // 2. the days are unbroken, and each sits where the engine's calendar puts it
+  const want = []; for (let t = Date.parse(Y.from); t <= Date.parse(Y.to); t += 86400000) want.push(dkOf(t));
+  eq(Y.days.map((d) => d.d), want, "calendar: every day from " + Y.from + " to " + Y.to + " is there, once, in order");
+  const misplaced = Y.days.filter((d) => { const loc = E.whereIs(Date.parse(d.d), Y.shifts), dow = new Date(d.d + "T12:00:00Z").getUTCDay() || 7; return loc.wave !== d.w || loc.week !== d.k || loc.day !== d.n || dow !== d.n; });
+  eq(misplaced.map((d) => d.d), [], "calendar: every day's wave, week and weekday are the engine's");
+  // 3. every row the app showed is the engine's own block: name, load, reps, sets and RPE. (A feed built from the
+  //    lifter's own backup carries his logs' loads, which only his phone can re-derive: the rows are then counted.)
+  const loadOf = (b) => (b.w === 0 ? (/Band/.test(b.name) ? "Band" : "BW") : b.added ? "+" + b.w : String(b.w)), SKIPT = new Set(["warmup", "cooldown", "spechead", "note", "test"]);
+  let rows = 0; const off = [];
+  for (const d of Y.days) {
+    if (Y.own) { rows += d.lifts.length; continue; }
+    const blocks = E.sessionFor(d.w, d.k, d.n, Y.gates, E.DEFAULT_SPEC, { index: {}, shifts: Y.shifts, today: Date.parse(d.d), testMax: {}, ready: "G", meetDate: CD.MEET }).filter((b) => !SKIPT.has(b.type));
+    if (blocks.length !== d.lifts.length) { off.push(`${d.d}: the app showed ${d.lifts.length} lifts, the engine has ${blocks.length}`); continue; }
+    blocks.forEach((b, i) => {
+      const l = d.lifts[i]; rows++;
+      // the walk is a card of its own in the app: "Conditioning", with the engine's name and note as its line
+      if (b.type === "conditioning") { if (l.n !== "Conditioning" || l.rx !== `${b.name} ${b.note}`) off.push(`${d.d} conditioning: app "${l.rx}" vs engine ${b.name} ${b.note}`); return; }
+      const parts = l.rx.split(" × "), got = [l.n, parts[0], parts[1].split(" ")[0], parts[2] ? parts[2].split(" ")[0] : "1"], exp = [b.name, loadOf(b), String(b.reps), String(b.sets)];
+      if (got.join("|") !== exp.join("|") || !l.rx.includes("RPE " + b.rpe)) off.push(`${d.d} ${l.n}: app "${l.rx}" vs engine ${exp.slice(1).join(" × ")} @ RPE ${b.rpe}`);
+    });
+  }
+  ok(!off.length && rows > 100, `calendar: all ${rows} lift rows the app showed match the engine (${off.slice(0, 3).join("; ") || "none off"})`);
+  // 4. each day became the right kind of event, and nothing else is in the feed
+  const kinds = Y.days.map((d) => CAL.kindOf(d)), count = (k) => kinds.filter((x) => x === k).length, TIMEDK = ["session", "touch", "optional", "test"];
+  const timed = P.events.filter((e) => e.DTSTART), allday = P.events.filter((e) => e["DTSTART;VALUE=DATE"]);
+  eq([built.events.length, P.events.length, timed.length, allday.length], [kinds.filter(Boolean).length, kinds.filter(Boolean).length, kinds.filter((k) => TIMEDK.includes(k)).length, kinds.filter((k) => k && !TIMEDK.includes(k)).length], `calendar: one event for every day that has one (${count("session")} sessions, ${count("touch") + count("optional")} taper sessions, ${count("test")} test, ${allday.length} all-day notes)`);
+  eq(count("session"), Y.days.filter((d) => d.lifts.length && !d.test).length, "calendar: every day the app lists lifts for is a session");
+  eq(Y.days.filter((d) => d.n !== 7 && !CAL.kindOf(d)).map((d) => d.d), [], "calendar: every Monday to Saturday has an event, so an empty day never means a missed sync");
+  eq(Y.days.filter((d) => d.n === 7 && CAL.kindOf(d)).map((d) => d.d), Y.days.filter((d) => d.notes.some((n) => /^⚠ Gate day/.test(n.n))).map((d) => d.d), "calendar: Sundays are rest and carry an event only on gate days");
+  eq(count("note"), 0, "calendar: no day fell through to the catch-all kind");
+  const has = (a, b) => Y.from <= a && Y.to >= b; // the dated checks below apply while the feed covers those days
+  if (has("2026-12-17", "2027-03-30") && !Y.own) eq([P.events.length, count("session"), count("touch"), count("optional"), count("test"), count("rest"), count("easy"), count("nospec"), count("gate")], [93, 79, 1, 1, 1, 2, 2, 3, 4], "calendar: Dec 17 to Mar 30 is 79 sessions, the two taper sessions, the test and eleven all-day notes");
+  if (has("2026-12-23", "2026-12-31")) eq(Y.days.filter((d) => ["rest", "easy", "touch", "optional"].includes(CAL.kindOf(d)) && d.d <= "2026-12-31").map((d) => d.d + " " + CAL.kindOf(d)), ["2026-12-23 easy", "2026-12-24 easy", "2026-12-28 touch", "2026-12-29 optional", "2026-12-30 rest", "2026-12-31 rest"], "calendar: the opener week and the taper are dated as the app has them");
+  // 5. the feed is valid iCalendar
+  const raw = ICS.split("\r\n");
+  ok(!/[^\r]\n/.test(ICS) && ICS.endsWith("END:VCALENDAR\r\n") && raw.every((ln) => Buffer.byteLength(ln, "utf8") <= 75), "calendar: CRLF line ends, and no line over 75 octets");
+  eq([P.head.VERSION, P.head["X-WR-CALNAME"], new Set(P.events.map((e) => e.UID)).size], ["2.0", "Road to 3/4/5 · Workouts", P.events.length], "calendar: one calendar, every event with its own stable UID");
+  ok(timed.length > 0 && timed.every((e) => /^\d{8}T070000$/.test(e.DTSTART) && e.DTEND === e.DTSTART.slice(0, 9) + (/MAX TEST/.test(e.SUMMARY) ? "093000" : "083000") && e.alarm === "-PT30M"), "calendar: every session sits at 7:00–8:30 local with a 30-minute alert; a test runs to 9:30");
+  ok(allday.every((e) => !e.alarm && e.TRANSP === "TRANSPARENT" && +e["DTEND;VALUE=DATE"] > +e["DTSTART;VALUE=DATE"]), "calendar: the notes are all-day, free time, with no alert");
+  ok(P.events.every((e) => e.SUMMARY && e.DESCRIPTION && e.DTSTAMP && e.URL === CAL.APP && !/undefined|NaN|\[object/.test(e.SUMMARY + e.DESCRIPTION)), "calendar: every event has a title, a description and the app's link, with no blank value");
+  // 6. what the events say
+  const ev = (dk) => P.events.find((e) => (e.DTSTART || e["DTSTART;VALUE=DATE"]).startsWith(dk.replace(/-/g, "")));
+  for (const t of Y.days.filter((d) => d.test)) {
+    const att = E.testAttempts(t.test.base), kg = E.attemptsKg(att), tx = ev(t.d).DESCRIPTION;
+    ok(/MAX TEST/.test(ev(t.d).SUMMARY) && ["sq", "bn", "dl"].every((k) => tx.includes(`${att[k].a1} / ${att[k].a2} / ${att[k].a3} lb (${kg[k].a1} / ${kg[k].a2} / ${kg[k].a3} kg)`)), `calendar: the ${t.d} test carries the engine's attempts in lb and kg`);
+  }
+  if (has("2027-01-01", "2027-01-01") && !Y.own) { const tx = ev("2027-01-01").DESCRIPTION;
+    ok(tx.includes("The line takes 270 if 255 moves well.") && !/The line takes 315|The line takes 410/.test(tx) && tx.includes("New Year's Day") && tx.includes("Wave 7 restarts from 96% of them."), "calendar: the Jan 1 event says what the line needs on the bench, the holiday note and what follows"); }
+  if (has("2026-12-25", "2026-12-28") && !Y.own) {
+    ok(/opener week/.test(ev("2026-12-25").SUMMARY) && ev("2026-12-25").DESCRIPTION.includes("Christmas Day") && ev("2026-12-25").DESCRIPTION.includes("Deadlift — opener 170 kg: 372.5 × 1"), "calendar: Christmas Day is the deadlift opener, with what to do if the gym is closed");
+    ok(ev("2026-12-28").DESCRIPTION.includes("Squat opener 127.5 kg (280 lb) × 1, then bench opener 107.5 kg (235 lb) × 1") && /Test is Friday\./.test(ev("2026-12-28").DESCRIPTION), "calendar: the taper's last heavy touch is spelled out in full"); }
+  if (has("2027-01-03", "2027-01-31") && !Y.own) {
+    ok(ev("2027-01-04").DESCRIPTION.includes("▸ Squat — top single: 255 × 1 · cap RPE 7") && ev("2027-01-04").DESCRIPTION.includes("Bases, bench / squat / deadlift: 260 / 300 / 395") && /deload/.test(ev("2027-01-25").SUMMARY) && !/deload/.test(ev("2027-01-18").SUMMARY), "calendar: Wave 7 opens from the restarted bases, and week 4 is marked as the deload");
+    ok(/Gate day · set the Wave 8 gates/.test(ev("2027-01-31").SUMMARY) && ev("2027-01-03").DESCRIPTION.includes("Wave 7's bases come from the test"), "calendar: gate days name the wave they open, and Jan 3 says the test sets Wave 7"); }
+  // 7. the writer itself
+  eq(CAL.esc("a, b; c\\d\ne"), "a\\, b\\; c\\\\d\\ne", "calendar: commas, semicolons, backslashes and newlines are escaped");
+  const long = "DESCRIPTION:" + "é🏋️x".repeat(40), folded = CAL.fold(long);
+  ok(folded.split("\r\n").every((ln) => Buffer.byteLength(ln, "utf8") <= 75) && folded.replace(/\r\n /g, "") === long, "calendar: a long line folds at 75 octets without splitting a character, and unfolds to itself");
+  eq(CAL.toICS(Y, "20270101T000000Z").text.replace(/20270101T000000Z/g, "X") === built.text.replace(new RegExp(Y.built.replace(/-/g, "") + "T120000Z", "g"), "X"), true, "calendar: only the build stamp changes between two renders");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

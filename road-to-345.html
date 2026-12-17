@@ -3559,6 +3559,7 @@ const MODEL2 = {
     ["Logging", "Extra sets visible, edited weights carry to the next set, rest timer starts itself, swaps and 'last time' per exercise."],
     ["Data safety", "Imports checked before they replace anything, a recovery screen, dated schedule shifts that never move past logs."],
     ["Nutrition", "Accurate weekly rate, no trims in Cycles 5–6, a sleep gate that needs logged sleep, adjustments that move the targets."],
+    ["Workouts in your calendar (v73)", "More has a Subscribe button for a calendar of every training day as the plan has it: 7:00–8:30 with a 30-minute alert, the test, the taper days and the gate days. It is read off this app and checked against the engine row by row, and your calendar re-reads it by itself when it is rebuilt."],
     ["What the $271 leaves out (v72)", "The two-week sheet now says it in numbers: about $220 of the cart is eaten in the two weeks and the rest is pack size that carries over; the pantry shows what two weeks use; whey is about $16 a fortnight, and a run that buys the bag goes over $300."],
     ["Two weeks under $300, and the food road (v71)", "Prep & Costco list has a third tab: a priced two-week run for a budget rotation of roast chicken, smash burger bowl and French dip, about $271. Switch it on and the daily plan follows it. The Fuel card's new Food road dates your line through 2027 and the 2028 cut: hold to the January test, gain 0.25 lb a week from Jan 4, hold at 196 lb (2.4 lb inside the 90 kg limit) through the meets, cut after the final test. The decision rule follows that line now: no January trim. After June you choose the class for the final meet on that sheet: 90 kg, or 100 kg and the gain to 200 lb."],
     ["The 3/4/5 line for 2027 (v70)", "The June 2027 test is trained through: Wave 13 carries the base forward on its gate instead of restarting at 96%. Set the meet date to Jan 1, 2028 and the app moves the final test to Fri Dec 31, 2027. On clean gates, with a 270 bench on Jan 1, that test reads 415 / 315 / 510."],
@@ -4059,6 +4060,9 @@ window.setNutriSince = (v) => { if (DK_RE.test(v) && v <= keyOf(todayUTC())) { S
 window.applyAdj = (d) => { S.nutri.adj = Math.max(-NUTRI.ADJ_CAP, Math.min(NUTRI.ADJ_CAP, (S.nutri.adj || 0) + d)); S.nutri.adjAt = keyOf(todayUTC()); save(); render(); };
 // NUT-5: the plan's no-trim windows on the current (shifted) schedule
 const NO_TRIM = () => E.noTrimWindows(SHIFT());
+// CAL (v73): the workouts feed (workouts.ics, built by sync.py ics) is served beside the app. A subscribed
+// calendar re-reads it, so the address is all the phone needs. No feed when the app is opened from a file.
+const calFeed = () => { if (!/^https?:$/.test(location.protocol)) return null; const base = location.host + location.pathname.replace(/[^/]*$/, ""); return { webcal: "webcal://" + base + "workouts.ics", https: location.protocol + "//" + base + "workouts.ics" }; };
 // ROAD (v71): the lifter's food line, dated on the engine's calendar: the Wave 7 Monday, the Wave 12 test (the
 // June meet) and the Wave 18 test (the final test), with the class for the final meet (90 kg unless set to 100)
 const ROADOPT = () => ({ gainFrom: keyOf(E.waveStartUTC(7, SHIFT())), mid: keyOf(E.sessionDayUTC(12, 4, 5, SHIFT())), test: keyOf(E.sessionDayUTC(18, 4, 5, SHIFT())), cls: S.settings.cls === 100 ? 100 : 90 });
@@ -4912,7 +4916,10 @@ function renderMore() {
       <div class="rowbtns"><button class="btn ghost" onclick="forceUpdate()">Force update</button></div>
       <div class="rowbtns"><button class="btn danger" onclick="if(confirm('Erase ALL logs, gates and settings?')){localStorage.removeItem(KEY);location.reload()}">Erase everything</button></div></div>
     <div class="card"><div class="eyebrow">Companion pieces</div>
-      <p class="note">📓 Wave notes + 🍚 nutrition plan → Apple Notes · 📅 sessions 7:00–8:30 → Apple Calendar · this app → logging, projections, demos.</p></div>`;
+      <p class="note">📓 Wave notes + 🍚 nutrition plan → Apple Notes · 📅 sessions 7:00–8:30 → Apple Calendar · this app → logging, projections, demos.</p>
+      ${calFeed() ? `<div class="rowbtns"><a class="btn ghost" id="calsub" style="text-decoration:none" href="${esc(calFeed().webcal)}">📅 Subscribe to the workout calendar</a></div>
+      <p class="note">Every training day as the plan has it, 7:00–8:30 with a 30-minute alert, plus the test, the taper and the gate days. Your calendar re-reads it by itself, so a rebuild reaches your phone without another step. For the alerts, leave "Remove Alarms" off if your phone shows that switch. Loads are the plan's line: in the gym, the number this app shows wins.</p>
+      <p class="note">If the button does nothing, add a subscribed calendar by hand with this address: <span id="calurl" style="user-select:all;-webkit-user-select:all;color:var(--chalk);word-break:break-all">${esc(calFeed().https)}</span></p>` : ""}</div>`;
 }
 // DATA-1 / MEET-6: dated shifts. A shift never starts on or before the last logged day.
 const lastLogged = () => { const k = Object.keys(S.logs).filter((x) => DK_RE.test(x)).sort(); return k.length ? Date.parse(k[k.length - 1]) : 0; };

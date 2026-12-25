@@ -736,13 +736,21 @@ T["calendar: More offers the workout calendar when the app is served over https,
   await o.ctx.close();
 };
 
-T["calendar: the one-tap page hands the feed to Calendar and gives the address to paste"] = async (b) => {
-  const fs = require("fs"), dir = __dirname, HOST = "https://colin330smith.github.io";
-  for (const [name, opts, auto] of [["a phone", pw.devices["iPhone 14"], true], ["a computer that has no Calendar handler", { viewport: { width: 390, height: 844 } }, false]]) {
+T["calendar: the one-tap page hands the feed to Calendar on a phone, gives a Mac its own steps, and shows the address to paste"] = async (b) => {
+  const fs = require("fs"), dir = __dirname, HOST = "https://colin330smith.github.io", WEBCAL = "webcal://colin330smith.github.io/road-to-345/workouts.ics";
+  const MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+  // name, browser context, touch points the device reports (null: as the browser has them), hands the feed over by itself, is a Mac
+  const CASES = [
+    ["a phone", pw.devices["iPhone 14"], null, true, false],
+    ["an iPad, which also says Macintosh", { userAgent: MAC_UA, viewport: { width: 820, height: 1180 }, hasTouch: true }, 5, true, false],
+    ["a Mac", { userAgent: MAC_UA, viewport: { width: 1280, height: 800 } }, 0, false, true],
+    ["a computer that has no Calendar handler", { viewport: { width: 390, height: 844 } }, null, false, false],
+  ];
+  for (const [name, opts, touch, auto, mac] of CASES) {
     const ctx = await b.newContext(opts), page = await ctx.newPage(), errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     // record where the page tries to send the browser, instead of letting a webcal link leave the test
-    await page.addInitScript(() => { window.__went = []; window.__go = (u) => window.__went.push(String(u)); });
+    await page.addInitScript((t) => { window.__went = []; window.__go = (u) => window.__went.push(String(u)); if (t !== null) Object.defineProperty(Navigator.prototype, "maxTouchPoints", { get: () => t }); }, touch);
     await page.route(HOST + "/**", (route) => {
       const p = route.request().url().replace(HOST, "").split("?")[0];
       if (p === "/road-to-345/calendar.html") return route.fulfill({ status: 200, contentType: "text/html; charset=utf-8", body: fs.readFileSync(path.join(dir, "calendar.html")) });
@@ -750,11 +758,17 @@ T["calendar: the one-tap page hands the feed to Calendar and gives the address t
       return route.fulfill({ status: 404, body: "" });
     });
     await page.goto(HOST + "/road-to-345/calendar.html");
-    const r = await page.evaluate(() => ({ sub: document.getElementById("sub").getAttribute("href"), addr: document.getElementById("addr").textContent, once: document.querySelector('a[href="workouts.ics"]').href, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
-    eq([r.sub, r.addr, r.once, r.wide], ["webcal://colin330smith.github.io/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", 0], `on ${name}: the button subscribes to the feed, the address to paste is the same feed, and the page fits the screen`);
+    const r = await page.evaluate(() => {
+      const top = (id) => document.getElementById(id).getBoundingClientRect().top;
+      return { sub: document.getElementById("sub").getAttribute("href"), addr: document.getElementById("addr").textContent, once: document.querySelector('a[href="workouts.ics"]').href, wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        mac: document.documentElement.className === "mac", order: ["sub", "phone", "mac", "paste"].sort((x, y) => top(x) - top(y)).join(" "), steps: document.querySelector("#mac ol").textContent.replace(/\s+/g, " ") };
+    });
+    eq([r.sub, r.addr, r.once, r.wide], [WEBCAL, HOST + "/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", 0], `on ${name}: the button subscribes to the feed, the address to paste is the same feed, and the page fits the screen`);
+    eq([r.mac, r.order], [mac, mac ? "mac sub phone paste" : "sub phone mac paste"], mac ? "on a Mac the Mac steps come first, above the button" : `on ${name}: the button comes first and the Mac steps sit under the phone's`);
+    ok(/Show Calendar List/.test(r.steps) && /Location to On My Mac/.test(r.steps) && /Auto-refresh to Every hour/.test(r.steps), "the Mac steps: look at the calendar list first, then subscribe on this Mac only, refreshing hourly");
     await page.waitForTimeout(1000);
     const went = await page.evaluate(() => window.__went);
-    eq(went, auto ? ["webcal://colin330smith.github.io/road-to-345/workouts.ics"] : [], auto ? "on a phone it hands the feed to Calendar by itself, once" : "elsewhere it waits for the tap");
+    eq(went, auto ? [WEBCAL] : [], auto ? `on ${name} it hands the feed to Calendar by itself, once` : `on ${name} it waits for the click`);
     const feed = await page.evaluate(async (u) => (await (await fetch(u)).text()).slice(0, 15), r.addr);
     eq(feed, "BEGIN:VCALENDAR", `on ${name}: that address serves the calendar`);
     ok(!errors.length, "no page errors " + errors.join(" | "));

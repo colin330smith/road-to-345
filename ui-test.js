@@ -764,8 +764,8 @@ T["calendar: the one-tap page hands the feed to Calendar on a phone, gives a Mac
         mac: document.documentElement.className === "mac", order: ["sub", "phone", "mac", "paste"].sort((x, y) => top(x) - top(y)).join(" "), steps: document.querySelector("#mac ol").textContent.replace(/\s+/g, " ") };
     });
     eq([r.sub, r.addr, r.once, r.wide], [WEBCAL, HOST + "/road-to-345/workouts.ics", HOST + "/road-to-345/workouts.ics", 0], `on ${name}: the button subscribes to the feed, the address to paste is the same feed, and the page fits the screen`);
-    eq([r.mac, r.order], [mac, mac ? "mac sub phone paste" : "sub phone mac paste"], mac ? "on a Mac the Mac steps come first, above the button" : `on ${name}: the button comes first and the Mac steps sit under the phone's`);
-    ok(/Show Calendar List/.test(r.steps) && /Location to On My Mac/.test(r.steps) && /Auto-refresh to Every hour/.test(r.steps), "the Mac steps: look at the calendar list first, then subscribe on this Mac only, refreshing hourly");
+    eq([r.mac, r.order], [mac, mac ? "mac paste sub phone" : "sub phone mac paste"], mac ? "on a Mac the Mac steps and the address they paste come first, above the button" : `on ${name}: the button comes first and the Mac steps sit under the phone's`);
+    ok(/File → New Calendar Subscription/.test(r.steps) && /Location to On My Mac/.test(r.steps) && /Auto-refresh to Every hour/.test(r.steps), "the Mac steps are one straight path: the File menu, the address, then this Mac only, refreshing hourly");
     await page.waitForTimeout(1000);
     const went = await page.evaluate(() => window.__went);
     eq(went, auto ? [WEBCAL] : [], auto ? `on ${name} it hands the feed to Calendar by itself, once` : `on ${name} it waits for the click`);

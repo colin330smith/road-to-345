@@ -51,15 +51,15 @@
   <div class="card" id="mac">
     <h2>On a Mac</h2>
     <ol>
-      <li>In Calendar choose <b>View → Show Calendar List</b>. If <b>Road to 3/4/5 · Workouts</b> is already in the list, tick its box and stop here.</li>
-      <li>If it is not there, click <b>Subscribe in Calendar</b>, let the page open Calendar, and click <b>Subscribe</b>.</li>
+      <li>In Calendar choose <b>File → New Calendar Subscription</b>. In full screen, move the pointer to the top of the screen to see the menu bar.</li>
+      <li>Paste the calendar's address and click <b>Subscribe</b>.</li>
       <li>Set <b>Location</b> to On My Mac and <b>Auto-refresh</b> to Every hour, then click <b>OK</b>.</li>
     </ol>
-    <p class="muted">On My Mac keeps a second copy off your phone. For the 6:30 alert on the Mac as well, untick Alerts beside Remove.</p>
+    <p class="muted">The Subscribe in Calendar button does steps 1 and 2 for you. On My Mac keeps a second copy off your phone. For the 6:30 alert on the Mac as well, untick Alerts beside Remove.</p>
   </div>
 
   <div class="card" id="paste">
-    <p><b>Nothing happened?</b> Paste this address into Calendar yourself. On an iPhone or iPad: Calendars, Add Calendar, Add Subscription Calendar. On a Mac: File → New Calendar Subscription.</p>
+    <p><b>The calendar's address.</b> If the button does nothing on an iPhone or iPad, paste it yourself: Calendars, Add Calendar, Add Subscription Calendar.</p>
     <div class="addr" id="addr">https://colin330smith.github.io/road-to-345/workouts.ics</div>
     <div class="row"><button type="button" id="copy">Copy the address</button><a class="ghost" href="workouts.ics">Add the events once instead</a></div>
     <p class="muted" id="said" role="status" aria-live="polite">Adding them once works too, but those copies will not update.</p>
@@ -78,9 +78,9 @@
   });
   // A Mac and an iPad both say "Macintosh"; only the iPad has a touch screen.
   var ua = navigator.userAgent, mac = /Macintosh/.test(ua) && !(navigator.maxTouchPoints > 1);
-  // On a Mac the Mac steps come first, above the button. They start with a look at the calendar list (the phone's
-  // subscription may already be there), so the page does not open Calendar by itself.
-  if (mac) { var steps = document.getElementById("mac"), sub = document.getElementById("sub"); sub.parentNode.insertBefore(steps, sub); document.documentElement.className = "mac"; }
+  // On a Mac the Mac steps and the address they paste come first, above the button, and the page does not open
+  // Calendar by itself: the steps choose where the subscription is kept, so they are read before Calendar asks.
+  if (mac) { var sub = document.getElementById("sub"); sub.parentNode.insertBefore(document.getElementById("mac"), sub); sub.parentNode.insertBefore(document.getElementById("paste"), sub); document.documentElement.className = "mac"; }
   // On an iPhone or iPad, hand the feed to Calendar straight away; the button stays for a second try.
   // (window.__go lets the browser test see the hand-off without leaving the page.)
   var go = window.__go || function (u) { location.href = u; };
